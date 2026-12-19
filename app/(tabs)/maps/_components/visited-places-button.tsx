@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/text';
 import type { PlacePhotosStatus } from '@/hooks/use-place-photos';
 import { REVIEW_PIN_COLOR } from '@/components/naver-map/building-label';
 import { Images, X } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
 const BUTTON_SHADOW = {
@@ -37,6 +38,7 @@ export default function VisitedPlacesButton({
   onFind: () => void;
   onTogglePins: () => void;
 }) {
+  const { t } = useTranslation('reviews');
   // 오른쪽 현위치 버튼과 세로 가운데를 맞춘다
   const style = [BUTTON_SHADOW, { bottom: bottom + 6 }];
 
@@ -44,13 +46,13 @@ export default function VisitedPlacesButton({
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="내 사진으로 다녀온 곳 찾기"
+        accessibilityLabel={t('visitedButton.findAccessibilityLabel')}
         onPress={onFind}
         className={`${BUTTON_CLASS} bg-white active:opacity-80`}
         style={style}
       >
         <Icon as={Images} size={14} color={REVIEW_PIN_COLOR} />
-        <Text className="text-grey-80 text-caption01">다녀온 곳 찾기</Text>
+        <Text className="text-grey-80 text-caption01">{t('visitedButton.find')}</Text>
       </Pressable>
     );
   }
@@ -62,7 +64,7 @@ export default function VisitedPlacesButton({
     return (
       <View className={`${BUTTON_CLASS} bg-white`} style={style}>
         <ActivityIndicator size="small" />
-        <Text className="text-grey-60 text-caption01">찾는 중</Text>
+        <Text className="text-grey-60 text-caption01">{t('visitedButton.finding')}</Text>
       </View>
     );
   }
@@ -70,7 +72,11 @@ export default function VisitedPlacesButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={pinsShown ? '다녀온 곳 핀 숨기기' : `다녀온 곳 ${count}곳 지도에 보기`}
+      accessibilityLabel={
+        pinsShown
+          ? t('visitedButton.hidePinsAccessibilityLabel')
+          : t('visitedButton.showPinsAccessibilityLabel', { count })
+      }
       accessibilityState={{ selected: pinsShown }}
       onPress={onTogglePins}
       className={`${BUTTON_CLASS} active:opacity-80 ${pinsShown ? '' : 'bg-white'}`}
@@ -78,7 +84,7 @@ export default function VisitedPlacesButton({
     >
       <Icon as={Images} size={14} color={pinsShown ? '#FFFFFF' : REVIEW_PIN_COLOR} />
       <Text className={`text-caption01 ${pinsShown ? 'text-white' : 'text-grey-80'}`}>
-        다녀온 곳 {count}
+        {t('visitedButton.label', { count })}
       </Text>
       {pinsShown && <Icon as={X} size={14} color="#FFFFFF" />}
     </Pressable>

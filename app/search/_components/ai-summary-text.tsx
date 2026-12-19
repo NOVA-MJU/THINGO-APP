@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui/text';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 
 // 과목 목록처럼 긴 항목은 두 줄까지만 보이고 '더보기'로 펼친다
@@ -47,6 +48,7 @@ export default function AiSummaryText({ summary }: { summary: string }) {
 }
 
 function SummaryItem({ title, body }: { title: string; body: string[] }) {
+  const { t } = useTranslation(['search', 'common']);
   const [expanded, setExpanded] = React.useState(false);
   const bodyText = body.join('\n');
   const collapsible = bodyText.length > COLLAPSE_MIN_LENGTH;
@@ -68,7 +70,9 @@ function SummaryItem({ title, body }: { title: string; body: string[] }) {
         ) : null}
         {collapsible ? (
           <TouchableOpacity onPress={() => setExpanded((value) => !value)} hitSlop={6}>
-            <Text className="text-blue-35 text-caption02">{expanded ? '접기' : '더보기'}</Text>
+            <Text className="text-blue-35 text-caption02">
+              {expanded ? t('aiSummary.collapse') : t('common:actions.more')}
+            </Text>
           </TouchableOpacity>
         ) : null}
       </View>

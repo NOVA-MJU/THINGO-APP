@@ -13,6 +13,7 @@ import { openLinkOrNavigate } from '@/lib/open-link';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Redirect, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, RefreshControl, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import NotificationItem from './_components/notification-item';
@@ -22,6 +23,7 @@ import { Button } from '@/components/ui/button';
 const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
 export default function NotificationsScreen() {
+  const { t } = useTranslation('notifications');
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -64,12 +66,12 @@ export default function NotificationsScreen() {
   const readMutation = useMutation({
     mutationFn: markNotificationAsRead,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_QUERY_KEY }),
-    onError: () => showAlert('알림', '읽음 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.'),
+    onError: () => showAlert(t('title'), t('errors.markReadFailed')),
   });
   const readAllMutation = useMutation({
     mutationFn: markAllNotificationsAsRead,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_QUERY_KEY }),
-    onError: () => showAlert('알림', '모두 읽음 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.'),
+    onError: () => showAlert(t('title'), t('errors.markAllReadFailed')),
   });
 
   const notifications = React.useMemo(
@@ -85,7 +87,7 @@ export default function NotificationsScreen() {
     try {
       await openLinkOrNavigate(item.link);
     } catch {
-      showAlert('알림', '연결된 페이지를 열 수 없습니다.');
+      showAlert(t('title'), t('errors.openLinkFailed'));
     }
   }
 
@@ -97,11 +99,11 @@ export default function NotificationsScreen() {
       {/* 앱 헤더 */}
       <View style={{ paddingTop: insets.top }}>
         <AppHeader
-          title="알림"
+          title={t('title')}
           right={
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel="알림 설정"
+              accessibilityLabel={t('settings')}
               onPress={() => router.push('/notifications/keyword-alarms')}
               hitSlop={8}
             >
@@ -138,7 +140,7 @@ export default function NotificationsScreen() {
                     hasUnread ? 'text-blue-20 text-caption02' : 'text-grey-30 text-caption02'
                   }
                 >
-                  모두 읽음
+                  {t('markAllRead')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -150,13 +152,13 @@ export default function NotificationsScreen() {
         ListEmptyComponent={
           <View className="flex-1 items-center justify-center gap-3">
             <NotificationIcon className="text-grey-10" size={36} />
-            <Text className="text-grey-30 text-body03">새로운 알림이 없어요</Text>
+            <Text className="text-grey-30 text-body03">{t('empty')}</Text>
             <Button
               className="flex-row items-center gap-1 rounded-xl pe-[16px] ps-[14px]"
               onPress={() => router.push('/notifications/keyword-alarms')}
             >
               <PlusIcon size={16} className="text-white" />
-              <Text className="text-body04">키워드 추가하기</Text>
+              <Text className="text-body04">{t('addKeyword')}</Text>
             </Button>
           </View>
         }

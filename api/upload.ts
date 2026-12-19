@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { Platform } from 'react-native';
 import { getAccessToken } from './token';
 
@@ -31,7 +32,6 @@ type UploadFileInput = {
 const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL!;
 const UPLOAD_PATH = '/s3/upload';
 const UPLOAD_TIMEOUT_MS = 120_000;
-const GENERIC_UPLOAD_ERROR_MESSAGE = '업로드에 실패했습니다. 잠시 후 다시 시도해주세요.';
 
 export async function uploadImage(
   uri: string,
@@ -124,9 +124,7 @@ async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit, tim
     return await fetch(input, { ...init, signal: controller.signal });
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(
-        '업로드 시간이 초과되었습니다. 더 짧거나 용량이 작은 파일로 다시 시도해주세요.'
-      );
+      throw new Error(i18n.t('profile:upload.timeout'));
     }
     throw error;
   } finally {
@@ -150,14 +148,14 @@ function parseUploadResponse(responseText: string): UploadResponse {
     // 공통 에러 처리로 이동
   }
 
-  throw new Error('업로드 응답을 확인할 수 없습니다.');
+  throw new Error(i18n.t('profile:upload.invalidResponse'));
 }
 
 function getUploadErrorMessage(responseText: string, status: number) {
   if (status === 413) {
-    return '파일 용량이 너무 큽니다. 더 짧거나 용량이 작은 영상으로 다시 시도해주세요.';
+    return i18n.t('profile:upload.fileTooLarge');
   }
-  if (!responseText) return GENERIC_UPLOAD_ERROR_MESSAGE;
+  if (!responseText) return i18n.t('profile:upload.genericFailed');
 
   try {
     const parsed = JSON.parse(responseText) as { message?: unknown };
@@ -169,11 +167,11 @@ function getUploadErrorMessage(responseText: string, status: number) {
   }
 
   if (responseText.includes('413 Request Entity Too Large')) {
-    return '파일 용량이 너무 큽니다. 더 짧거나 용량이 작은 영상으로 다시 시도해주세요.';
+    return i18n.t('profile:upload.fileTooLarge');
   }
 
   if (isHtmlResponse(responseText) || isLikelyRawErrorPage(responseText)) {
-    return GENERIC_UPLOAD_ERROR_MESSAGE;
+    return i18n.t('profile:upload.genericFailed');
   }
 
   return responseText;

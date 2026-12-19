@@ -1,1 +1,182 @@
-{}
+{
+  "categories": {
+    "groups": {
+      "food": "飲食",
+      "study": "勉強・休憩",
+      "convenience": "便利施設",
+      "mapGuide": "建物・移動"
+    },
+    "chips": {
+      "daedong": "Daedongマップ",
+      "cafeteria": "学生食堂",
+      "restaurant": "飲食店",
+      "cafe": "カフェ",
+      "truck": "フードトラック",
+      "convenienceStore": "コンビニ",
+      "lounge": "ラウンジ",
+      "readingRoom": "閲覧室",
+      "studyRoom": "スタディルーム",
+      "gym": "運動施設",
+      "breakRoom": "休憩室",
+      "terrace": "テラス",
+      "clubRoom": "サークル室",
+      "printer": "プリンター",
+      "certificateKiosk": "証明書発行機",
+      "bank": "銀行・ATM",
+      "mail": "郵便",
+      "smoking": "喫煙ブース",
+      "powerBank": "モバイルバッテリー",
+      "restroom": "トイレ",
+      "building": "建物",
+      "parking": "駐車場",
+      "campusEntrance": "キャンパス出入口",
+      "buildingEntrance": "建物出入口",
+      "corridor": "建物の連絡通路",
+      "shortcut": "近道",
+      "bus": "バス"
+    }
+  },
+  "daedongCategories": {
+    "korean": "韓国料理",
+    "cafeDessert": "カフェ・デザート",
+    "bar": "お酒",
+    "meat": "焼肉",
+    "snack": "軽食・粉食",
+    "japanese": "和食",
+    "chinese": "中華料理",
+    "westernAsian": "洋食・アジア料理"
+  },
+  "buildingLabel": {
+    "library": "図書館"
+  },
+  "quickTooltip": {
+    "food": "何を食べるか迷ったら？\n明月 Pickのお店をチェック！",
+    "rest": "空きコマに図書館以外で\nくつろげる場所をお探しですか？"
+  },
+  "location": {
+    "errorTitle": "位置情報エラー",
+    "browserUnsupported": "このブラウザでは現在地を利用できません。",
+    "unavailable": "現在地を取得できません。",
+    "servicesDisabledTitle": "位置情報サービスがオフです",
+    "servicesDisabledMessage": "端末の位置情報サービスをオンにしてください。",
+    "floor": "{{floor}}階",
+    "basementFloor": "地下{{floor}}階"
+  },
+  "visitList": {
+    "title_one": "行った場所 {{count}}か所",
+    "title_other": "行った場所 {{count}}か所",
+    "description": "まだレビューに載せていない自分の写真を建物ごとにまとめました。地図の中心から近い順で、タップするとそのピンへ地図が移動します。",
+    "allReviewed": "この周辺の写真はすべてレビューに載せました"
+  },
+  "header": {
+    "searchPlaceholder": "建物名・教室コードで検索",
+    "favorites": "お気に入り"
+  },
+  "controls": {
+    "backToCampus": "キャンパスに戻る",
+    "campus": "学校",
+    "currentLocation": "現在地に移動"
+  },
+  "outOfCampus": {
+    "title": "現在地の利用について",
+    "message": "キャンパスの外では明知マップをうまく使えない場合があります！"
+  },
+  "bus": {
+    "arrivingSoon": "まもなく到着",
+    "seconds": "{{seconds}}秒",
+    "minutesSeconds": "{{minutes}}分{{seconds}}秒",
+    "stopsAway_one": "{{count}}停留所前",
+    "stopsAway_other": "{{count}}停留所前",
+    "loadError": "バス情報を読み込めません。",
+    "lastBus": "終バス {{time}}",
+    "noArrivals": "到着予定の情報なし",
+    "congestion": {
+      "relaxed": "空いている",
+      "normal": "普通",
+      "crowded": "混雑",
+      "veryCrowded": "非常に混雑"
+    }
+  },
+  "roomSearch": {
+    "placeholder": "教室・施設を探す（例: 1353）",
+    "noResults": "該当なし",
+    "clear": "検索語を消去",
+    "openInFloorPlan": "{{place}}をフロアマップで見る",
+    "inOtherBuilding": "この建物にはなく、別の建物にあります",
+    "otherBuilding": "別の建物"
+  },
+  "floorPlanCarousel": {
+    "enlargeLabel": "{{building}} {{floor}}のフロアマップを拡大",
+    "enlarge": "拡大"
+  },
+  "kind": {
+    "building": "建物",
+    "place": "場所"
+  },
+  "detail": {
+    "location": "位置"
+  },
+  "buildingDetail": {
+    "noOperatingInfo": "営業情報がありません",
+    "parkingFee": {
+      "title": "駐車料金のご案内",
+      "first30Minutes": "最初の30分 2,500ウォン",
+      "per10Minutes": "以降10分ごとに700ウォン",
+      "dailyMaximum": "1日最大 72,000ウォン",
+      "studentDaily": "学生認証で1日3,000ウォン（駐車ゲートで呼び出し）"
+    },
+    "viewFloorPlan": "{{floor}}のフロアマップを見る"
+  },
+  "place": {
+    "roadAddress": "住所",
+    "noOperatingInfo": "営業情報なし"
+  },
+  "buildingList": {
+    "empty": "表示できる建物がありません。"
+  },
+  "placeList": {
+    "empty": "表示できる場所がありません。"
+  },
+  "daedong": {
+    "byMyeongwol": "by 明月"
+  },
+  "unknownPlace": {
+    "reviewErrorTitle": "レビューを書けません",
+    "whatKind": "どんなお店ですか？",
+    "writeReview": "レビューを書く",
+    "chooseKind": "お店の種類を選んでください",
+    "openNaverMap": "NAVERマップで見る"
+  },
+  "dateFormat": {
+    "visitDateThisYear": "M月d日",
+    "visitDateOtherYear": "yyyy年M月d日",
+    "photoDayThisYear": "M月d日(EEEEEE)",
+    "photoDayOtherYear": "yyyy年M月d日(EEEEEE)"
+  },
+  "reviewPin": {
+    "placePhotos_one": "{{name}}  写真{{count}}",
+    "placePhotos_other": "{{name}}  写真{{count}}",
+    "myPhotos_one": "自分で撮った写真 {{count}}枚",
+    "myPhotos_other": "自分で撮った写真 {{count}}枚"
+  },
+  "search": {
+    "placeholder": "明知マップを検索",
+    "recentSearches": "最近の検索",
+    "clearAll": "すべて削除",
+    "suggestionsError": "検索候補を読み込めません。",
+    "noSuggestions": "「{{query}}」の候補はありません。",
+    "noSuggestionsHint": "キーボードの検索ボタンを押すと、すべての結果を確認できます。",
+    "resultsError": "検索結果を読み込めません。",
+    "noResults": "「{{query}}」は見つかりませんでした。",
+    "noResultsHint": "場所名・建物名・カテゴリで検索し直してください。",
+    "themeMaps": "テーママップ"
+  },
+  "floorPlan": {
+    "viewFloor": "{{floor}}階のフロアマップを見る",
+    "title": "フロアマップ",
+    "notReady": "準備中のフロアマップです",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "showOnMap": "地図で見る"
+  }
+}

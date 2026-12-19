@@ -14,18 +14,22 @@ import { useAuth } from '@/context/auth-context';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { useRouter } from 'expo-router';
 import { COLLEGE_OPTIONS, DEPARTMENT_OPTIONS } from '@/lib/departments';
-import { PASSWORD_MESSAGE, PASSWORD_REGEX } from '@/lib/validation';
+import { getPasswordMessage, PASSWORD_REGEX } from '@/lib/validation';
 import { showAlert } from '@/lib/alert';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native';
 import * as DropdownMenu from 'zeego/dropdown-menu';
 import { AppHeader } from '@/components/app-header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+const STUDENT_TYPES: StudentType[] = ['STUDENT', 'GRADUATE_STUDENT'];
+
 export default function ProfileEditScreen() {
   const insets = useSafeAreaInsets();
   const { user, setUser } = useAuth();
   const router = useRouter();
+  const { t } = useTranslation(['profile', 'common']);
 
   const [nickname, setNickname] = useState(user?.nickname ?? '');
   const [selectedCollege, setSelectedCollege] = useState<string | null>(user?.college ?? null);
@@ -69,17 +73,18 @@ export default function ProfileEditScreen() {
 
   // 비밀번호 변경
   const handleChangePassword = async () => {
-    if (!PASSWORD_REGEX.test(newPassword)) return showAlert('오류', PASSWORD_MESSAGE);
+    if (!PASSWORD_REGEX.test(newPassword))
+      return showAlert(t('common:labels.error'), getPasswordMessage());
     if (newPassword !== confirmPassword)
-      return showAlert('오류', '새 비밀번호가 일치하지 않습니다.');
+      return showAlert(t('common:labels.error'), t('edit.passwordMismatch'));
     try {
       await changePassword(currentPassword, newPassword);
-      showAlert('완료', '비밀번호가 변경되었습니다.');
+      showAlert(t('common:actions.done'), t('edit.passwordChanged'));
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
     } catch {
-      showAlert('오류', '비밀번호 변경에 실패했습니다.');
+      showAlert(t('common:labels.error'), t('edit.passwordChangeFailed'));
     }
   };
 
@@ -89,9 +94,9 @@ export default function ProfileEditScreen() {
     try {
       await validateNickname(nickname);
       setCheckedNickname(nickname);
-      showAlert('확인', '사용 가능한 닉네임입니다.');
+      showAlert(t('edit.nicknameCheckTitle'), t('edit.nicknameAvailable'));
     } catch {
-      showAlert('오류', '이미 사용 중인 닉네임입니다.');
+      showAlert(t('common:labels.error'), t('edit.nicknameTaken'));
     } finally {
       setIsCheckingNickname(false);
     }
@@ -100,8 +105,9 @@ export default function ProfileEditScreen() {
   // 기본 정보 저장
   const handleSave = async () => {
     if (nickname !== (user?.nickname ?? '') && checkedNickname !== nickname)
-      return showAlert('알림', '닉네임 중복 확인을 해주세요.');
-    if (selectedCollege && !selectedDepartment) return showAlert('알림', '학과를 선택해주세요.');
+      return showAlert(t('common:labels.notification'), t('edit.nicknameCheckRequired'));
+    if (selectedCollege && !selectedDepartment)
+      return showAlert(t('common:labels.notification'), t('edit.departmentRequired'));
     if (!selectedCollege || !selectedDepartment) return;
     setIsSaving(true);
     try {
@@ -120,7 +126,7 @@ export default function ProfileEditScreen() {
       setUser({ ...updated, profileImageUrl });
       router.back();
     } catch {
-      showAlert('오류', '정보 수정에 실패했습니다.');
+      showAlert(t('common:labels.error'), t('edit.updateFailed'));
     } finally {
       setIsSaving(false);
     }
@@ -129,43 +135,42 @@ export default function ProfileEditScreen() {
   return (
     <View className="flex-1 bg-grey-02">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="프로필 수정" />
+        <AppHeader title={t('edit.title')} />
       </View>
       <ScrollView contentContainerClassName="flex-grow">
         <View className="mb-14 flex-1 px-4">
           {/* 계정 정보 */}
           <View className="mt-5 flex-row">
-            <Text className="text-black text-title01">계정 정보</Text>
+            <Text className="text-black text-title01">{t('edit.accountInfo')}</Text>
             <Text className="ms-1 text-error text-title01">*</Text>
           </View>
           <View className="mt-2 rounded-xl bg-white p-4">
             {/* 이메일 */}
-            <Text className="text-grey-80 text-body04">이메일</Text>
+            <Text className="text-grey-80 text-body04">{t('edit.email')}</Text>
             <View className="mt-2 rounded-lg border border-grey-10 bg-grey-02 p-3">
               <Text className="text-grey-40 text-body06">{user?.email}</Text>
             </View>
-            <Text className="mt-2 text-grey-30 text-caption02">※ 이메일은 수정할 수 없습니다.</Text>
+            <Text className="mt-2 text-grey-30 text-caption02">{t('edit.emailReadonly')}</Text>
 
             {/* 비밀번호 변경 (구글로 가입해 비밀번호가 없으면 비밀번호 찾기로 새로 정한다) */}
             {user?.hasPassword === false ? (
               <Text className="mt-4 text-grey-30 text-caption02">
-                ※ 학교 Google 계정으로 가입했습니다. 이메일 로그인도 쓰려면 로그인 화면의 비밀번호
-                찾기에서 비밀번호를 만들 수 있습니다.
+                {t('edit.googleAccountNotice')}
               </Text>
             ) : (
               <>
-                <Text className="mt-4 text-grey-80 text-body04">현재 비밀번호</Text>
+                <Text className="mt-4 text-grey-80 text-body04">{t('edit.currentPassword')}</Text>
                 <Input
                   className="mt-2"
-                  placeholder="현재 비밀번호를 입력하세요"
+                  placeholder={t('edit.currentPasswordPlaceholder')}
                   secureTextEntry
                   value={currentPassword}
                   onChangeText={setCurrentPassword}
                 />
-                <Text className="mt-4 text-grey-80 text-body04">새 비밀번호</Text>
+                <Text className="mt-4 text-grey-80 text-body04">{t('edit.newPassword')}</Text>
                 <Input
                   className="mt-2"
-                  placeholder="새 비밀번호를 입력하세요"
+                  placeholder={t('edit.newPasswordPlaceholder')}
                   secureTextEntry
                   textContentType="newPassword"
                   autoComplete="new-password"
@@ -174,14 +179,12 @@ export default function ProfileEditScreen() {
                 />
                 <View className="mt-2 flex-row items-center gap-1">
                   <InfoCircleIcon size={16} className="text-grey-30" />
-                  <Text className="text-grey-30 text-caption02">
-                    영문, 숫자, 특수문자 포함 8자 이상
-                  </Text>
+                  <Text className="text-grey-30 text-caption02">{t('edit.passwordRule')}</Text>
                 </View>
-                <Text className="mt-4 text-grey-80 text-body04">새 비밀번호 확인</Text>
+                <Text className="mt-4 text-grey-80 text-body04">{t('edit.confirmPassword')}</Text>
                 <Input
                   className="mt-2"
-                  placeholder="비밀번호를 다시 입력하세요"
+                  placeholder={t('edit.confirmPasswordPlaceholder')}
                   secureTextEntry
                   textContentType="newPassword"
                   autoComplete="new-password"
@@ -196,7 +199,7 @@ export default function ProfileEditScreen() {
                   onPress={handleChangePassword}
                   disabled={!currentPassword || !newPassword || !confirmPassword}
                 >
-                  <Text>비밀번호 변경하기</Text>
+                  <Text>{t('edit.changePassword')}</Text>
                 </Button>
               </>
             )}
@@ -204,12 +207,12 @@ export default function ProfileEditScreen() {
 
           {/* 기본 정보 */}
           <View className="mt-4 flex-row">
-            <Text className="text-black text-title01">기본 정보</Text>
+            <Text className="text-black text-title01">{t('edit.basicInfo')}</Text>
             <Text className="ms-1 text-error text-title01">*</Text>
           </View>
           <View className="mt-2 rounded-xl bg-white p-4">
             {/* 프로필 이미지 */}
-            <Text className="text-grey-80 text-body04">프로필</Text>
+            <Text className="text-grey-80 text-body04">{t('edit.profileImage')}</Text>
             <View className="relative mt-2 self-start">
               <TouchableOpacity onPress={handlePickProfileImage} disabled={isUploadingImage}>
                 <View className="aspect-square w-[88px] items-center justify-center overflow-hidden rounded-xl border border-grey-10">
@@ -221,7 +224,7 @@ export default function ProfileEditScreen() {
                     />
                   ) : (
                     <Text className="text-grey-20 text-caption02">
-                      {isUploadingImage ? '업로드 중...' : '이미지 업로드'}
+                      {isUploadingImage ? t('edit.uploading') : t('edit.uploadImage')}
                     </Text>
                   )}
                 </View>
@@ -232,7 +235,7 @@ export default function ProfileEditScreen() {
                   onPress={handleDeleteProfileImage}
                   className="absolute right-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-black/70"
                   accessibilityRole="button"
-                  accessibilityLabel="프로필 이미지 삭제"
+                  accessibilityLabel={t('edit.deleteProfileImage')}
                 >
                   <Text className="text-[14px] font-bold leading-[16px] text-white">X</Text>
                 </Pressable>
@@ -240,11 +243,11 @@ export default function ProfileEditScreen() {
             </View>
 
             {/* 닉네임 */}
-            <Text className="mt-4 text-grey-80 text-body04">닉네임</Text>
+            <Text className="mt-4 text-grey-80 text-body04">{t('edit.nickname')}</Text>
             <View className="flex-row items-center gap-2.5">
               <Input
                 className="mt-2 flex-1"
-                placeholder="닉네임을 입력하세요"
+                placeholder={t('edit.nicknamePlaceholder')}
                 value={nickname}
                 onChangeText={(v) => {
                   setNickname(v);
@@ -260,12 +263,16 @@ export default function ProfileEditScreen() {
                 disabled={isCheckingNickname || checkedNickname === nickname || !nickname}
                 onPress={handleCheckNickname}
               >
-                <Text>{checkedNickname === nickname ? '확인 완료' : '중복 확인'}</Text>
+                <Text>
+                  {checkedNickname === nickname
+                    ? t('edit.nicknameChecked')
+                    : t('edit.checkNickname')}
+                </Text>
               </Button>
             </View>
 
             {/* 단과대 */}
-            <Text className="mt-4 text-grey-80 text-body04">단과대</Text>
+            <Text className="mt-4 text-grey-80 text-body04">{t('edit.college')}</Text>
             <DropdownMenu.Root>
               <DropdownMenu.Trigger>
                 <View className="mt-2 flex-row items-center rounded-md border border-grey-10 px-3 py-[9.5px]">
@@ -273,7 +280,7 @@ export default function ProfileEditScreen() {
                     className={`flex-1 text-body06 ${collegeLabel ? 'text-grey-80' : 'text-grey-20'}`}
                     numberOfLines={1}
                   >
-                    {collegeLabel ?? '단과대학을 선택해주세요'}
+                    {collegeLabel ?? t('edit.collegePlaceholder')}
                   </Text>
                   <ArrowDownIcon size={24} className="text-grey-30" />
                 </View>
@@ -294,7 +301,7 @@ export default function ProfileEditScreen() {
             </DropdownMenu.Root>
 
             {/* 학과 */}
-            <Text className="mt-4 text-grey-80 text-body04">학과</Text>
+            <Text className="mt-4 text-grey-80 text-body04">{t('edit.department')}</Text>
             <DropdownMenu.Root>
               <DropdownMenu.Trigger disabled={!selectedCollege}>
                 <View
@@ -304,7 +311,7 @@ export default function ProfileEditScreen() {
                     className={`flex-1 text-body06 ${departmentLabel ? 'text-grey-80' : 'text-grey-20'}`}
                     numberOfLines={1}
                   >
-                    {departmentLabel ?? '학과를 선택해주세요'}
+                    {departmentLabel ?? t('edit.departmentPlaceholder')}
                   </Text>
                   <ArrowDownIcon size={24} className="text-grey-30" />
                 </View>
@@ -322,21 +329,18 @@ export default function ProfileEditScreen() {
             </DropdownMenu.Root>
 
             {/* 학번 */}
-            <Text className="mt-4 text-grey-80 text-body04">학번</Text>
+            <Text className="mt-4 text-grey-80 text-body04">{t('edit.studentNumber')}</Text>
             <View className="mt-2 flex-1 rounded-lg border border-grey-10 bg-grey-02 p-3">
               <Text className="text-grey-40 text-body06">{user?.studentNumber}</Text>
             </View>
-            <Text className="mt-2 text-grey-30 text-caption02">※학번은 수정할 수 없습니다.</Text>
+            <Text className="mt-2 text-grey-30 text-caption02">
+              {t('edit.studentNumberReadonly')}
+            </Text>
 
             {/* 구분: 홈 학사일정 디데이를 이 기준으로 거른다 */}
-            <Text className="mt-4 text-grey-80 text-body04">구분</Text>
+            <Text className="mt-4 text-grey-80 text-body04">{t('edit.studentType')}</Text>
             <View className="mt-2 flex-row gap-2">
-              {(
-                [
-                  ['STUDENT', '학생'],
-                  ['GRADUATE_STUDENT', '대학원생'],
-                ] as const
-              ).map(([value, label]) => (
+              {STUDENT_TYPES.map((value) => (
                 <Button
                   key={value}
                   className="flex-1"
@@ -344,13 +348,11 @@ export default function ProfileEditScreen() {
                   onPress={() => setStudentType(value)}
                   accessibilityState={{ selected: studentType === value }}
                 >
-                  <Text>{label}</Text>
+                  <Text>{t(`edit.studentTypes.${value}`)}</Text>
                 </Button>
               ))}
             </View>
-            <Text className="mt-2 text-grey-30 text-caption02">
-              ※ 홈 화면 학사일정에 선택한 구분의 일정만 보여요.
-            </Text>
+            <Text className="mt-2 text-grey-30 text-caption02">{t('edit.studentTypeNotice')}</Text>
           </View>
 
           {/* 저장하기 버튼 */}
@@ -360,7 +362,7 @@ export default function ProfileEditScreen() {
             disabled={!hasBasicInfoChanged || isSaving}
             onPress={handleSave}
           >
-            <Text>저장하기</Text>
+            <Text>{t('edit.save')}</Text>
           </Button>
         </View>
 

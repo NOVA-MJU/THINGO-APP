@@ -1,1 +1,48 @@
-{}
+{
+  "title": "收藏",
+  "sort": {
+    "latest": "最新",
+    "name": "按名称",
+    "placeAdded": "按添加时间"
+  },
+  "groupMenu": {
+    "edit": "编辑",
+    "delete": "删除",
+    "accessibilityLabel": "{{name}}分组菜单"
+  },
+  "loadError": "无法加载列表",
+  "groupList": {
+    "empty": "暂无收藏分组"
+  },
+  "placeList": {
+    "empty": "还没有保存的地点"
+  },
+  "addGroup": "新建分组",
+  "saving": "保存中...",
+  "busGroup": {
+    "title": "公交",
+    "comingSoon": "该功能正在准备中。"
+  },
+  "deleteGroup": {
+    "title": "要删除“{{name}}”分组吗？",
+    "description": "分组内保存的地点和备注将全部删除，\n且无法恢复。",
+    "deleting": "删除中...",
+    "failed": "分组删除失败"
+  },
+  "removePlaceFailed": "取消收藏失败",
+  "groupEdit": {
+    "editTitle": "修改分组名称",
+    "nameLabel": "分组名称",
+    "namePlaceholder": "请输入分组名称。",
+    "colorLabel": "分组颜色",
+    "colorAccessibilityLabel": "选择分组颜色",
+    "updating": "修改中...",
+    "createFailed": "分组创建失败",
+    "updateFailed": "分组修改失败"
+  },
+  "saveSheet": {
+    "saveFailed": "收藏保存失败",
+    "memoPlaceholder": "为这个地点添加备注吧",
+    "groupsLoadError": "无法加载分组列表"
+  }
+}

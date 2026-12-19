@@ -8,14 +8,22 @@ import { useAuth } from '@/context/auth-context';
 import { useNotificationBadge } from '@/hooks/useNotificationBadge';
 import { Link, Slot, Stack, router, usePathname } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const TABS = ['ALL', '학식', '게시판', '공지사항', '학사일정'];
+const TAB_LABEL_KEYS = [
+  'tabs.all',
+  'tabs.meal',
+  'tabs.board',
+  'tabs.notices',
+  'tabs.academicCalendar',
+] as const;
 const TAB_PATHS = ['/', '/meal', '/posts', '/notices', '/academic-calendar'];
 const TAB_SLUGS = ['', 'meal', 'posts', 'notices', 'academic-calendar'];
 
 function WebHomeLayout() {
+  const { t } = useTranslation(['home', 'common']);
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
@@ -38,7 +46,8 @@ function WebHomeLayout() {
     return idx === -1 ? 0 : idx;
   })();
 
-  const currentTab = TABS[activeIndex] ?? TABS[0];
+  const tabLabels = React.useMemo(() => TAB_LABEL_KEYS.map((labelKey) => t(labelKey)), [t]);
+  const currentTab = tabLabels[activeIndex] ?? tabLabels[0];
 
   const handleTabPress = (index: number) => {
     router.replace(TAB_PATHS[index] as any);
@@ -58,7 +67,7 @@ function WebHomeLayout() {
           <TouchableOpacity
             onPress={() => handleTabPress(0)}
             accessibilityRole="button"
-            accessibilityLabel="ALL 탭으로 이동"
+            accessibilityLabel={t('header.goToAllTab')}
           >
             <ThingoLogoSmall />
           </TouchableOpacity>
@@ -66,7 +75,7 @@ function WebHomeLayout() {
             <Link href="/search" asChild>
               <TouchableOpacity className="flex-1 flex-row items-center gap-2 rounded-full bg-grey-02 px-3 py-1.5">
                 <SearchIcon className="text-grey-30" />
-                <Text className="text-grey-40 text-body06">검색어를 입력하세요</Text>
+                <Text className="text-grey-40 text-body06">{t('header.searchPlaceholder')}</Text>
               </TouchableOpacity>
             </Link>
           </View>
@@ -75,7 +84,7 @@ function WebHomeLayout() {
             onPress={handleNotificationPress}
             hitSlop={4}
             accessibilityRole="button"
-            accessibilityLabel="알림"
+            accessibilityLabel={t('header.notifications')}
           >
             <NotificationIcon className="text-grey-80" showBadge={hasUnreadNotification} />
           </TouchableOpacity>
@@ -83,7 +92,7 @@ function WebHomeLayout() {
       </View>
 
       {/* 탭 네비게이션 */}
-      <TabBar tabs={TABS} currentTab={currentTab} onTabPress={handleTabPress} />
+      <TabBar tabs={tabLabels} currentTab={currentTab} onTabPress={handleTabPress} />
 
       {/* 컨텐츠 */}
       <Stack screenOptions={{ headerShown: false, animation: 'none' }} />
@@ -92,7 +101,7 @@ function WebHomeLayout() {
       <Dialog open={notificationDialogVisible} onOpenChange={setNotificationDialogVisible}>
         <DialogContent className="w-80 items-center gap-4 p-5" showCloseButton={false}>
           <DialogTitle className="text-grey-80 text-body04">
-            로그인이 필요한 서비스입니다.
+            {t('loginRequiredDialog.message')}
           </DialogTitle>
           <View className="w-full flex-row items-center gap-2">
             <Button
@@ -100,7 +109,7 @@ function WebHomeLayout() {
               variant="outline"
               onPress={() => setNotificationDialogVisible(false)}
             >
-              <Text>취소</Text>
+              <Text>{t('common:actions.cancel')}</Text>
             </Button>
             <Button
               className="flex-1 py-[7.5px]"
@@ -109,7 +118,7 @@ function WebHomeLayout() {
                 router.push('/login');
               }}
             >
-              <Text>로그인</Text>
+              <Text>{t('common:actions.login')}</Text>
             </Button>
           </View>
         </DialogContent>

@@ -15,6 +15,7 @@ import {
 } from '@/lib/maps/place-reviews';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import FavoriteSaveSheet, {
   type FavoriteSaveSheetHandle,
@@ -39,6 +40,7 @@ export default function PlaceDetailSheet({
   // 시트를 처음 열 높이(내용 위에서부터 "리뷰 N" 영역 바로 위까지, px). 지도 화면이 시트 중간 높이로 쓴다
   onPeekHeightChange?: (height: number) => void;
 }) {
+  const { t } = useTranslation('maps');
   const router = useRouter();
   const Icon = getMapIcon(place.iconKey ?? '', place.categoryCode);
   const { user } = useAuth();
@@ -180,7 +182,7 @@ export default function PlaceDetailSheet({
               {place.location ? (
                 <View className="flex-row items-center gap-1">
                   <View className="rounded bg-grey-02 px-1">
-                    <Text className="text-grey-60 text-caption02">도로명</Text>
+                    <Text className="text-grey-60 text-caption02">{t('place.roadAddress')}</Text>
                   </View>
                   <Text className="text-grey-80 text-caption02" numberOfLines={1}>
                     {place.location}
@@ -207,7 +209,7 @@ export default function PlaceDetailSheet({
             <View className="mt-2.5 gap-1 px-4">
               <View className="flex-row items-center">
                 <Text className="text-grey-40 text-body04">
-                  {place.operatingStatus || '운영 정보 없음'}
+                  {place.operatingStatus || t('place.noOperatingInfo')}
                 </Text>
                 {place.distanceMeters != null ? (
                   <>

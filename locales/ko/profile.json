@@ -1,1 +1,182 @@
-{}
+{
+  "myPage": {
+    "title": "마이페이지",
+    "profileSection": "프로필",
+    "noImage": "이미지 없음",
+    "editProfile": "프로필 수정",
+    "activitySection": "나의 활동",
+    "mapFavorites": "명지도 즐겨찾기",
+    "myPosts": "내가 작성한 게시물",
+    "myComments": "내가 작성한 댓글",
+    "likedPosts": "찜한 글",
+    "keywordAlarms": "키워드 알림 설정",
+    "blockedUsers": "차단한 사용자",
+    "infoSection": "정보",
+    "termsOfService": "Thingo 서비스 이용 약관",
+    "locationTerms": "위치기반 서비스 이용 약관",
+    "privacyPolicy": "개인정보 처리 방침",
+    "contact": "1:1 문의",
+    "logoutConfirm": "로그아웃 하시겠습니까?",
+    "deleteAccount": "탈퇴하기"
+  },
+  "guest": {
+    "loginRequired": "로그인이 필요해요",
+    "subtitle": "내 활동과 알림을 한 곳에서",
+    "checkingGoogleAccount": "구글 계정을 확인하고 있어요...",
+    "mjuGoogleOnly": "명지대 구글 계정(@mju.ac.kr)만 이용할 수 있어요",
+    "emailLogin": "이메일 계정으로 로그인"
+  },
+  "list": {
+    "totalCount_one": "총 {{count}}개",
+    "totalCount_other": "총 {{count}}개"
+  },
+  "myPosts": {
+    "title": "내가 작성한 게시물",
+    "empty": "작성한 게시물이 없습니다."
+  },
+  "myComments": {
+    "title": "내가 작성한 댓글",
+    "empty": "작성한 댓글이 없습니다."
+  },
+  "likedPosts": {
+    "title": "찜한 글",
+    "empty": "찜한 글이 없습니다."
+  },
+  "blockedUsers": {
+    "title": "차단한 사용자",
+    "empty": "차단한 사용자가 없습니다.",
+    "blockedAt": "차단일 {{date}}",
+    "unblock": "차단 해제",
+    "unblocking": "해제 중...",
+    "unblockFailed": "차단 해제 실패",
+    "unblockConfirmTitle": "'{{nickname}}' 차단을 해제하시겠어요?",
+    "unblockConfirmDescription": "차단을 해제하면 이 사용자가 작성한 게시판 글과\n댓글, 명지도 리뷰가 다시 노출됩니다."
+  },
+  "deleteAccount": {
+    "title": "회원 탈퇴",
+    "passwordCheck": "비밀번호 확인",
+    "confirmTitle": "탈퇴 확인",
+    "warning": "탈퇴 시 모든 회원 정보가 삭제되며 복구할 수 없습니다. 정말 탈퇴하시겠습니까?",
+    "passwordPlaceholder": "비밀번호를 입력하세요",
+    "processing": "처리 중...",
+    "submit": "탈퇴하기",
+    "failedTitle": "탈퇴 실패",
+    "failedMessage": "비밀번호를 확인해주세요."
+  },
+  "edit": {
+    "title": "프로필 수정",
+    "accountInfo": "계정 정보",
+    "email": "이메일",
+    "emailReadonly": "※ 이메일은 수정할 수 없습니다.",
+    "googleAccountNotice": "※ 학교 Google 계정으로 가입했습니다. 이메일 로그인도 쓰려면 로그인 화면의 비밀번호 찾기에서 비밀번호를 만들 수 있습니다.",
+    "currentPassword": "현재 비밀번호",
+    "currentPasswordPlaceholder": "현재 비밀번호를 입력하세요",
+    "newPassword": "새 비밀번호",
+    "newPasswordPlaceholder": "새 비밀번호를 입력하세요",
+    "passwordRule": "영문, 숫자, 특수문자 포함 8자 이상",
+    "confirmPassword": "새 비밀번호 확인",
+    "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
+    "changePassword": "비밀번호 변경하기",
+    "basicInfo": "기본 정보",
+    "profileImage": "프로필",
+    "uploading": "업로드 중...",
+    "uploadImage": "이미지 업로드",
+    "deleteProfileImage": "프로필 이미지 삭제",
+    "nickname": "닉네임",
+    "nicknamePlaceholder": "닉네임을 입력하세요",
+    "nicknameChecked": "확인 완료",
+    "checkNickname": "중복 확인",
+    "college": "단과대",
+    "collegePlaceholder": "단과대학을 선택해주세요",
+    "department": "학과",
+    "departmentPlaceholder": "학과를 선택해주세요",
+    "studentNumber": "학번",
+    "studentNumberReadonly": "※학번은 수정할 수 없습니다.",
+    "studentType": "구분",
+    "studentTypes": {
+      "STUDENT": "학생",
+      "GRADUATE_STUDENT": "대학원생"
+    },
+    "studentTypeNotice": "※ 홈 화면 학사일정에 선택한 구분의 일정만 보여요.",
+    "save": "저장하기",
+    "nicknameCheckTitle": "확인",
+    "passwordMismatch": "새 비밀번호가 일치하지 않습니다.",
+    "passwordChanged": "비밀번호가 변경되었습니다.",
+    "passwordChangeFailed": "비밀번호 변경에 실패했습니다.",
+    "nicknameAvailable": "사용 가능한 닉네임입니다.",
+    "nicknameTaken": "이미 사용 중인 닉네임입니다.",
+    "nicknameCheckRequired": "닉네임 중복 확인을 해주세요.",
+    "departmentRequired": "학과를 선택해주세요.",
+    "updateFailed": "정보 수정에 실패했습니다."
+  },
+  "keywordAlarms": {
+    "title": "키워드 알림 설정",
+    "inputPlaceholder": "알림 받을 키워드를 입력하세요.",
+    "register": "등록",
+    "registering": "등록 중",
+    "registerAccessibility": "키워드 등록",
+    "invalidFormat": "올바른 형식의 키워드를 입력해주세요.",
+    "minLengthGuide": "공백 제외 2글자 이상 입력해주세요.",
+    "categoryRequired": "알림을 받을 카테고리를 1개 이상 선택해 주세요.",
+    "maxKeywords": "키워드는 최대 {{max}}개까지 등록할 수 있어요.",
+    "recommended": "추천 키워드",
+    "selectRecommendedAccessibility": "{{keyword}} 키워드 선택",
+    "loadFailed": "키워드 목록을 불러오지 못했어요.",
+    "emptyTitle": "키워드를 등록하고",
+    "emptyDescription": "원하는 소식 가장 먼저 확인하세요",
+    "total_one": "총 {{count}}",
+    "total_other": "총 {{count}}",
+    "broadKeywordTitle": "현재 키워드는 많은 알림이 발생할 수 있습니다.",
+    "broadKeywordDescription": "더 정확한 검색을 위해 키워드를 구체적으로 입력해주세요.",
+    "reenter": "재입력",
+    "deleteConfirm": "‘{{keyword}}’ 키워드를 삭제하시겠습니까?",
+    "deleting": "삭제 중",
+    "createFailed": "키워드 등록 실패",
+    "updateFailed": "키워드 수정 실패",
+    "deleteFailed": "키워드 삭제 실패",
+    "toggleFailed": "알림 설정 실패",
+    "category": {
+      "label": "카테고리",
+      "selectAtLeastOne": "1개 이상 선택",
+      "selectAtLeastOneParenthesized": "(1개 이상 선택)",
+      "resetAccessibility": "카테고리 선택 리셋",
+      "options": {
+        "NOTICE": "공지사항",
+        "MJU_CALENDAR": "학사일정",
+        "COMMUNITY": "게시판",
+        "CAFETERIA": "학식"
+      }
+    },
+    "editModal": {
+      "title": "키워드 수정",
+      "closeAccessibility": "키워드 수정 닫기",
+      "dragToCloseAccessibility": "아래로 끌어 키워드 수정 닫기",
+      "deleteAccessibility": "{{keyword}} 키워드 삭제",
+      "keywordLabel": "키워드",
+      "keywordPlaceholder": "기존 키워드 텍스트 노출",
+      "saving": "저장 중"
+    },
+    "item": {
+      "turnOnAccessibility": "{{keyword}} 알림 켜기",
+      "turnOffAccessibility": "{{keyword}} 알림 끄기",
+      "editAccessibility": "{{keyword}} 키워드 수정"
+    }
+  },
+  "upload": {
+    "imageFailed": "이미지 업로드에 실패했습니다.",
+    "mediaFailed": "사진/영상 업로드에 실패했습니다.",
+    "videoTooLarge": "영상 용량은 최대 {{maxSize}}까지 업로드할 수 있습니다. 더 짧거나 용량이 작은 영상으로 다시 시도해주세요.",
+    "fileLoadFailed": "파일을 불러오지 못했습니다. 다른 파일을 선택하거나 앱을 다시 실행한 뒤 다시 시도해주세요.",
+    "requestFailed": "업로드 요청에 실패했습니다. 파일 용량을 줄이거나 네트워크 상태를 확인해주세요.",
+    "genericFailed": "업로드에 실패했습니다. 잠시 후 다시 시도해주세요.",
+    "timeout": "업로드 시간이 초과되었습니다. 더 짧거나 용량이 작은 파일로 다시 시도해주세요.",
+    "invalidResponse": "업로드 응답을 확인할 수 없습니다.",
+    "fileTooLarge": "파일 용량이 너무 큽니다. 더 짧거나 용량이 작은 영상으로 다시 시도해주세요.",
+    "compressFailed": "이미지 크기를 1MB 이하로 줄일 수 없습니다. 다른 이미지를 선택해주세요."
+  },
+  "contact": {
+    "mailSubject": "문의 내용을 작성해주세요",
+    "mailBody": "안녕하세요,\n\n문의사항을 아래에 작성해주세요.\n\n- 이름:\n- 연락처:\n- 문의 내용:",
+    "mailAppMissing": "mail 앱이 설치되어있지 않습니다."
+  }
+}

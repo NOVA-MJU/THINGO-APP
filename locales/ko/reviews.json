@@ -1,1 +1,241 @@
-{}
+{
+  "writeReview": "리뷰 쓰기",
+  "community": {
+    "title": "커뮤니티",
+    "comingSoon": "곧 만나볼 수 있어요!",
+    "mediaTitle": "사진·영상",
+    "addPhoto": "사진 추가",
+    "reviewsTitle": "리뷰",
+    "sort": {
+      "accessibilityLabel": "리뷰 정렬 선택",
+      "latest": "최신순",
+      "likes": "좋아요순"
+    },
+    "emptyTitle": "아직 리뷰가 없어요",
+    "emptyDescription": "다녀왔다면 첫 리뷰의 주인공이 되어주세요"
+  },
+  "alerts": {
+    "deleteFailed": "리뷰 삭제 실패",
+    "notDeletable": "삭제할 수 있는 리뷰가 아닙니다.",
+    "reportSubmitted": "신고가 접수되었습니다.",
+    "reportFailed": "신고 접수 실패",
+    "blockFailed": "사용자 차단 실패",
+    "blockTargetMissing": "차단할 사용자 정보를 찾을 수 없습니다.",
+    "likeFailed": "좋아요 처리 실패",
+    "hidePhotosFailed": "사진을 숨기지 못했어요"
+  },
+  "deleteDialog": {
+    "title": "리뷰를 삭제하시겠습니까?",
+    "description": "삭제한 리뷰는 복구할 수 없습니다.",
+    "cancelAccessibilityLabel": "리뷰 삭제 취소",
+    "confirmAccessibilityLabel": "리뷰 삭제 확인",
+    "deleting": "삭제 중"
+  },
+  "blockDialog": {
+    "title": "'{{nickname}}' 차단하시겠어요?",
+    "description": "차단하면 이 사용자가 작성한 모든 게시판 글과\n댓글, 명지도 리뷰가 즉시 숨겨집니다.",
+    "notice": "(상대방에게는 차단 사실을 알리지 않아요.)",
+    "blocking": "차단 중...",
+    "block": "차단"
+  },
+  "report": {
+    "title": "신고 사유를 알려주세요.",
+    "etcPlaceholder": "신고 사유를 입력해주세요.",
+    "submitting": "신고 중...",
+    "submit": "신고하기",
+    "reasons": {
+      "commercialAd": {
+        "title": "상업적 광고 및 홍보성",
+        "description": "영리 목적의 홍보·판매, 타 서비스나 사이트 가입 유도"
+      },
+      "inappropriate": {
+        "title": "주제 및 서비스 성격에 부적절함",
+        "description": "게시판 주제나 장소와 무관한 내용, 무의미한 초성·도배·낚시"
+      },
+      "abuse": {
+        "title": "욕설/비하/인신공격",
+        "description": "특정인이나 단체에 대한 비방, 명예훼손, 학우 간 분란 조장"
+      },
+      "obscene": {
+        "title": "음란성/불건전한 내용",
+        "description": "선정적인 내용, 불건전한 만남 유도, 불법촬영물 등 유통"
+      },
+      "privacyScam": {
+        "title": "개인정보 노출 및 사칭/사기",
+        "description": "개인 실명·연락처·SNS ID 노출, 관리자 사칭, 사기 의심"
+      },
+      "etc": {
+        "title": "기타"
+      }
+    }
+  },
+  "prompt": {
+    "question": "어떠셨나요?",
+    "description": "명지대생의 솔직한 후기를 남겨주세요!"
+  },
+  "review": {
+    "mine": "내 리뷰",
+    "options": "리뷰 옵션",
+    "report": "신고하기",
+    "blockAuthor": "이 사람 차단",
+    "expandAccessibilityLabel": "리뷰 더보기",
+    "moreEllipsis": "... 더보기",
+    "collapseAccessibilityLabel": "리뷰 접기",
+    "collapse": "접기",
+    "viewCount_one": "조회 {{count}}",
+    "viewCount_other": "조회 {{count}}",
+    "nicknameFallback": "닉네임"
+  },
+  "keywords": {
+    "tasty": "맛있음",
+    "again": "또갈집",
+    "value": "가성비",
+    "generous": "양 혜자",
+    "fresh": "재료 신선",
+    "not-bad": "낫배드",
+    "neat": "깔끔함",
+    "cozy": "아늑함",
+    "open": "느좋",
+    "premium": "고급짐",
+    "focus": "집중 굿",
+    "solo": "혼밥 굿",
+    "kind": "친절함",
+    "clean": "청결함",
+    "toilet-clean": "화장실 깨끗",
+    "takeout": "단체 가능",
+    "adult": "어른 식사 대접",
+    "none": "적절한 키워드 없음"
+  },
+  "write": {
+    "keywordGroups": {
+      "food": "음식/가격",
+      "mood": "분위기",
+      "etc": "기타"
+    },
+    "editFailed": "리뷰 수정 실패",
+    "submitFailed": "리뷰 등록 실패",
+    "placeNameFallback": "장소명",
+    "keywordTitle": "어떤 곳이었나요?",
+    "keywordDescription": "가장 공감되는 키워드를 골라주세요.(1-5개)",
+    "mediaTitle": "사진/영상 추가",
+    "optional": "(선택)",
+    "mediaGuide": "타인의 얼굴이 나오거나 장소와 관련없는 사진 등록은 자제해 주세요.",
+    "removeMediaGuide": "빼고 싶은 사진의 X를 누른 뒤 아래 '리뷰 수정'을 누르면 그 사진만 지워져요.",
+    "removeMediaAccessibilityLabel": "{{position}}번째 사진 빼기",
+    "contentTitle": "리뷰를 작성해주세요",
+    "contentDescription": "실제 방문 경험을 바탕으로 이 곳의 팁과 후기를 남겨주세요.",
+    "contentPlaceholder": "욕설, 비방, 광고성 내용, 타인의 명예를 훼손하는 리뷰 작성 시 서비스\n이용이 제한될 수 있습니다",
+    "submit": "리뷰 등록",
+    "submitting": "등록 중...",
+    "edit": "리뷰 수정",
+    "editing": "수정 중...",
+    "exitDialogTitle": "리뷰 작성을 취소하시겠습니까?"
+  },
+  "media": {
+    "deleteConfirmTitle": "리뷰를 삭제할까요?",
+    "deleteConfirmDescription": "삭제한 리뷰와 사진은 되돌릴 수 없어요.",
+    "noImage": "이미지 없음",
+    "ownReviewActionsAccessibilityLabel": "내 리뷰 수정·삭제",
+    "placePhotoCaption": "{{placeName}} 사진입니다.",
+    "openContentAccessibilityLabel": "리뷰 내용 전체보기",
+    "video": "영상"
+  },
+  "dismissPhotos": {
+    "placeGone": "지금은 없어진 가게예요",
+    "notThisPlace": "이 가게 사진이 아니에요",
+    "title": "이 사진들을 숨길까요?",
+    "description": "다시 제안하지 않아요. 사진첩의 사진은 그대로 있어요."
+  },
+  "visitedButton": {
+    "findAccessibilityLabel": "내 사진으로 다녀온 곳 찾기",
+    "find": "다녀온 곳 찾기",
+    "finding": "찾는 중",
+    "hidePinsAccessibilityLabel": "다녀온 곳 핀 숨기기",
+    "showPinsAccessibilityLabel_one": "다녀온 곳 {{count}}곳 지도에 보기",
+    "showPinsAccessibilityLabel_other": "다녀온 곳 {{count}}곳 지도에 보기",
+    "label_one": "다녀온 곳 {{count}}",
+    "label_other": "다녀온 곳 {{count}}"
+  },
+  "myPhotos": {
+    "takenHereCount_one": "여기서 찍은 내 사진 {{count}}장",
+    "takenHereCount_other": "여기서 찍은 내 사진 {{count}}장",
+    "onlyMe": "나만 보여요",
+    "hideAccessibilityLabel": "이 사진들 숨기기",
+    "writeWithPhotos_one": "사진 {{count}}장으로 리뷰 쓰기",
+    "writeWithPhotos_other": "사진 {{count}}장으로 리뷰 쓰기",
+    "foundByLocation": "사진 위치로 찾았어요. 리뷰에 올린 사진만 다른 사람에게 보여요.",
+    "viewLargeAccessibilityLabel": "내 사진 크게 보기"
+  },
+  "photoPicker": {
+    "selectForReviewAccessibilityLabel": "리뷰에 올릴 사진으로 고르기"
+  },
+  "emptyMedia": {
+    "title": "아직 등록된 사진이 없어요",
+    "description": "메뉴, 음식, 가게 분위기 무엇이든 좋아요",
+    "addFirstPhoto": "첫 사진 올리고 리뷰 쓰기",
+    "searchingMine": "내 사진첩에서 여기서 찍은 사진을 찾는 중",
+    "findMine": "내 사진첩에서 여기서 찍은 사진 찾기"
+  },
+  "photoViewer": {
+    "doneAccessibilityLabel_one": "{{count}}장 고르고 완료",
+    "doneAccessibilityLabel_other": "{{count}}장 고르고 완료",
+    "showPhotoAccessibilityLabel": "{{position}}번째 사진 보기",
+    "viewLargeAccessibilityLabel": "사진 크게 보기"
+  },
+  "gallery": {
+    "photoAccessibilityLabel": "장소 사진 {{position}} / {{total}}"
+  },
+  "photoCount_one": "사진 {{count}}장",
+  "photoCount_other": "사진 {{count}}장",
+  "visitArea": {
+    "title_one": "이 주변에서 찍은 내 사진 {{count}}장",
+    "title_other": "이 주변에서 찍은 내 사진 {{count}}장",
+    "description_one": "건물 {{count}}곳에서 찍었어요. 건물을 고르면 그 건물 가게와 함께 리뷰를 쓸 수 있어요.",
+    "description_other": "건물 {{count}}곳에서 찍었어요. 건물을 고르면 그 건물 가게와 함께 리뷰를 쓸 수 있어요.",
+    "choosePlace": "가게 고르기"
+  },
+  "visitCandidates": {
+    "notNearbyPhotos": "고른 사진은 이 근처 가게 사진이 아니에요",
+    "question": "어느 가게였나요?",
+    "sameVisitSection": "같이 찍은 사진을 리뷰에 올린 곳",
+    "buildingSection_one": "이 건물 가게",
+    "buildingSection_other": "이 건물들 가게",
+    "nearbySection": "주변 가게",
+    "moreNearby": "주변 가게 더 보기",
+    "searchPlaceholder": "목록에 없으면 가게 이름으로 찾기",
+    "clearSearch": "검색어 지우기",
+    "noSearchResults": "찾는 가게가 없어요. 띵고에 아직 없는 가게일 수 있어요"
+  },
+  "visitGroup": {
+    "moveToPhotoAccessibilityLabel": "이 사진을 찍은 곳으로 지도 옮기기",
+    "placeAndOthers_one": "{{placeName}} 외 {{count}}곳",
+    "placeAndOthers_other": "{{placeName}} 외 {{count}}곳"
+  },
+  "visitPhotos": {
+    "buildingTitle_one": "이 건물에서 찍은 내 사진 {{count}}장",
+    "buildingTitle_other": "이 건물에서 찍은 내 사진 {{count}}장",
+    "selectedGuide_one": "사진 {{count}}장 선택 · 아래에서 가게를 누르면 이 사진으로 리뷰를 써요",
+    "selectedGuide_other": "사진 {{count}}장 선택 · 아래에서 가게를 누르면 이 사진으로 리뷰를 써요",
+    "selectGuide": "올릴 사진을 고르고 아래에서 가게를 눌러주세요"
+  },
+  "photoSuggestions": {
+    "uploadFailed": "사진을 올리지 못했어요",
+    "maxCountReached_one": "사진은 최대 {{count}}개까지 올릴 수 있어요",
+    "maxCountReached_other": "사진은 최대 {{count}}개까지 올릴 수 있어요",
+    "permissionDenied": "사진 접근이 꺼져 있어 이 장소 사진을 못 찾았어요.",
+    "openSettings": "설정에서 켜기",
+    "title": "여기서 찍은 사진",
+    "selectMorePhotos": "사진 더 선택하기",
+    "tapToAdd": "탭해서 추가",
+    "searching": "사진첩에서 {{placeName}} 사진을 찾고 있어요",
+    "readFailed": "사진첩을 읽지 못했어요.",
+    "emptyTitle": "이 장소에서 찍은 사진이 없어요",
+    "emptyDescription": "실내 사진은 위치가 안 잡힐 수 있어요.\n위의 + 버튼으로 골라주세요.",
+    "inviteTitle": "여기서 찍은 사진, 바로 찾아드릴까요?",
+    "inviteDescription": "사진 위치로 {{placeName}} 사진만 골라드려요.\n위치 정보는 폰 밖으로 나가지 않아요.",
+    "inviteButton": "사진 찾아보기",
+    "selectedPhotoAccessibilityLabel": "선택된 사진 {{position}}번",
+    "selectPhotoAccessibilityLabel": "사진 선택",
+    "originalLoadFailed": "사진 원본을 불러오지 못했어요. iCloud 사진이면 잠시 후 다시 시도해주세요."
+  }
+}

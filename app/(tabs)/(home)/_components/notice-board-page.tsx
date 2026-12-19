@@ -8,15 +8,16 @@ import { format } from 'date-fns';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ClipboardPen } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
 type BoardCategoryTab = 'info' | 'free';
 
-const BOARD_TABS: { key: BoardCategoryTab; label: string }[] = [
-  { key: 'info', label: '정보 게시판' },
-  { key: 'free', label: '자유 게시판' },
-];
+const BOARD_TABS = [
+  { key: 'info', labelKey: 'board.tabs.info' },
+  { key: 'free', labelKey: 'board.tabs.free' },
+] as const satisfies readonly { key: BoardCategoryTab; labelKey: string }[];
 
 const CATEGORY_MAP: Record<BoardCategoryTab, Exclude<CommunityCategory, 'ALL'>> = {
   info: 'NOTICE',
@@ -38,9 +39,9 @@ function formatBoardDate(item: Board) {
   return format(parseUTCDate(date), 'yyyy.MM.dd');
 }
 
-function getBoardPreview(item: Board) {
+function getBoardPreview(item: Board, emptyPreviewText: string) {
   const preview = item.previewContent.trim();
-  return preview.length > 0 ? preview : '등록된 본문 미리보기가 없습니다.';
+  return preview.length > 0 ? preview : emptyPreviewText;
 }
 
 type BoardCardProps = {
@@ -49,6 +50,7 @@ type BoardCardProps = {
 };
 
 function BoardCard({ item, onPress }: BoardCardProps) {
+  const { t } = useTranslation('home');
   return (
     <Pressable
       onPress={onPress}
@@ -64,7 +66,7 @@ function BoardCard({ item, onPress }: BoardCardProps) {
           </View>
 
           <Text className="pr-2 text-[14px] leading-[18px] text-black" numberOfLines={2}>
-            {getBoardPreview(item)}
+            {getBoardPreview(item, t('board.noPreview'))}
           </Text>
         </View>
 
@@ -89,6 +91,7 @@ function BoardCard({ item, onPress }: BoardCardProps) {
 }
 
 function WriteButton({ bottomOffset, onPress }: { bottomOffset: number; onPress: () => void }) {
+  const { t } = useTranslation('home');
   return (
     <Pressable
       onPress={onPress}
@@ -105,33 +108,36 @@ function WriteButton({ bottomOffset, onPress }: { bottomOffset: number; onPress:
     >
       <View className="items-center justify-center">
         <ClipboardPen size={24} color="#E8F1FF" strokeWidth={2} />
-        <Text className="text-blue-05 text-caption02">글남기기</Text>
+        <Text className="text-blue-05 text-caption02">{t('board.write')}</Text>
       </View>
     </Pressable>
   );
 }
 
 function EmptyState() {
+  const { t } = useTranslation('home');
   return (
     <View className="items-center justify-center px-6 py-20">
-      <Text className="text-black text-body04">등록된 게시글이 없습니다.</Text>
-      <Text className="mt-1 text-grey-40 text-body05">첫 번째 글을 작성해보세요.</Text>
+      <Text className="text-black text-body04">{t('board.empty')}</Text>
+      <Text className="mt-1 text-grey-40 text-body05">{t('board.writeFirstPost')}</Text>
     </View>
   );
 }
 
 function ErrorState({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation(['home', 'common']);
   return (
     <View className="items-center justify-center px-6 py-20">
-      <Text className="text-black text-body04">게시글 목록을 불러오지 못했습니다.</Text>
+      <Text className="text-black text-body04">{t('board.loadFailed')}</Text>
       <Pressable onPress={onRetry} className="mt-4 rounded-full border border-blue-20 px-4 py-2">
-        <Text className="text-blue-35 text-body05">다시 시도</Text>
+        <Text className="text-blue-35 text-body05">{t('common:actions.retry')}</Text>
       </Pressable>
     </View>
   );
 }
 
 function NoticeBoardScreen() {
+  const { t } = useTranslation('home');
   const router = useRouter();
   const { boardCategory, page } = useLocalSearchParams<{
     boardCategory?: string;
@@ -235,7 +241,7 @@ function NoticeBoardScreen() {
                   activeCategory === tab.key ? 'text-black text-body04' : 'text-grey-40 text-body05'
                 )}
               >
-                {tab.label}
+                {t(tab.labelKey)}
               </Text>
             </Pressable>
           ))}
@@ -255,9 +261,14 @@ function NoticeBoardScreen() {
           <View>
             <View className="px-4 pb-3">
               <Text className="text-black text-title03">
-                {BOARD_TABS.find((tab) => tab.key === activeCategory)?.label}
+                {t(
+                  BOARD_TABS.find((tab) => tab.key === activeCategory)?.labelKey ??
+                    'board.tabs.info'
+                )}
               </Text>
-              <Text className="mt-1 text-grey-40 text-body05">총 {totalElements}개</Text>
+              <Text className="mt-1 text-grey-40 text-body05">
+                {t('board.totalCount', { count: totalElements })}
+              </Text>
             </View>
 
             {loading ? (

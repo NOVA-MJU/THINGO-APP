@@ -1,1 +1,110 @@
-{}
+{
+  "tabs": {
+    "all": "ALL",
+    "meal": "학식",
+    "board": "게시판",
+    "notices": "공지사항",
+    "academicCalendar": "학사일정"
+  },
+  "header": {
+    "goToAllTab": "ALL 탭으로 이동",
+    "searchPlaceholder": "검색어를 입력하세요",
+    "notifications": "알림"
+  },
+  "loginRequiredDialog": {
+    "message": "로그인이 필요한 서비스입니다."
+  },
+  "noticeCategories": {
+    "all": "전체",
+    "general": "일반",
+    "academic": "학사",
+    "scholarship": "장학",
+    "career": "진로",
+    "activity": "학생활동",
+    "rule": "학칙개정"
+  },
+  "boardCategories": {
+    "free": "자유게시판",
+    "notice": "공지게시판"
+  },
+  "meal": {
+    "breakfast": "조식",
+    "lunch": "중식",
+    "dinner": "석식",
+    "noMenu": "식단 정보가 없습니다.",
+    "today": "오늘",
+    "location": "인문캠퍼스 학생회관 3층 식당",
+    "prices": "조식 ₩1,000 | 중식·석식 ₩6,500",
+    "weekdaysOnly": "*평일만 운영됩니다."
+  },
+  "mealRating": {
+    "score_one": "{{count}}점",
+    "score_other": "{{count}}점",
+    "rateFailedTitle": "평점 등록 실패",
+    "rateFailedMessage": "평점을 남기지 못했어요",
+    "beFirst": "첫 별점의 주인공이 되어보세요",
+    "noRatings": "평점이 없어요",
+    "myRating": "내 평점",
+    "howWasMenu": "오늘 메뉴 어땠나요?"
+  },
+  "allScreen": {
+    "mondayBreakfast": "월요일 조식",
+    "viewMealMenu": "{{meal}} 식단 보기",
+    "viewAcademicCalendar": "학사일정 보기",
+    "noUpcomingEvents": "예정된 학사일정이 없습니다.",
+    "hotNotices": "HOT 공지사항",
+    "hotNoticesDescription": "최근 일주일간 가장 많은 조회 수",
+    "moreNotices": "공지사항 더보기",
+    "moreAcademicCalendar": "학사일정 더보기",
+    "noEventsToday": "오늘 일정이 없습니다.",
+    "hotBoard": "HOT 게시판",
+    "hotBoardDescription": "모두가 가장 보고 싶은 글",
+    "moreBoard": "게시판 더보기"
+  },
+  "academicCalendar": {
+    "tabs": {
+      "calendar": "캘린더",
+      "notice": "학사공지"
+    },
+    "filters": {
+      "all": "전체",
+      "undergrad": "학부",
+      "graduate": "대학원",
+      "holiday": "휴일"
+    },
+    "legend": {
+      "all": "전체 (학부·대학원)"
+    },
+    "monthTitleFormat": "yyyy년 M월",
+    "selectDate": "날짜를 선택하세요",
+    "noEvents": "일정이 없습니다."
+  },
+  "news": {
+    "sources": {
+      "all": "전체",
+      "official": "명지대학교",
+      "broadcast": "명대방송국"
+    }
+  },
+  "newspaper": {
+    "categories": {
+      "all": "전체",
+      "report": "보도",
+      "society": "사회"
+    },
+    "empty": "등록된 기사가 없습니다."
+  },
+  "board": {
+    "tabs": {
+      "info": "정보 게시판",
+      "free": "자유 게시판"
+    },
+    "noPreview": "등록된 본문 미리보기가 없습니다.",
+    "write": "글남기기",
+    "empty": "등록된 게시글이 없습니다.",
+    "writeFirstPost": "첫 번째 글을 작성해보세요.",
+    "loadFailed": "게시글 목록을 불러오지 못했습니다.",
+    "totalCount_one": "총 {{count}}개",
+    "totalCount_other": "총 {{count}}개"
+  }
+}

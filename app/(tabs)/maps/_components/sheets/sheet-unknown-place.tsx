@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, TouchableOpacity, View } from 'react-native';
 
 // 네이버 지도 기본 글자(가게·장소)를 눌렀는데 우리 DB에 없는 곳일 때.
@@ -35,6 +36,7 @@ export default function UnknownPlaceSheet({
   // 서버에 장소가 생기면 이 시트를 그 장소 상세로 바꾼다. 리뷰를 쓰고 돌아오면 다른 가게처럼 리뷰가 보인다
   onPlaceCreated: (placeId: number) => void;
 }) {
+  const { t } = useTranslation(['maps', 'common']);
   const router = useRouter();
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
@@ -63,7 +65,10 @@ export default function UnknownPlaceSheet({
         showLoginRequiredModal();
         return;
       }
-      showAlert('리뷰를 쓸 수 없어요', getApiErrorMessage(error, '잠시 후 다시 시도해 주세요.'));
+      showAlert(
+        t('unknownPlace.reviewErrorTitle'),
+        getApiErrorMessage(error, t('common:errors.tryAgainLater'))
+      );
     },
   });
 
@@ -84,7 +89,7 @@ export default function UnknownPlaceSheet({
         </Text>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('common:actions.close')}
           hitSlop={4}
           onPress={onClose}
           className="h-7 w-7 items-center justify-center rounded-full bg-grey-02"
@@ -94,7 +99,7 @@ export default function UnknownPlaceSheet({
       </View>
 
       <View className="gap-2">
-        <Text className="text-grey-80 text-body06">어떤 가게인가요?</Text>
+        <Text className="text-grey-80 text-body06">{t('unknownPlace.whatKind')}</Text>
         <View className="flex-row flex-wrap gap-2">
           {DAEDONG_PLACE_CATEGORIES.map((category) => {
             const selected = category.code === categoryCode;
@@ -110,7 +115,7 @@ export default function UnknownPlaceSheet({
                 )}
               >
                 <Text className={cn('text-caption02', selected ? 'text-blue-35' : 'text-grey-60')}>
-                  {category.label}
+                  {t(category.labelKey)}
                 </Text>
               </Pressable>
             );
@@ -132,7 +137,7 @@ export default function UnknownPlaceSheet({
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <Text className={cn('text-body04', categoryCode ? 'text-white' : 'text-grey-40')}>
-              {categoryCode ? '리뷰 쓰기' : '가게 종류를 골라 주세요'}
+              {categoryCode ? t('unknownPlace.writeReview') : t('unknownPlace.chooseKind')}
             </Text>
           )}
         </TouchableOpacity>
@@ -142,7 +147,7 @@ export default function UnknownPlaceSheet({
           onPress={() => openLink(`https://map.naver.com/p/search/${encodeURIComponent(caption)}`)}
           className="h-11 flex-row items-center justify-center gap-1.5 rounded-xl bg-grey-02"
         >
-          <Text className="text-grey-80 text-body04">네이버 지도에서 보기</Text>
+          <Text className="text-grey-80 text-body04">{t('unknownPlace.openNaverMap')}</Text>
           <ExternalLinkIcon size={14} className="text-grey-60" />
         </TouchableOpacity>
       </View>

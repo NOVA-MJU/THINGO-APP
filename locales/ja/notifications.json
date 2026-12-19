@@ -1,1 +1,14 @@
-{}
+{
+  "title": "通知",
+  "settings": "通知設定",
+  "markAllRead": "すべて既読",
+  "empty": "新しい通知はありません",
+  "addKeyword": "キーワードを追加",
+  "errors": {
+    "markReadFailed": "既読にできませんでした。しばらくしてからもう一度お試しください。",
+    "markAllReadFailed": "すべて既読にできませんでした。しばらくしてからもう一度お試しください。",
+    "openLinkFailed": "リンク先のページを開けません。"
+  },
+  "itemAccessibilityLabel": "{{category}}の通知、{{title}}",
+  "androidChannelName": "基本の通知"
+}

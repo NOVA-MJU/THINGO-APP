@@ -8,6 +8,7 @@ import { formatMapDistance, getOperatingStatusClassName } from '@/lib/maps/forma
 import { getMapIcon, getMapIconClassName } from '@/lib/maps/icons';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity, View } from 'react-native';
 import FavoriteSaveSheet, { type FavoriteSaveSheetHandle } from './favorite-save-sheet';
 
@@ -18,6 +19,7 @@ interface MapSearchSummaryProps {
 
 // 이 시트는 사용하지 않음
 export default function MapSearchSummary({ item, onClose }: MapSearchSummaryProps) {
+  const { t } = useTranslation('maps');
   const Icon = getMapIcon(item.iconKey, item.categoryCode);
   const secondaryText = item.classroomCode || item.location;
   const { user } = useAuth();
@@ -45,7 +47,7 @@ export default function MapSearchSummary({ item, onClose }: MapSearchSummaryProp
               {item.name}
             </Text>
             <Text className="text-grey-80 text-body05" numberOfLines={1}>
-              {secondaryText ?? (item.type === 'BUILDING' ? '건물' : '장소')}
+              {secondaryText ?? (item.type === 'BUILDING' ? t('kind.building') : t('kind.place'))}
             </Text>
           </View>
           <TouchableOpacity hitSlop={4} onPress={onFavoritePress}>
@@ -87,7 +89,7 @@ export default function MapSearchSummary({ item, onClose }: MapSearchSummaryProp
 
         {item.location && item.location !== secondaryText && (
           <View className="mx-4 mt-3 rounded-xl bg-grey-02 px-4 py-3">
-            <Text className="text-grey-40 text-caption01">위치</Text>
+            <Text className="text-grey-40 text-caption01">{t('detail.location')}</Text>
             <Text className="mt-1 text-grey-80 text-body05">{item.location}</Text>
           </View>
         )}

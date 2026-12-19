@@ -29,25 +29,25 @@ import { cn } from '@/lib/utils';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import type { GestureResponderEvent } from 'react-native';
 import { ActivityIndicator, FlatList, Pressable, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // 즐겨찾기 정렬 옵션. 서버 sort 파라미터(latest/name/place_added)와 1:1 매핑된다.
-const SORT_OPTIONS = ['최신순', '가나다순', '장소 추가순'] as const;
-type SortOption = (typeof SORT_OPTIONS)[number];
+const SORT_OPTIONS: FavoriteGroupSort[] = ['latest', 'name', 'place_added'];
 
-const SORT_OPTION_TO_API: Record<SortOption, FavoriteGroupSort> = {
-  최신순: 'latest',
-  가나다순: 'name',
-  '장소 추가순': 'place_added',
-};
+const SORT_OPTION_LABEL_KEYS = {
+  latest: 'sort.latest',
+  name: 'sort.name',
+  place_added: 'sort.placeAdded',
+} as const satisfies Record<FavoriteGroupSort, string>;
 
 // favoriteGroupsQuery.data가 없을 때 매 렌더마다 새 배열을 만들지 않도록 고정 참조로 둠
 const EMPTY_FAVORITE_GROUPS: FavoriteGroup[] = [];
 
 // 그룹 아이템 케밥 메뉴 옵션
-const GROUP_MENU_OPTIONS = ['수정하기', '삭제하기'] as const;
+const GROUP_MENU_OPTIONS = ['edit', 'delete'] as const;
 
 // FlatList keyExtractor/케밥 메뉴 열림 상태 등에 쓰는 그룹 식별자.
 // '버스'는 실제 그룹 로우가 없어 id가 null로 내려오므로, 그럴 때는 type(SYSTEM_BUS는 유일)으로 대체한다.
@@ -58,10 +58,11 @@ function getGroupKey(group: FavoriteGroup): string {
 // 마이페이지 > 명지도 즐겨찾기. 로그인 필수 화면 가드는 app/(tabs)/profile/_layout.tsx가
 // 이미 담당하므로(!user면 /login으로 리다이렉트) 이 화면에서 별도로 처리하지 않는다.
 export default function ProfileMapsFavoritesScreen() {
+  const { t } = useTranslation(['favorites', 'common']);
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [isSortMenuOpen, setSortMenuOpen] = React.useState(false);
-  const [sortOption, setSortOption] = React.useState<SortOption>('최신순');
+  const [sortOption, setSortOption] = React.useState<FavoriteGroupSort>('latest');
   // 케밥 메뉴가 열려있는 그룹 key와, 눌린 위치(pageY) — 메뉴를 그 아래에 띄우는 데 사용
   const [openGroupMenuKey, setOpenGroupMenuKey] = React.useState<string | null>(null);
   const [groupMenuAnchorY, setGroupMenuAnchorY] = React.useState(0);
@@ -80,7 +81,7 @@ export default function ProfileMapsFavoritesScreen() {
   );
 
   const queryClient = useQueryClient();
-  const apiSort = SORT_OPTION_TO_API[sortOption];
+  const apiSort = sortOption;
   const favoriteGroupsQuery = useQuery({
     queryKey: ['favorite-groups', apiSort],
     queryFn: () => getFavoriteGroups(apiSort),
@@ -95,8 +96,8 @@ export default function ProfileMapsFavoritesScreen() {
     },
     onError: (error) => {
       showAlert(
-        '그룹 삭제 실패',
-        getFavoriteGroupErrorMessage(error, '잠시 후 다시 시도해주세요.')
+        t('deleteGroup.failed'),
+        getFavoriteGroupErrorMessage(error, t('common:errors.tryAgainLater'))
       );
     },
   });
@@ -120,7 +121,7 @@ export default function ProfileMapsFavoritesScreen() {
       // TODO: '버스' 그룹은 여러 정류장/노선 즐겨찾기를 합친 가상 항목이라 id가 없다.
       // 지금은 /maps 메인 화면의 바텀시트가 정류장 하나를 선택해야만 도착정보를 보여줄 수 있어서
       // 바로 연결할 화면이 없다 — 즐겨찾기한 정류장/노선을 모아 보여주는 화면이 필요하다.
-      showAlert('버스', '준비 중인 기능입니다.');
+      showAlert(t('busGroup.title'), t('busGroup.comingSoon'));
       return;
     }
     setPendingGroupKey(getGroupKey(group));
@@ -160,7 +161,7 @@ export default function ProfileMapsFavoritesScreen() {
     <View className="flex-1 bg-white">
       {/* 앱 헤더 */}
       <View style={{ paddingTop: insets.top }}>
-        <AppHeader title="즐겨찾기" />
+        <AppHeader title={t('title')} />
       </View>
 
       {/* 즐겨찾기 그룹 목록 */}
@@ -179,7 +180,9 @@ export default function ProfileMapsFavoritesScreen() {
                 setSortMenuOpen((prev) => !prev);
               }}
             >
-              <Text className="text-grey-60 text-caption02">{sortOption}</Text>
+              <Text className="text-grey-60 text-caption02">
+                {t(SORT_OPTION_LABEL_KEYS[sortOption])}
+              </Text>
               <View style={isSortMenuOpen ? { transform: [{ rotate: '180deg' }] } : undefined}>
                 <ArrowDownIcon size={14} className="text-grey-40" />
               </View>
@@ -198,9 +201,9 @@ export default function ProfileMapsFavoritesScreen() {
             {favoriteGroupsQuery.isLoading ? (
               <ActivityIndicator color="#2587ff" />
             ) : favoriteGroupsQuery.isError ? (
-              <Text className="text-grey-30 text-body05">목록을 불러오지 못했습니다</Text>
+              <Text className="text-grey-30 text-body05">{t('loadError')}</Text>
             ) : (
-              <Text className="text-grey-30 text-body05">즐겨찾기 그룹이 없습니다</Text>
+              <Text className="text-grey-30 text-body05">{t('groupList.empty')}</Text>
             )}
           </View>
         }
@@ -231,7 +234,7 @@ export default function ProfileMapsFavoritesScreen() {
                 !item.system && (
                   <TouchableOpacity
                     accessibilityRole="button"
-                    accessibilityLabel={`${item.name} 그룹 메뉴`}
+                    accessibilityLabel={t('groupMenu.accessibilityLabel', { name: item.name })}
                     hitSlop={8}
                     onPress={(event) => onGroupMenuPress(item, event)}
                   >
@@ -282,7 +285,7 @@ export default function ProfileMapsFavoritesScreen() {
                     option === sortOption ? 'text-blue-35' : 'text-grey-30'
                   )}
                 >
-                  {option}
+                  {t(SORT_OPTION_LABEL_KEYS[option])}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -313,12 +316,12 @@ export default function ProfileMapsFavoritesScreen() {
                 key={option}
                 className="items-center px-2 py-1"
                 onPress={() =>
-                  option === '수정하기'
+                  option === 'edit'
                     ? onEditGroupPress(openGroupMenuGroup)
                     : onDeleteGroupPress(openGroupMenuGroup)
                 }
               >
-                <Text className="text-grey-30 text-caption02">{option}</Text>
+                <Text className="text-grey-30 text-caption02">{t(`groupMenu.${option}`)}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -336,7 +339,7 @@ export default function ProfileMapsFavoritesScreen() {
         onPress={onNewGroupPress}
       >
         <PlusIcon size={14} className="text-blue-35" />
-        <Text className="text-blue-35 text-body04">새 그룹 추가</Text>
+        <Text className="text-blue-35 text-body04">{t('addGroup')}</Text>
       </TouchableOpacity>
 
       {/* 새 그룹 추가 / 그룹명 수정 바텀시트 */}
@@ -353,10 +356,10 @@ export default function ProfileMapsFavoritesScreen() {
         >
           <DialogHeader className="gap-1">
             <DialogTitle className="text-center text-grey-80 text-body04">
-              {`'${deleteTargetGroup?.name}' 그룹을 삭제하시겠습니까?`}
+              {t('deleteGroup.title', { name: deleteTargetGroup?.name })}
             </DialogTitle>
             <DialogDescription className="text-center text-grey-80 text-caption02">
-              그룹 내 저장된 장소와 메모가 모두 삭제되며{'\n'}복구할 수 없습니다.
+              {t('deleteGroup.description')}
             </DialogDescription>
           </DialogHeader>
 
@@ -367,7 +370,7 @@ export default function ProfileMapsFavoritesScreen() {
               onPress={() => setDeleteTargetGroup(null)}
               disabled={isDeletingGroup}
             >
-              <Text className="text-black text-body06">취소</Text>
+              <Text className="text-black text-body06">{t('common:actions.cancel')}</Text>
             </Button>
 
             <Button
@@ -376,7 +379,7 @@ export default function ProfileMapsFavoritesScreen() {
               disabled={isDeletingGroup}
             >
               <Text className="text-white text-body06">
-                {isDeletingGroup ? '삭제 중...' : '삭제'}
+                {isDeletingGroup ? t('deleteGroup.deleting') : t('common:actions.delete')}
               </Text>
             </Button>
           </View>

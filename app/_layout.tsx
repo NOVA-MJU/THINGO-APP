@@ -42,8 +42,10 @@ export {
 } from 'expo-router';
 
 const siteUrl = 'https://thingo.kr';
+// i18n-ignore-start: 웹 SEO 문구는 한국어 검색 색인을 위해 한국어로 둔다
 const SITE_DESCRIPTION =
   '명지대학교의 모든 정보를 내 손 안에. 번거로운 탐색은 끝, 필요한 소식을 가장 빠르게 확인해보세요!';
+// i18n-ignore-end
 
 export default function RootLayout() {
   const [queryClient] = React.useState(() => new QueryClient());

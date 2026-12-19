@@ -1,1 +1,111 @@
-{}
+{
+  "detail": {
+    "invalidAddress": "帖子地址无效。",
+    "loadError": "无法加载帖子。",
+    "back": "返回",
+    "report": "举报",
+    "block": "屏蔽",
+    "like": "点赞",
+    "processing": "处理中...",
+    "comments": "评论",
+    "loginRequiredService": "该功能需要登录。"
+  },
+  "alerts": {
+    "likeFailed": "点赞失败",
+    "commentEmpty": "请输入评论。",
+    "commentFailed": "评论发布失败",
+    "reportSubmitted": "举报已提交。",
+    "reportFailed": "举报提交失败",
+    "blockFailed": "屏蔽用户失败",
+    "deleteFailed": "帖子删除失败",
+    "commentLikeFailed": "评论点赞失败",
+    "replyEmpty": "请输入回复。",
+    "replyFailed": "回复发布失败",
+    "commentDeleteFailed": "评论删除失败"
+  },
+  "loginRequired": {
+    "message": "登录后即可使用。",
+    "button": "登录 Thingo"
+  },
+  "deleteDialog": {
+    "title": "要删除这篇帖子吗？",
+    "description": "删除的帖子和评论无法恢复。",
+    "deleting": "删除中..."
+  },
+  "blockDialog": {
+    "title": "要屏蔽“{{name}}”吗？",
+    "description": "屏蔽后，该用户发布的所有论坛帖子、\n评论和明知地图评价将立即隐藏。",
+    "notice": "（不会通知对方你已屏蔽。）",
+    "blocking": "屏蔽中..."
+  },
+  "report": {
+    "title": "请告诉我们举报原因。",
+    "reasons": {
+      "commercialAd": {
+        "title": "商业广告及宣传",
+        "description": "以营利为目的的宣传、销售，诱导注册其他服务或网站"
+      },
+      "inappropriate": {
+        "title": "不符合主题及服务性质",
+        "description": "与论坛主题或地点无关的内容、无意义字符、刷屏、标题党"
+      },
+      "abuse": {
+        "title": "辱骂/贬低/人身攻击",
+        "description": "诽谤特定个人或团体、损害名誉、挑起同学之间的纠纷"
+      },
+      "obscene": {
+        "title": "淫秽/不健康内容",
+        "description": "色情内容、诱导不正当交往、传播偷拍内容等"
+      },
+      "privacyScam": {
+        "title": "泄露个人信息及冒充/诈骗",
+        "description": "泄露真实姓名、联系方式、社交账号，冒充管理员，疑似诈骗"
+      },
+      "etc": {
+        "title": "其他"
+      }
+    },
+    "etcPlaceholder": "请输入举报原因。",
+    "submitting": "举报中...",
+    "submit": "举报"
+  },
+  "comment": {
+    "placeholder": "写下你的评论。",
+    "replyPlaceholder": "写下你的回复。",
+    "avatarLabel": "{{nickname}}的个人资料"
+  },
+  "editor": {
+    "defaultPlaceholder": "随便说点什么吧。"
+  },
+  "write": {
+    "boardOptions": {
+      "info": "信息论坛",
+      "free": "自由讨论区"
+    },
+    "selectBoard": "选择论坛",
+    "noEditPermission": "你没有编辑此帖子的权限。",
+    "titleRequired": "请输入标题。",
+    "contentRequired": "请输入正文。",
+    "updateFailed": "帖子修改失败",
+    "createFailed": "帖子发布失败",
+    "loadingPost": "正在加载帖子。",
+    "checkingUser": "正在确认用户信息。",
+    "exitDialog": {
+      "editTitle": "要停止编辑帖子吗？",
+      "createTitle": "要停止撰写帖子吗？",
+      "editDescription": "修改的内容将不会保存。",
+      "createDescription": "已输入的所有内容将被删除。",
+      "discard": "停止"
+    },
+    "updating": "修改中...",
+    "creating": "发布中...",
+    "titlePlaceholder": "标题",
+    "contentPlaceholder": "请输入内容。",
+    "image": {
+      "uploading": "上传中...",
+      "upload": "上传图片",
+      "remove": "删除已上传的图片",
+      "preview": "预览"
+    }
+  }
+}

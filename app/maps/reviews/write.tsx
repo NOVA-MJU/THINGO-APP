@@ -2,6 +2,7 @@ import {
   createPlaceReview,
   getPlaceReview,
   getPlaceReviewKeywordCatalog,
+  getPlaceReviewKeywordLabel,
   getPlaceReviewMediaItems,
   PLACE_REVIEW_KEYWORDS,
   type PlaceReviewMediaItem,
@@ -28,9 +29,11 @@ import { isLoginRequiredError } from '@/api/client';
 import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -50,10 +53,10 @@ const REVIEW_INPUT_SCROLL_DELAY_MS = 80;
 const MIN_REVIEW_FIELD_HEIGHT = 120;
 const MIN_REVIEW_TEXT_INPUT_HEIGHT = 72;
 const REVIEW_FIELD_EXTRA_HEIGHT = 48;
-const KEYWORD_GROUP_LABELS = {
-  food: '음식/가격',
-  mood: '분위기',
-  etc: '기타',
+const KEYWORD_GROUP_LABEL_KEYS = {
+  food: 'write.keywordGroups.food',
+  mood: 'write.keywordGroups.mood',
+  etc: 'write.keywordGroups.etc',
 } as const;
 const FOOD_CATEGORY_CODES = new Set([
   'daedong',
@@ -68,7 +71,7 @@ const FOOD_CATEGORY_CODES = new Set([
   'western',
 ]);
 const FNB_ONLY_KEYWORD_IDS = new Set(['adult']);
-const KEYWORD_GROUP_ROWS: Record<keyof typeof KEYWORD_GROUP_LABELS, number[]> = {
+const KEYWORD_GROUP_ROWS: Record<keyof typeof KEYWORD_GROUP_LABEL_KEYS, number[]> = {
   food: [4, 2],
   mood: [4, 2],
   etc: [4, 2],
@@ -84,8 +87,13 @@ const CHIP_SHADOW_STYLE = Platform.select({
   },
 });
 const KEYWORD_CARD_BORDER_STYLE = { borderWidth: 0.6 };
+const SUBMIT_BUTTON_LABEL_KEYS = {
+  create: { idle: 'write.submit', pending: 'write.submitting' },
+  edit: { idle: 'write.edit', pending: 'write.editing' },
+} as const;
 
 export default function PlaceReviewWriteScreen() {
+  const { t } = useTranslation(['reviews', 'common']);
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
   const { user } = useAuth();
@@ -279,7 +287,8 @@ export default function PlaceReviewWriteScreen() {
           placeId: numericPlaceId,
           placeName: resolvedPlaceName,
           authorUuid: user?.uuid ?? null,
-          nickname: user?.nickname?.trim() || '닉네임',
+          // 화면은 빈 닉네임을 지금 언어의 "닉네임"으로 채운다 (서버로는 보내지 않는다)
+          nickname: user?.nickname?.trim() || '',
           profileImageUrl: user?.profileImageUrl ?? null,
           content: content.trim(),
           imageUrls: getImageUrlsFromMediaItems(mediaItems),
@@ -305,7 +314,8 @@ export default function PlaceReviewWriteScreen() {
         return;
       }
       const errorMessage = getReviewSubmitErrorMessage(error);
-      if (errorMessage) showAlert(isEditMode ? '리뷰 수정 실패' : '리뷰 등록 실패', errorMessage);
+      if (errorMessage)
+        showAlert(isEditMode ? t('write.editFailed') : t('write.submitFailed'), errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -328,7 +338,7 @@ export default function PlaceReviewWriteScreen() {
           <ArrowLeftIcon size={22} className="text-grey-40" />
         </Pressable>
         <Text className="flex-1 text-center text-black text-body02" numberOfLines={1}>
-          {resolvedPlaceName ?? '장소명'}
+          {resolvedPlaceName ?? t('write.placeNameFallback')}
         </Text>
         <Pressable onPress={handleBackPress} hitSlop={8}>
           <XIcon size={18} className="text-grey-30" />
@@ -345,10 +355,10 @@ export default function PlaceReviewWriteScreen() {
           <View className="py-5">
             <View className="px-4">
               <Text className="text-black text-title03">
-                어떤 곳이었나요? <Text className="text-error text-body02">*</Text>
+                {t('write.keywordTitle')} <Text className="text-error text-body02">*</Text>
               </Text>
               <Text className="mt-0.5 text-grey-60 text-caption02">
-                가장 공감되는 키워드를 골라주세요.(1-5개)
+                {t('write.keywordDescription')}
               </Text>
             </View>
 
@@ -372,21 +382,21 @@ export default function PlaceReviewWriteScreen() {
             <View className="mt-6" style={{ gap: 8 }}>
               <View>
                 <View className="flex-row items-center gap-1 px-4 pr-[14px]">
-                  <Text className="text-black text-title03">사진/영상 추가</Text>
-                  <Text className="text-grey-80 text-body06">(선택)</Text>
+                  <Text className="text-black text-title03">{t('write.mediaTitle')}</Text>
+                  <Text className="text-grey-80 text-body06">{t('write.optional')}</Text>
                 </View>
                 <View className="flex-row items-center gap-1 px-4">
                   <View className="h-6 w-6 items-center justify-center opacity-80">
                     <InfoOutlineIcon size={14} className="text-grey-30" />
                   </View>
                   <Text className="flex-1 text-grey-60 text-caption02">
-                    타인의 얼굴이 나오거나 장소와 관련없는 사진 등록은 자제해 주세요.
+                    {t('write.mediaGuide')}
                   </Text>
                 </View>
                 {/* 수정할 때 올렸던 사진 중 일부만 빼고 싶다는 요청이 많아, 빼는 방법을 바로 알려준다 */}
                 {isEditMode && mediaItems.length > 0 && (
                   <Text className="px-4 text-blue-35 text-caption02">
-                    {"빼고 싶은 사진의 X를 누른 뒤 아래 '리뷰 수정'을 누르면 그 사진만 지워져요."}
+                    {t('write.removeMediaGuide')}
                   </Text>
                 )}
               </View>
@@ -434,7 +444,9 @@ export default function PlaceReviewWriteScreen() {
                       }
                       hitSlop={8}
                       accessibilityRole="button"
-                      accessibilityLabel={`${index + 1}번째 사진 빼기`}
+                      accessibilityLabel={t('write.removeMediaAccessibilityLabel', {
+                        position: index + 1,
+                      })}
                       className="absolute right-1 top-1 h-7 w-7 items-center justify-center rounded-full bg-black/60 active:bg-black/80"
                     >
                       <XIcon size={14} className="text-white" />
@@ -466,10 +478,10 @@ export default function PlaceReviewWriteScreen() {
 
             <View className="mt-6">
               <Text className="px-4 text-black text-title03">
-                리뷰를 작성해주세요 <Text className="text-error text-body02">*</Text>
+                {t('write.contentTitle')} <Text className="text-error text-body02">*</Text>
               </Text>
               <Text className="mt-0.5 px-4 text-grey-60 text-caption02">
-                실제 방문 경험을 바탕으로 이 곳의 팁과 후기를 남겨주세요.
+                {t('write.contentDescription')}
               </Text>
               <View
                 className="mx-4 mt-3 justify-between rounded-[12px] border border-grey-02 bg-white px-2 py-3"
@@ -487,9 +499,7 @@ export default function PlaceReviewWriteScreen() {
                     setReviewInputContentHeight(Math.max(MIN_REVIEW_TEXT_INPUT_HEIGHT, nextHeight));
                     if (reviewInputFocusedRef.current) scrollToReviewInput();
                   }}
-                  placeholder={
-                    '욕설, 비방, 광고성 내용, 타인의 명예를 훼손하는 리뷰 작성 시 서비스\n이용이 제한될 수 있습니다'
-                  }
+                  placeholder={t('write.contentPlaceholder')}
                   placeholderTextColor="#AEB2B6"
                   className="min-h-0 py-0 font-pretendard leading-[18px] text-grey-80 text-caption02"
                   style={{ height: reviewInputContentHeight }}
@@ -508,13 +518,11 @@ export default function PlaceReviewWriteScreen() {
                 )}
               >
                 <Text className="text-white text-body05">
-                  {isSubmitting
-                    ? isEditMode
-                      ? '수정 중...'
-                      : '등록 중...'
-                    : isEditMode
-                      ? '리뷰 수정'
-                      : '리뷰 등록'}
+                  {t(
+                    SUBMIT_BUTTON_LABEL_KEYS[isEditMode ? 'edit' : 'create'][
+                      isSubmitting ? 'pending' : 'idle'
+                    ]
+                  )}
                 </Text>
               </Pressable>
             </View>
@@ -529,7 +537,7 @@ export default function PlaceReviewWriteScreen() {
         >
           <DialogHeader>
             <DialogTitle className="text-center text-grey-80 text-body04">
-              리뷰 작성을 취소하시겠습니까?
+              {t('write.exitDialogTitle')}
             </DialogTitle>
             <DialogDescription className="hidden" />
           </DialogHeader>
@@ -538,13 +546,13 @@ export default function PlaceReviewWriteScreen() {
               onPress={() => setExitDialogOpen(false)}
               className="h-[36px] flex-1 items-center justify-center rounded-[8px] border border-grey-10 bg-white"
             >
-              <Text className="text-grey-40 text-body05">취소</Text>
+              <Text className="text-grey-40 text-body05">{t('common:actions.cancel')}</Text>
             </Pressable>
             <Pressable
               onPress={() => router.back()}
               className="h-[36px] flex-1 items-center justify-center rounded-[8px] bg-blue-35"
             >
-              <Text className="text-white text-body05">확인</Text>
+              <Text className="text-white text-body05">{t('common:actions.confirm')}</Text>
             </Pressable>
           </View>
         </DialogContent>
@@ -559,16 +567,17 @@ function KeywordGroup({
   selectedKeywordIds,
   onToggleKeyword,
 }: {
-  group: keyof typeof KEYWORD_GROUP_LABELS;
+  group: keyof typeof KEYWORD_GROUP_LABEL_KEYS;
   keywords: PlaceReviewKeyword[];
   selectedKeywordIds: string[];
   onToggleKeyword: (keywordId: string) => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   if (keywords.length === 0) return null;
 
   return (
     <View>
-      <Text className="mb-1 text-grey-80 text-body06">{KEYWORD_GROUP_LABELS[group]}</Text>
+      <Text className="mb-1 text-grey-80 text-body06">{t(KEYWORD_GROUP_LABEL_KEYS[group])}</Text>
       <View className="gap-2">
         {chunkKeywords(keywords, KEYWORD_GROUP_ROWS[group]).map((row, rowIndex) => (
           <View key={`${group}-${rowIndex}`} className="flex-row items-start gap-2">
@@ -590,7 +599,9 @@ function KeywordGroup({
                       selected ? 'text-blue-35' : 'text-grey-60'
                     )}
                   >
-                    {keyword.emoji ? `${keyword.emoji} ${keyword.label}` : keyword.label}
+                    {[keyword.emoji, getPlaceReviewKeywordLabel(keyword.id)]
+                      .filter(Boolean)
+                      .join(' ')}
                   </Text>
                 </Pressable>
               );
@@ -647,14 +658,14 @@ function getReviewSubmitErrorMessage(error: unknown): string | null {
   ) {
     const data = error.response.data as { message?: unknown };
     if (typeof data.message === 'string' && data.message.trim()) {
-      if (data.message.includes('썸네일 이미지가 필요')) return null;
+      if (data.message.includes('썸네일 이미지가 필요')) return null; // i18n-ignore: 서버 오류 문구 비교
       return data.message;
     }
   }
 
   if (error instanceof Error && error.message.trim()) {
-    if (error.message.includes('썸네일 이미지가 필요')) return null;
+    if (error.message.includes('썸네일 이미지가 필요')) return null; // i18n-ignore: 서버 오류 문구 비교
     return error.message;
   }
-  return '잠시 후 다시 시도해주세요.';
+  return i18n.t('common:errors.tryAgainLater');
 }

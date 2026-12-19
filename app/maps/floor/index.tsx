@@ -13,6 +13,7 @@ import { formatFloorPlanLabel } from '@/lib/maps/format';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, LayoutChangeEvent, TouchableOpacity, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -63,6 +64,7 @@ function getPanBounds(currentScale: number, viewportW: number, viewportH: number
 // 건물 층별 안내도 화면 - (tabs) 바깥의 최상위 라우트라 하단 네비게이션 바까지 덮으며 push된다
 // (app/notifications, app/posts, app/search와 동일한 패턴)
 export default function MapFloorScreen() {
+  const { t } = useTranslation(['maps', 'common']);
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { buildingId, floorLabel, placeId, target, markerIcon } = useLocalSearchParams<{
@@ -371,7 +373,7 @@ export default function MapFloorScreen() {
       <View className="h-[60px] flex-row items-center gap-2 border-b border-grey-10 bg-white">
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="뒤로가기"
+          accessibilityLabel={t('common:actions.back')}
           onPress={onBackPress}
           hitSlop={8}
           className="ms-3.5"
@@ -384,11 +386,11 @@ export default function MapFloorScreen() {
             ? [building.name, selectedFloorLabel && formatFloorPlanLabel(selectedFloorLabel)]
                 .filter(Boolean)
                 .join(' ')
-            : '층별 안내도'}
+            : t('floorPlan.title')}
         </Text>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('common:actions.close')}
           onPress={onClosePress}
           hitSlop={8}
           className="me-4"
@@ -449,7 +451,7 @@ export default function MapFloorScreen() {
           </GestureDetector>
         ) : (
           <View className="flex-1 items-center justify-center gap-1">
-            <Text className="text-grey-40 text-body04">준비 중인 도면이에요</Text>
+            <Text className="text-grey-40 text-body04">{t('floorPlan.notReady')}</Text>
             <Text className="text-grey-20 text-caption02">
               buildingId: {buildingId ?? '-'} / floorLabel: {floorLabel ?? '-'}
               {placeId ? ` / placeId: ${placeId}` : ''}
@@ -487,7 +489,7 @@ export default function MapFloorScreen() {
         >
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel="도면 확대"
+            accessibilityLabel={t('floorPlan.zoomIn')}
             onPress={() => zoomBy(ZOOM_STEP)}
             className="h-10 items-center justify-center"
             hitSlop={4}
@@ -497,7 +499,7 @@ export default function MapFloorScreen() {
           <View className="mx-3 h-px bg-grey-10" />
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel="도면 축소"
+            accessibilityLabel={t('floorPlan.zoomOut')}
             onPress={() => zoomBy(1 / ZOOM_STEP)}
             className="h-10 items-center justify-center"
             hitSlop={4}
@@ -523,7 +525,7 @@ export default function MapFloorScreen() {
             onPress={onShowOnMapPress}
             className="rounded-full bg-white px-4 py-2.5 shadow-sm"
           >
-            <Text className="text-black text-body04">지도에서 보기</Text>
+            <Text className="text-black text-body04">{t('floorPlan.showOnMap')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}

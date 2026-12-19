@@ -1,1 +1,48 @@
-{}
+{
+  "title": "즐겨찾기",
+  "sort": {
+    "latest": "최신순",
+    "name": "가나다순",
+    "placeAdded": "장소 추가순"
+  },
+  "groupMenu": {
+    "edit": "수정하기",
+    "delete": "삭제하기",
+    "accessibilityLabel": "{{name}} 그룹 메뉴"
+  },
+  "loadError": "목록을 불러오지 못했습니다",
+  "groupList": {
+    "empty": "즐겨찾기 그룹이 없습니다"
+  },
+  "placeList": {
+    "empty": "아직 저장된 장소가 없어요"
+  },
+  "addGroup": "새 그룹 추가",
+  "saving": "저장 중...",
+  "busGroup": {
+    "title": "버스",
+    "comingSoon": "준비 중인 기능입니다."
+  },
+  "deleteGroup": {
+    "title": "'{{name}}' 그룹을 삭제하시겠습니까?",
+    "description": "그룹 내 저장된 장소와 메모가 모두 삭제되며\n복구할 수 없습니다.",
+    "deleting": "삭제 중...",
+    "failed": "그룹 삭제 실패"
+  },
+  "removePlaceFailed": "즐겨찾기 해제 실패",
+  "groupEdit": {
+    "editTitle": "그룹명 수정",
+    "nameLabel": "그룹 명",
+    "namePlaceholder": "설정하실 그룹명을 입력해 주세요.",
+    "colorLabel": "그룹 색상",
+    "colorAccessibilityLabel": "그룹 색상 선택",
+    "updating": "수정 중...",
+    "createFailed": "그룹 생성 실패",
+    "updateFailed": "그룹 수정 실패"
+  },
+  "saveSheet": {
+    "saveFailed": "즐겨찾기 저장 실패",
+    "memoPlaceholder": "장소에 대한 메모를 추가해보세요",
+    "groupsLoadError": "그룹 목록을 불러오지 못했습니다"
+  }
+}

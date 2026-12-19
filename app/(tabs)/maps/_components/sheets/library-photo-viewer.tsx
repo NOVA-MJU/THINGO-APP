@@ -4,6 +4,7 @@ import { Text } from '@/components/ui/text';
 import { useLibraryPhotoUri } from '@/hooks/use-place-photos';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -49,6 +50,7 @@ export default function LibraryPhotoViewer({
   selectedIds?: string[];
   onToggleSelect?: (id: string) => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const insets = useSafeAreaInsets();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const photoId = index === null ? null : photoIds[index];
@@ -97,7 +99,7 @@ export default function LibraryPhotoViewer({
             >
               <TouchableOpacity
                 accessibilityRole="button"
-                accessibilityLabel="뒤로 가기"
+                accessibilityLabel={t('common:actions.back')}
                 hitSlop={12}
                 onPress={onClose}
                 className="h-10 w-10 items-center justify-center"
@@ -107,7 +109,9 @@ export default function LibraryPhotoViewer({
               {canSelect && (
                 <TouchableOpacity
                   accessibilityRole="button"
-                  accessibilityLabel={`${selectedIds.length}장 고르고 완료`}
+                  accessibilityLabel={t('photoViewer.doneAccessibilityLabel', {
+                    count: selectedIds.length,
+                  })}
                   hitSlop={8}
                   onPress={onClose}
                   className="h-9 flex-row items-center gap-1.5 rounded-full bg-mju-primary pl-2 pr-4"
@@ -115,7 +119,7 @@ export default function LibraryPhotoViewer({
                   <View className="h-5 items-center justify-center rounded-full bg-white px-1.5">
                     <Text className="text-mju-primary text-caption01">{selectedIds.length}</Text>
                   </View>
-                  <Text className="text-white text-body04">완료</Text>
+                  <Text className="text-white text-body04">{t('common:actions.done')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -125,7 +129,7 @@ export default function LibraryPhotoViewer({
               <Pressable
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: selectedOrder > 0 }}
-                accessibilityLabel="리뷰에 올릴 사진으로 고르기"
+                accessibilityLabel={t('photoPicker.selectForReviewAccessibilityLabel')}
                 hitSlop={12}
                 onPress={() => onToggleSelect(photoId)}
                 className={cn(
@@ -156,7 +160,9 @@ export default function LibraryPhotoViewer({
                     <TouchableOpacity
                       key={id}
                       accessibilityRole="button"
-                      accessibilityLabel={`${photoIndex + 1}번째 사진 보기`}
+                      accessibilityLabel={t('photoViewer.showPhotoAccessibilityLabel', {
+                        position: photoIndex + 1,
+                      })}
                       onPress={() => onChangeIndex(photoIndex)}
                       className={cn(
                         'h-14 w-14 overflow-hidden rounded-lg border-2',

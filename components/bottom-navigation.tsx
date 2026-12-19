@@ -9,6 +9,7 @@ import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import * as Haptics from 'expo-haptics';
 import { usePathname, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,10 +17,10 @@ import { ExploreIcon, HomeIcon, MapIcon, ProfileIcon } from './icons/navigation'
 import { Text } from './ui/text';
 
 const TABS = [
-  { key: 'home', label: '홈', Icon: HomeIcon, href: '/' },
-  { key: 'map', label: '명지도', Icon: MapIcon, href: '/maps' },
-  { key: 'category', label: '카테고리', Icon: ExploreIcon, href: '/categories' },
-  { key: 'my', label: '마이', Icon: ProfileIcon, href: '/profile' },
+  { key: 'home', labelKey: 'bottomTabs.home', Icon: HomeIcon, href: '/' },
+  { key: 'map', labelKey: 'bottomTabs.map', Icon: MapIcon, href: '/maps' },
+  { key: 'category', labelKey: 'bottomTabs.category', Icon: ExploreIcon, href: '/categories' },
+  { key: 'my', labelKey: 'bottomTabs.my', Icon: ProfileIcon, href: '/profile' },
 ] as const;
 
 type TabKey = (typeof TABS)[number]['key'];
@@ -135,6 +136,7 @@ function TabButton({
 }
 
 export default function BottomNavigation() {
+  const { t } = useTranslation('navigation');
   const router = useRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
@@ -199,10 +201,10 @@ export default function BottomNavigation() {
         className="w-full flex-row border-t border-grey-02 bg-white pt-[14px]"
         style={{ paddingBottom: insets.bottom || 20 }}
       >
-        {TABS.map(({ key, label, Icon, href }) => (
+        {TABS.map(({ key, labelKey, Icon, href }) => (
           <TabButton
             key={key}
-            label={label}
+            label={t(labelKey)}
             Icon={Icon}
             isActive={activeKey === key}
             onPress={() => navigateTo(key, href, activeKey === key)}
@@ -260,10 +262,10 @@ export default function BottomNavigation() {
               ]}
             />
             <View className="h-full flex-row">
-              {TABS.map(({ key, label, Icon, href }) => (
+              {TABS.map(({ key, labelKey, Icon, href }) => (
                 <TabButton
                   key={key}
-                  label={label}
+                  label={t(labelKey)}
                   Icon={Icon}
                   isActive={activeKey === key}
                   onPress={() => navigateTo(key, href, activeKey === key)}

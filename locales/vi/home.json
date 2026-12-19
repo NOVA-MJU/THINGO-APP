@@ -1,1 +1,110 @@
-{}
+{
+  "tabs": {
+    "all": "ALL",
+    "meal": "Căng tin",
+    "board": "Diễn đàn",
+    "notices": "Thông báo",
+    "academicCalendar": "Lịch học vụ"
+  },
+  "header": {
+    "goToAllTab": "Đến tab ALL",
+    "searchPlaceholder": "Nhập từ khóa tìm kiếm",
+    "notifications": "Thông báo"
+  },
+  "loginRequiredDialog": {
+    "message": "Bạn cần đăng nhập để dùng tính năng này."
+  },
+  "noticeCategories": {
+    "all": "Tất cả",
+    "general": "Chung",
+    "academic": "Học vụ",
+    "scholarship": "Học bổng",
+    "career": "Hướng nghiệp",
+    "activity": "Hoạt động sinh viên",
+    "rule": "Sửa đổi quy chế"
+  },
+  "boardCategories": {
+    "free": "Diễn đàn tự do",
+    "notice": "Bảng thông báo"
+  },
+  "meal": {
+    "breakfast": "Bữa sáng",
+    "lunch": "Bữa trưa",
+    "dinner": "Bữa tối",
+    "noMenu": "Chưa có thông tin thực đơn.",
+    "today": "Hôm nay",
+    "location": "Căng tin tầng 3, Hội quán sinh viên, Cơ sở Seoul",
+    "prices": "Bữa sáng ₩1,000 | Bữa trưa, bữa tối ₩6,500",
+    "weekdaysOnly": "*Chỉ mở cửa vào ngày thường."
+  },
+  "mealRating": {
+    "score_one": "{{count}} sao",
+    "score_other": "{{count}} sao",
+    "rateFailedTitle": "Không thể gửi đánh giá",
+    "rateFailedMessage": "Chưa thể lưu đánh giá của bạn.",
+    "beFirst": "Hãy là người đầu tiên chấm điểm",
+    "noRatings": "Chưa có đánh giá",
+    "myRating": "Điểm của tôi",
+    "howWasMenu": "Thực đơn hôm nay thế nào?"
+  },
+  "allScreen": {
+    "mondayBreakfast": "Bữa sáng thứ Hai",
+    "viewMealMenu": "Xem thực đơn {{meal}}",
+    "viewAcademicCalendar": "Xem lịch học vụ",
+    "noUpcomingEvents": "Không có lịch học vụ sắp tới.",
+    "hotNotices": "Thông báo HOT",
+    "hotNoticesDescription": "Được xem nhiều nhất trong tuần qua",
+    "moreNotices": "Xem thêm thông báo",
+    "moreAcademicCalendar": "Xem thêm lịch học vụ",
+    "noEventsToday": "Hôm nay không có lịch.",
+    "hotBoard": "Bài viết HOT",
+    "hotBoardDescription": "Những bài viết được quan tâm nhất",
+    "moreBoard": "Xem thêm bài viết"
+  },
+  "academicCalendar": {
+    "tabs": {
+      "calendar": "Lịch",
+      "notice": "Thông báo học vụ"
+    },
+    "filters": {
+      "all": "Tất cả",
+      "undergrad": "Đại học",
+      "graduate": "Sau đại học",
+      "holiday": "Ngày nghỉ"
+    },
+    "legend": {
+      "all": "Tất cả (ĐH & SĐH)"
+    },
+    "monthTitleFormat": "'Tháng' M 'năm' yyyy",
+    "selectDate": "Hãy chọn ngày",
+    "noEvents": "Không có lịch."
+  },
+  "news": {
+    "sources": {
+      "all": "Tất cả",
+      "official": "Đại học Myongji",
+      "broadcast": "Đài phát thanh MJU"
+    }
+  },
+  "newspaper": {
+    "categories": {
+      "all": "Tất cả",
+      "report": "Tin tức",
+      "society": "Xã hội"
+    },
+    "empty": "Chưa có bài báo nào."
+  },
+  "board": {
+    "tabs": {
+      "info": "Diễn đàn thông tin",
+      "free": "Diễn đàn tự do"
+    },
+    "noPreview": "Không có bản xem trước nội dung.",
+    "write": "Viết bài",
+    "empty": "Chưa có bài viết nào.",
+    "writeFirstPost": "Hãy viết bài đầu tiên.",
+    "loadFailed": "Không thể tải danh sách bài viết.",
+    "totalCount_one": "Tổng {{count}} bài",
+    "totalCount_other": "Tổng {{count}} bài"
+  }
+}

@@ -1,1 +1,241 @@
-{}
+{
+  "writeReview": "レビューを書く",
+  "community": {
+    "title": "コミュニティ",
+    "comingSoon": "近日公開予定です！",
+    "mediaTitle": "写真・動画",
+    "addPhoto": "写真を追加",
+    "reviewsTitle": "レビュー",
+    "sort": {
+      "accessibilityLabel": "レビューの並び替え",
+      "latest": "新着順",
+      "likes": "いいね順"
+    },
+    "emptyTitle": "まだレビューがありません",
+    "emptyDescription": "行ったことがあれば、最初のレビューを書いてみませんか"
+  },
+  "alerts": {
+    "deleteFailed": "レビューを削除できませんでした",
+    "notDeletable": "このレビューは削除できません。",
+    "reportSubmitted": "通報を受け付けました。",
+    "reportFailed": "通報できませんでした",
+    "blockFailed": "ユーザーをブロックできませんでした",
+    "blockTargetMissing": "ブロックするユーザーの情報が見つかりません。",
+    "likeFailed": "いいねできませんでした",
+    "hidePhotosFailed": "写真を非表示にできませんでした"
+  },
+  "deleteDialog": {
+    "title": "レビューを削除しますか？",
+    "description": "削除したレビューは復元できません。",
+    "cancelAccessibilityLabel": "レビューの削除をキャンセル",
+    "confirmAccessibilityLabel": "レビューの削除を確定",
+    "deleting": "削除中"
+  },
+  "blockDialog": {
+    "title": "「{{nickname}}」をブロックしますか？",
+    "description": "ブロックすると、このユーザーの掲示板の投稿、\nコメント、明知マップのレビューがすべてすぐに非表示になります。",
+    "notice": "（相手にブロックしたことは通知されません。）",
+    "blocking": "ブロック中...",
+    "block": "ブロック"
+  },
+  "report": {
+    "title": "通報の理由を選んでください。",
+    "etcPlaceholder": "通報の理由を入力してください。",
+    "submitting": "通報中...",
+    "submit": "通報する",
+    "reasons": {
+      "commercialAd": {
+        "title": "商業広告・宣伝",
+        "description": "営利目的の宣伝・販売、他のサービスやサイトへの登録の勧誘"
+      },
+      "inappropriate": {
+        "title": "テーマやサービスの趣旨に合わない",
+        "description": "掲示板のテーマや場所と関係のない内容、無意味な文字・連投・釣り"
+      },
+      "abuse": {
+        "title": "暴言・侮辱・人身攻撃",
+        "description": "特定の個人や団体への誹謗中傷、名誉毀損、学生間の対立をあおる行為"
+      },
+      "obscene": {
+        "title": "わいせつ・不健全な内容",
+        "description": "扇情的な内容、不健全な出会いの勧誘、違法撮影物などの流布"
+      },
+      "privacyScam": {
+        "title": "個人情報の公開・なりすまし・詐欺",
+        "description": "実名・連絡先・SNS IDの公開、管理者へのなりすまし、詐欺の疑い"
+      },
+      "etc": {
+        "title": "その他"
+      }
+    }
+  },
+  "prompt": {
+    "question": "いかがでしたか？",
+    "description": "明知大生ならではの率直なレビューを残してください！"
+  },
+  "review": {
+    "mine": "自分のレビュー",
+    "options": "レビューのオプション",
+    "report": "通報する",
+    "blockAuthor": "このユーザーをブロック",
+    "expandAccessibilityLabel": "レビューをもっと見る",
+    "moreEllipsis": "... もっと見る",
+    "collapseAccessibilityLabel": "レビューを折りたたむ",
+    "collapse": "折りたたむ",
+    "viewCount_one": "閲覧 {{count}}",
+    "viewCount_other": "閲覧 {{count}}",
+    "nicknameFallback": "ニックネーム"
+  },
+  "keywords": {
+    "tasty": "おいしい",
+    "again": "また行きたい",
+    "value": "コスパ良し",
+    "generous": "量が多い",
+    "fresh": "食材が新鮮",
+    "not-bad": "悪くない",
+    "neat": "すっきり",
+    "cozy": "居心地がいい",
+    "open": "雰囲気がいい",
+    "premium": "高級感",
+    "focus": "集中しやすい",
+    "solo": "一人でも入りやすい",
+    "kind": "親切",
+    "clean": "清潔",
+    "toilet-clean": "トイレがきれい",
+    "takeout": "団体OK",
+    "adult": "目上の人の接待向き",
+    "none": "当てはまるキーワードなし"
+  },
+  "write": {
+    "keywordGroups": {
+      "food": "料理・価格",
+      "mood": "雰囲気",
+      "etc": "その他"
+    },
+    "editFailed": "レビューを編集できませんでした",
+    "submitFailed": "レビューを投稿できませんでした",
+    "placeNameFallback": "場所名",
+    "keywordTitle": "どんな場所でしたか？",
+    "keywordDescription": "一番当てはまるキーワードを選んでください。（1〜5個）",
+    "mediaTitle": "写真・動画を追加",
+    "optional": "（任意）",
+    "mediaGuide": "他人の顔が写った写真や、場所と関係のない写真の投稿はご遠慮ください。",
+    "removeMediaGuide": "外したい写真のXを押してから下の「レビューを更新」を押すと、その写真だけ削除されます。",
+    "removeMediaAccessibilityLabel": "{{position}}枚目の写真を外す",
+    "contentTitle": "レビューを書いてください",
+    "contentDescription": "実際に訪れた体験をもとに、この場所のコツや感想を残してください。",
+    "contentPlaceholder": "暴言、誹謗中傷、広告、他人の名誉を傷つけるレビューを投稿すると、\nサービスの利用が制限される場合があります",
+    "submit": "レビューを投稿",
+    "submitting": "投稿中...",
+    "edit": "レビューを更新",
+    "editing": "更新中...",
+    "exitDialogTitle": "レビューの作成をやめますか？"
+  },
+  "media": {
+    "deleteConfirmTitle": "レビューを削除しますか？",
+    "deleteConfirmDescription": "削除したレビューと写真は元に戻せません。",
+    "noImage": "画像なし",
+    "ownReviewActionsAccessibilityLabel": "自分のレビューを編集・削除",
+    "placePhotoCaption": "{{placeName}}の写真です。",
+    "openContentAccessibilityLabel": "レビューの全文を見る",
+    "video": "動画"
+  },
+  "dismissPhotos": {
+    "placeGone": "このお店は閉店しました",
+    "notThisPlace": "このお店の写真ではありません",
+    "title": "これらの写真を非表示にしますか？",
+    "description": "今後は提案しません。写真ライブラリの写真はそのまま残ります。"
+  },
+  "visitedButton": {
+    "findAccessibilityLabel": "自分の写真から行った場所を探す",
+    "find": "行った場所を探す",
+    "finding": "検索中",
+    "hidePinsAccessibilityLabel": "行った場所のピンを隠す",
+    "showPinsAccessibilityLabel_one": "行った場所{{count}}か所を地図に表示",
+    "showPinsAccessibilityLabel_other": "行った場所{{count}}か所を地図に表示",
+    "label_one": "行った場所 {{count}}",
+    "label_other": "行った場所 {{count}}"
+  },
+  "myPhotos": {
+    "takenHereCount_one": "ここで撮った写真 {{count}}枚",
+    "takenHereCount_other": "ここで撮った写真 {{count}}枚",
+    "onlyMe": "自分だけに表示",
+    "hideAccessibilityLabel": "これらの写真を非表示",
+    "writeWithPhotos_one": "写真{{count}}枚でレビューを書く",
+    "writeWithPhotos_other": "写真{{count}}枚でレビューを書く",
+    "foundByLocation": "写真の位置情報から見つけました。レビューに投稿した写真だけが他の人に表示されます。",
+    "viewLargeAccessibilityLabel": "自分の写真を大きく表示"
+  },
+  "photoPicker": {
+    "selectForReviewAccessibilityLabel": "レビューに載せる写真として選択"
+  },
+  "emptyMedia": {
+    "title": "まだ写真がありません",
+    "description": "メニュー、料理、お店の雰囲気、何でもOKです",
+    "addFirstPhoto": "最初の写真を載せてレビューを書く",
+    "searchingMine": "写真ライブラリからここで撮った写真を探しています",
+    "findMine": "写真ライブラリからここで撮った写真を探す"
+  },
+  "photoViewer": {
+    "doneAccessibilityLabel_one": "{{count}}枚選んで完了",
+    "doneAccessibilityLabel_other": "{{count}}枚選んで完了",
+    "showPhotoAccessibilityLabel": "{{position}}枚目の写真を見る",
+    "viewLargeAccessibilityLabel": "写真を大きく表示"
+  },
+  "gallery": {
+    "photoAccessibilityLabel": "場所の写真 {{position}} / {{total}}"
+  },
+  "photoCount_one": "写真{{count}}枚",
+  "photoCount_other": "写真{{count}}枚",
+  "visitArea": {
+    "title_one": "この周辺で撮った写真 {{count}}枚",
+    "title_other": "この周辺で撮った写真 {{count}}枚",
+    "description_one": "{{count}}か所の建物で撮影しました。建物を選ぶと、その建物のお店のレビューを書けます。",
+    "description_other": "{{count}}か所の建物で撮影しました。建物を選ぶと、その建物のお店のレビューを書けます。",
+    "choosePlace": "お店を選ぶ"
+  },
+  "visitCandidates": {
+    "notNearbyPhotos": "選んだ写真はこの近くのお店の写真ではありません",
+    "question": "どのお店でしたか？",
+    "sameVisitSection": "一緒に撮った写真をレビューに載せたお店",
+    "buildingSection_one": "この建物のお店",
+    "buildingSection_other": "これらの建物のお店",
+    "nearbySection": "周辺のお店",
+    "moreNearby": "周辺のお店をもっと見る",
+    "searchPlaceholder": "リストになければお店の名前で検索",
+    "clearSearch": "検索語を消去",
+    "noSearchResults": "お探しのお店が見つかりません。まだThingoに登録されていないお店かもしれません"
+  },
+  "visitGroup": {
+    "moveToPhotoAccessibilityLabel": "この写真を撮った場所に地図を移動",
+    "placeAndOthers_one": "{{placeName}} ほか{{count}}か所",
+    "placeAndOthers_other": "{{placeName}} ほか{{count}}か所"
+  },
+  "visitPhotos": {
+    "buildingTitle_one": "この建物で撮った写真 {{count}}枚",
+    "buildingTitle_other": "この建物で撮った写真 {{count}}枚",
+    "selectedGuide_one": "写真{{count}}枚を選択中・下のお店を押すとこの写真でレビューを書けます",
+    "selectedGuide_other": "写真{{count}}枚を選択中・下のお店を押すとこの写真でレビューを書けます",
+    "selectGuide": "載せる写真を選んで、下のお店を押してください"
+  },
+  "photoSuggestions": {
+    "uploadFailed": "写真をアップロードできませんでした",
+    "maxCountReached_one": "写真は最大{{count}}枚までアップロードできます",
+    "maxCountReached_other": "写真は最大{{count}}枚までアップロードできます",
+    "permissionDenied": "写真へのアクセスがオフのため、この場所の写真を見つけられませんでした。",
+    "openSettings": "設定でオンにする",
+    "title": "ここで撮った写真",
+    "selectMorePhotos": "写真をさらに選択",
+    "tapToAdd": "タップして追加",
+    "searching": "写真ライブラリから{{placeName}}の写真を探しています",
+    "readFailed": "写真ライブラリを読み込めませんでした。",
+    "emptyTitle": "この場所で撮った写真はありません",
+    "emptyDescription": "室内の写真は位置情報が記録されないことがあります。\n上の＋ボタンから選んでください。",
+    "inviteTitle": "ここで撮った写真をすぐに探しましょうか？",
+    "inviteDescription": "写真の位置情報から{{placeName}}の写真だけを選びます。\n位置情報がスマホの外に送られることはありません。",
+    "inviteButton": "写真を探す",
+    "selectedPhotoAccessibilityLabel": "選択した写真 {{position}}番",
+    "selectPhotoAccessibilityLabel": "写真を選択",
+    "originalLoadFailed": "元の写真を読み込めませんでした。iCloudの写真の場合は、しばらくしてからもう一度お試しください。"
+  }
+}

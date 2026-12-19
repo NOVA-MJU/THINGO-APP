@@ -1,11 +1,12 @@
 import { client } from '@/api/client';
+import i18n from '@/lib/i18n';
+import koReviews from '@/locales/ko/reviews.json';
 import { forgetReviewPhotos } from '@/lib/maps/uploaded-review-photos';
 
 export type PlaceReviewKeywordGroup = 'food' | 'mood' | 'etc';
 
 export type PlaceReviewKeyword = {
   id: string;
-  label: string;
   emoji: string;
   group: PlaceReviewKeywordGroup;
 };
@@ -219,25 +220,36 @@ const LOCAL_ID_BY_BACKEND_KEYWORD = Object.fromEntries(
 ) as Record<string, string>;
 
 export const PLACE_REVIEW_KEYWORDS: PlaceReviewKeyword[] = [
-  { id: 'tasty', label: '맛있음', emoji: '😋', group: 'food' },
-  { id: 'again', label: '또갈집', emoji: '✌🏻', group: 'food' },
-  { id: 'value', label: '가성비', emoji: '💸', group: 'food' },
-  { id: 'generous', label: '양 혜자', emoji: '🍚', group: 'food' },
-  { id: 'fresh', label: '재료 신선', emoji: '🌿', group: 'food' },
-  { id: 'not-bad', label: '낫배드', emoji: '😌', group: 'food' },
-  { id: 'neat', label: '깔끔함', emoji: '✨', group: 'mood' },
-  { id: 'cozy', label: '아늑함', emoji: '🛋️', group: 'mood' },
-  { id: 'open', label: '느좋', emoji: '🎧', group: 'mood' },
-  { id: 'premium', label: '고급짐', emoji: '👑', group: 'mood' },
-  { id: 'focus', label: '집중 굿', emoji: '💻', group: 'mood' },
-  { id: 'solo', label: '혼밥 굿', emoji: '👤', group: 'mood' },
-  { id: 'kind', label: '친절함', emoji: '🥰', group: 'etc' },
-  { id: 'clean', label: '청결함', emoji: '🫧', group: 'etc' },
-  { id: 'toilet-clean', label: '화장실 깨끗', emoji: '🚻', group: 'etc' },
-  { id: 'takeout', label: '단체 가능', emoji: '👥', group: 'etc' },
-  { id: 'adult', label: '어른 식사 대접', emoji: '🙇🏻', group: 'etc' },
-  { id: 'none', label: '적절한 키워드 없음', emoji: '', group: 'etc' },
+  { id: 'tasty', emoji: '😋', group: 'food' },
+  { id: 'again', emoji: '✌🏻', group: 'food' },
+  { id: 'value', emoji: '💸', group: 'food' },
+  { id: 'generous', emoji: '🍚', group: 'food' },
+  { id: 'fresh', emoji: '🌿', group: 'food' },
+  { id: 'not-bad', emoji: '😌', group: 'food' },
+  { id: 'neat', emoji: '✨', group: 'mood' },
+  { id: 'cozy', emoji: '🛋️', group: 'mood' },
+  { id: 'open', emoji: '🎧', group: 'mood' },
+  { id: 'premium', emoji: '👑', group: 'mood' },
+  { id: 'focus', emoji: '💻', group: 'mood' },
+  { id: 'solo', emoji: '👤', group: 'mood' },
+  { id: 'kind', emoji: '🥰', group: 'etc' },
+  { id: 'clean', emoji: '🫧', group: 'etc' },
+  { id: 'toilet-clean', emoji: '🚻', group: 'etc' },
+  { id: 'takeout', emoji: '👥', group: 'etc' },
+  { id: 'adult', emoji: '🙇🏻', group: 'etc' },
+  { id: 'none', emoji: '', group: 'etc' },
 ];
+
+type PlaceReviewKeywordId = keyof typeof koReviews.keywords;
+
+function isTranslatedKeywordId(id: string): id is PlaceReviewKeywordId {
+  return id in koReviews.keywords;
+}
+
+// 키워드 이름은 앱 언어로 보여준다. 서버 카탈로그의 label은 한국어뿐이라 화면에 쓰지 않고 코드(id)로 번역을 찾는다
+export function getPlaceReviewKeywordLabel(keywordId: string) {
+  return isTranslatedKeywordId(keywordId) ? i18n.t(`reviews:keywords.${keywordId}`) : keywordId;
+}
 
 export function getPlaceReviewKeyword(id: string) {
   const localId = LOCAL_ID_BY_BACKEND_KEYWORD[id] ?? id;
@@ -420,7 +432,8 @@ function normalizeReview(review: BackendReviewSummary, fallbackPlaceId = 0): Pla
     placeId: Number(review.pinId ?? fallbackPlaceId),
     placeName: '',
     authorUuid: review.author?.authorUuid ?? null,
-    nickname: review.author?.nickname?.trim() || '닉네임',
+    // 닉네임이 없으면 비워 두고, 화면(resolveReviewNickname)이 지금 언어의 "닉네임"으로 채운다
+    nickname: review.author?.nickname?.trim() || '',
     profileImageUrl: review.author?.profileImageUrl ?? null,
     content: String(review.content ?? ''),
     imageUrls: mediaItems.filter((item) => item.type === 'image').map((item) => item.url),
@@ -467,7 +480,6 @@ function normalizeKeyword(
   const fallbackKeyword = getPlaceReviewKeyword(localId);
   return {
     id: localId,
-    label: keyword.label?.trim() || fallbackKeyword?.label || localId,
     emoji: keyword.emoji ?? fallbackKeyword?.emoji ?? '',
     group: toLocalKeywordGroup(backendGroup) ?? fallbackKeyword?.group ?? 'etc',
   };

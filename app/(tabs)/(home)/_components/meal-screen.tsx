@@ -8,25 +8,30 @@ import {
   UndoIcon,
 } from '@/components/icons';
 import { Text } from '@/components/ui/text';
+import { getShortWeekdayNames } from '@/lib/i18n/date-locale';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import MealRating from './meal-rating';
 import { cleanMeals } from '@/lib/meal';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
 export default function MealScreen() {
+  const { t } = useTranslation('home');
   const { onScroll: onTabBarScroll, bottomSpace: tabBarSpace } = useTabBarScroll();
   const [selectedDate, setSelectedDate] = React.useState<string | null>(null);
   const [menus, setMenus] = React.useState<DailyMenu[]>([]);
 
+  // 요일 이름은 화면 언어를 따르므로 아래 계산에는 요일 번호만 두고 그릴 때 이름으로 바꾼다
+  const weekdayNames = getShortWeekdayNames();
+
   // 오늘 날짜(today)와 이번 주 평일 목록(dates) 계산 — 마운트 시 1회만 실행
   const { today, thisWeek, nextWeek } = React.useMemo(() => {
-    const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
     const now = new Date();
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
-    const todayObj = { date: `${mm}/${dd}`, day: DAY_NAMES[now.getDay()] };
+    const todayObj = { date: `${mm}/${dd}`, dayIndex: now.getDay() };
 
     const dayOfWeek = now.getDay();
     const diffToMonday = dayOfWeek === 0 ? -6 : -(dayOfWeek - 1);
@@ -36,7 +41,7 @@ export default function MealScreen() {
 
     // weekOffset 0은 이번 주, 7은 다음 주
     const weekdays = (weekOffset: number) => {
-      const result: { day: string; date: string; iso: string }[] = [];
+      const result: { dayIndex: number; date: string; iso: string }[] = [];
       for (let weekday = 0; weekday < 5; weekday++) {
         const d = new Date(monday);
         d.setDate(monday.getDate() + weekOffset + weekday);
@@ -44,7 +49,7 @@ export default function MealScreen() {
         const day = String(d.getDate()).padStart(2, '0');
         result.push({
           date: `${m}/${day}`,
-          day: DAY_NAMES[d.getDay()],
+          dayIndex: d.getDay(),
           iso: `${d.getFullYear()}-${m}-${day}`,
         });
       }
@@ -102,14 +107,14 @@ export default function MealScreen() {
       <View className="gap-4 border-b border-grey-10 bg-white pb-3 pt-4">
         <View className="flex-row items-center gap-2 px-6">
           <Text className="text-black text-body02">
-            {today.date}({today.day})
+            {today.date}({weekdayNames[today.dayIndex]})
           </Text>
 
           {/* 오늘 날짜로 돌아가기 버튼 */}
           {selectedDate !== defaultDate && (
             <TouchableOpacity onPress={handleSetToday}>
               <View className="flex-row items-center gap-0.5 rounded-full bg-blue-02 px-2 py-[3px]">
-                <Text className="text-blue-20 text-caption01">오늘</Text>
+                <Text className="text-blue-20 text-caption01">{t('meal.today')}</Text>
                 <UndoIcon size={12} className="text-blue-20" />
               </View>
             </TouchableOpacity>
@@ -133,7 +138,7 @@ export default function MealScreen() {
                   )}
                 >
                   <Text className={cn('text-body04', isSelected ? 'text-white' : 'text-grey-60')}>
-                    {item.day}
+                    {weekdayNames[item.dayIndex]}
                   </Text>
                   <Text className={cn('text-body05', isSelected ? 'text-white' : 'text-grey-40')}>
                     {item.date}
@@ -149,7 +154,7 @@ export default function MealScreen() {
         <View className="gap-2.5 rounded-xl bg-white px-4 py-5">
           <View className="flex-row items-center">
             <BreakfastMealIcon />
-            <Text className="ms-1 text-black text-body02">조식</Text>
+            <Text className="ms-1 text-black text-body02">{t('meal.breakfast')}</Text>
             <Text className="ms-2 text-grey-60 text-caption02">(08:00 - 09:00)</Text>
           </View>
           <View className="flex-row flex-wrap gap-2">
@@ -160,7 +165,7 @@ export default function MealScreen() {
                 </View>
               ))
             ) : (
-              <Text className="text-grey-40 text-body05">식단 정보가 없습니다.</Text>
+              <Text className="text-grey-40 text-body05">{t('meal.noMenu')}</Text>
             )}
           </View>
           {selectedIso && breakfast.length > 0 && (
@@ -172,7 +177,7 @@ export default function MealScreen() {
         <View className="gap-2.5 rounded-xl bg-white px-4 py-5">
           <View className="flex-row items-center">
             <LunchMealIcon />
-            <Text className="ms-1 text-black text-body02">중식</Text>
+            <Text className="ms-1 text-black text-body02">{t('meal.lunch')}</Text>
             <Text className="ms-2 text-grey-60 text-caption02">(11:30 - 14:00)</Text>
           </View>
           <View className="flex-row flex-wrap gap-2">
@@ -183,7 +188,7 @@ export default function MealScreen() {
                 </View>
               ))
             ) : (
-              <Text className="text-grey-40 text-body05">식단 정보가 없습니다.</Text>
+              <Text className="text-grey-40 text-body05">{t('meal.noMenu')}</Text>
             )}
           </View>
           {selectedIso && lunch.length > 0 && (
@@ -195,7 +200,7 @@ export default function MealScreen() {
         <View className="gap-2.5 rounded-xl bg-white px-4 py-5">
           <View className="flex-row items-center">
             <DinnerMealIcon />
-            <Text className="ms-1 text-black text-body02">석식</Text>
+            <Text className="ms-1 text-black text-body02">{t('meal.dinner')}</Text>
             <Text className="ms-2 text-grey-60 text-caption02">(17:00 - 18:30)</Text>
           </View>
           <View className="flex-row flex-wrap gap-2">
@@ -206,7 +211,7 @@ export default function MealScreen() {
                 </View>
               ))
             ) : (
-              <Text className="text-grey-40 text-body05">식단 정보가 없습니다.</Text>
+              <Text className="text-grey-40 text-body05">{t('meal.noMenu')}</Text>
             )}
           </View>
           {selectedIso && dinner.length > 0 && (
@@ -218,10 +223,10 @@ export default function MealScreen() {
         <View className="gap-0.5 rounded-xl border border-blue-05 bg-blue-02 px-5 py-3">
           <View className="flex-row items-center">
             <LocationIcon size={16} className="text-blue-10" />
-            <Text className="ms-1 text-grey-60 text-body05">인문캠퍼스 학생회관 3층 식당</Text>
+            <Text className="ms-1 text-grey-60 text-body05">{t('meal.location')}</Text>
           </View>
-          <Text className="text-grey-60 text-body05">조식 ₩1,000 | 중식·석식 ₩6,500</Text>
-          <Text className="text-grey-40 text-caption02">*평일만 운영됩니다.</Text>
+          <Text className="text-grey-60 text-body05">{t('meal.prices')}</Text>
+          <Text className="text-grey-40 text-caption02">{t('meal.weekdaysOnly')}</Text>
         </View>
       </View>
       {/* 화면 위에 떠 있는 탭바에 마지막 내용이 가리지 않게 푸터가 그만큼 여백을 둔다 */}

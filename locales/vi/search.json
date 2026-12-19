@@ -1,1 +1,52 @@
-{}
+{
+  "placeholder": "Nhập từ khóa tìm kiếm",
+  "recent": {
+    "title": "Tìm kiếm gần đây",
+    "clearAll": "Xóa tất cả",
+    "empty": "Chưa có lịch sử tìm kiếm"
+  },
+  "suggested": {
+    "title": "Từ khóa gợi ý"
+  },
+  "popular": {
+    "title": "Từ khóa phổ biến"
+  },
+  "tabs": {
+    "all": "ALL",
+    "communities": "Diễn đàn",
+    "notices": "Thông báo",
+    "calendars": "Lịch học vụ",
+    "newspapers": "Báo MJU",
+    "broadcasts": "Tin tức MJU"
+  },
+  "sections": {
+    "community": "Cộng đồng"
+  },
+  "noticeCategories": {
+    "all": "Tất cả",
+    "general": "Chung",
+    "academic": "Học vụ",
+    "scholarship": "Học bổng",
+    "career": "Hướng nghiệp",
+    "activity": "Hoạt động sinh viên",
+    "rule": "Sửa đổi quy chế"
+  },
+  "loadError": "Không thể tải kết quả tìm kiếm.",
+  "noResults": "Không có kết quả tìm kiếm.",
+  "aiSummary": {
+    "title": "Kết quả tóm tắt bằng <highlight>AI</highlight>",
+    "loading": "Đang đọc các bài liên quan và tóm tắt",
+    "loadError": "Không thể tải bản tóm tắt AI.",
+    "empty": "Không tìm thấy nội dung để tóm tắt.",
+    "collapse": "Thu gọn"
+  },
+  "autocomplete": {
+    "loadError": "Không thể tải gợi ý tìm kiếm.",
+    "empty": "Không có gợi ý cho {{query}}."
+  },
+  "places": {
+    "title": "Địa điểm trên Bản đồ Myongji",
+    "floorPlan": "Sơ đồ tầng",
+    "viewOnMap": "Xem trên bản đồ"
+  }
+}

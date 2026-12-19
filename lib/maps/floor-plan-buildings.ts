@@ -25,6 +25,7 @@ export function loadAllBuildingFloorPlans(): BuildingFloorPlans[] {
 
 // 도면 글자로 장소 종류를 짐작한다 (검색 결과 아이콘과 안내도 위치 핀 아이콘에 쓴다). 위에서부터 처음 맞는 규칙을 쓰고,
 // 아무것도 안 맞으면 강의실이다 (S10134 같은 호실 번호, '코이노니아홀' 같은 강의 공간)
+// i18n-ignore-start: 한국어 도면 글자에서 장소 종류를 찾는 정규식
 const FLOOR_TEXT_CATEGORY_RULES: { pattern: RegExp; categoryCode: string }[] = [
   { pattern: /화장실/, categoryCode: 'restroom' },
   { pattern: /카페|커피|스타벅스|매머드|베이커리|빵/, categoryCode: 'cafe' },
@@ -45,6 +46,7 @@ const FLOOR_TEXT_CATEGORY_RULES: { pattern: RegExp; categoryCode: string }[] = [
   { pattern: /출입문|출입구|게이트|진입로/, categoryCode: 'building-entrance' },
   { pattern: /교수|연구실/, categoryCode: 'professor-room' },
 ];
+// i18n-ignore-end
 
 export function floorTextCategoryCode(text: string) {
   return (

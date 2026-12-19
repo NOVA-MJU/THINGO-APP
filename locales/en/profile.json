@@ -1,1 +1,182 @@
-{}
+{
+  "myPage": {
+    "title": "My page",
+    "profileSection": "Profile",
+    "noImage": "No image",
+    "editProfile": "Edit profile",
+    "activitySection": "My activity",
+    "mapFavorites": "Myongji Map favorites",
+    "myPosts": "My posts",
+    "myComments": "My comments",
+    "likedPosts": "Saved posts",
+    "keywordAlarms": "Keyword alerts",
+    "blockedUsers": "Blocked users",
+    "infoSection": "Information",
+    "termsOfService": "Thingo Terms of Service",
+    "locationTerms": "Location-Based Services Terms",
+    "privacyPolicy": "Privacy Policy",
+    "contact": "Contact us",
+    "logoutConfirm": "Do you want to log out?",
+    "deleteAccount": "Delete account"
+  },
+  "guest": {
+    "loginRequired": "Log in to continue",
+    "subtitle": "Your activity and alerts in one place",
+    "checkingGoogleAccount": "Checking your Google account...",
+    "mjuGoogleOnly": "Only Myongji University Google accounts (@mju.ac.kr) can be used",
+    "emailLogin": "Log in with email"
+  },
+  "list": {
+    "totalCount_one": "{{count}} total",
+    "totalCount_other": "{{count}} total"
+  },
+  "myPosts": {
+    "title": "My posts",
+    "empty": "You haven't written any posts yet."
+  },
+  "myComments": {
+    "title": "My comments",
+    "empty": "You haven't written any comments yet."
+  },
+  "likedPosts": {
+    "title": "Saved posts",
+    "empty": "You haven't saved any posts yet."
+  },
+  "blockedUsers": {
+    "title": "Blocked users",
+    "empty": "You haven't blocked anyone.",
+    "blockedAt": "Blocked on {{date}}",
+    "unblock": "Unblock",
+    "unblocking": "Unblocking...",
+    "unblockFailed": "Couldn't unblock",
+    "unblockConfirmTitle": "Unblock '{{nickname}}'?",
+    "unblockConfirmDescription": "If you unblock this user, their board posts,\ncomments and Myongji Map reviews will be visible again."
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "passwordCheck": "Confirm password",
+    "confirmTitle": "Confirm deletion",
+    "warning": "Deleting your account permanently removes all your member information. Do you really want to delete your account?",
+    "passwordPlaceholder": "Enter your password",
+    "processing": "Processing...",
+    "submit": "Delete account",
+    "failedTitle": "Couldn't delete account",
+    "failedMessage": "Please check your password."
+  },
+  "edit": {
+    "title": "Edit profile",
+    "accountInfo": "Account",
+    "email": "Email",
+    "emailReadonly": "※ Your email can't be changed.",
+    "googleAccountNotice": "※ You signed up with your university Google account. To also log in with email, create a password from Forgot password on the login screen.",
+    "currentPassword": "Current password",
+    "currentPasswordPlaceholder": "Enter your current password",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "Enter a new password",
+    "passwordRule": "At least 8 characters with letters, numbers and symbols",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordPlaceholder": "Enter the password again",
+    "changePassword": "Change password",
+    "basicInfo": "Basic information",
+    "profileImage": "Profile",
+    "uploading": "Uploading...",
+    "uploadImage": "Upload image",
+    "deleteProfileImage": "Remove profile image",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "Enter a nickname",
+    "nicknameChecked": "Checked",
+    "checkNickname": "Check availability",
+    "college": "College",
+    "collegePlaceholder": "Select your college",
+    "department": "Department",
+    "departmentPlaceholder": "Select your department",
+    "studentNumber": "Student ID",
+    "studentNumberReadonly": "※ Your student ID can't be changed.",
+    "studentType": "Student type",
+    "studentTypes": {
+      "STUDENT": "Undergraduate",
+      "GRADUATE_STUDENT": "Graduate student"
+    },
+    "studentTypeNotice": "※ The academic calendar on the home screen shows only events for the selected type.",
+    "save": "Save",
+    "nicknameCheckTitle": "Nickname check",
+    "passwordMismatch": "The new passwords don't match.",
+    "passwordChanged": "Your password has been changed.",
+    "passwordChangeFailed": "Couldn't change your password.",
+    "nicknameAvailable": "This nickname is available.",
+    "nicknameTaken": "This nickname is already in use.",
+    "nicknameCheckRequired": "Please check if your nickname is available.",
+    "departmentRequired": "Please select your department.",
+    "updateFailed": "Couldn't update your information."
+  },
+  "keywordAlarms": {
+    "title": "Keyword alerts",
+    "inputPlaceholder": "Enter a keyword to get alerts for",
+    "register": "Add",
+    "registering": "Adding",
+    "registerAccessibility": "Add keyword",
+    "invalidFormat": "Please enter a valid keyword.",
+    "minLengthGuide": "Enter at least 2 characters, excluding spaces.",
+    "categoryRequired": "Select at least one category to get alerts for.",
+    "maxKeywords": "You can add up to {{max}} keywords.",
+    "recommended": "Suggested keywords",
+    "selectRecommendedAccessibility": "Select keyword {{keyword}}",
+    "loadFailed": "Couldn't load your keywords.",
+    "emptyTitle": "Add a keyword",
+    "emptyDescription": "and be the first to see the news you want",
+    "total_one": "Total {{count}}",
+    "total_other": "Total {{count}}",
+    "broadKeywordTitle": "This keyword may send you a lot of alerts.",
+    "broadKeywordDescription": "Enter a more specific keyword for more accurate results.",
+    "reenter": "Edit keyword",
+    "deleteConfirm": "Delete the keyword ‘{{keyword}}’?",
+    "deleting": "Deleting",
+    "createFailed": "Couldn't add keyword",
+    "updateFailed": "Couldn't edit keyword",
+    "deleteFailed": "Couldn't delete keyword",
+    "toggleFailed": "Couldn't change alert setting",
+    "category": {
+      "label": "Category",
+      "selectAtLeastOne": "Select at least one",
+      "selectAtLeastOneParenthesized": "(Select at least one)",
+      "resetAccessibility": "Reset category selection",
+      "options": {
+        "NOTICE": "Notices",
+        "MJU_CALENDAR": "Academic calendar",
+        "COMMUNITY": "Board",
+        "CAFETERIA": "Cafeteria menu"
+      }
+    },
+    "editModal": {
+      "title": "Edit keyword",
+      "closeAccessibility": "Close keyword editor",
+      "dragToCloseAccessibility": "Drag down to close keyword editor",
+      "deleteAccessibility": "Delete keyword {{keyword}}",
+      "keywordLabel": "Keyword",
+      "keywordPlaceholder": "Current keyword",
+      "saving": "Saving"
+    },
+    "item": {
+      "turnOnAccessibility": "Turn on alerts for {{keyword}}",
+      "turnOffAccessibility": "Turn off alerts for {{keyword}}",
+      "editAccessibility": "Edit keyword {{keyword}}"
+    }
+  },
+  "upload": {
+    "imageFailed": "Couldn't upload the image.",
+    "mediaFailed": "Couldn't upload the photo or video.",
+    "videoTooLarge": "Videos can be up to {{maxSize}}. Please try again with a shorter or smaller video.",
+    "fileLoadFailed": "Couldn't load the file. Choose another file, or restart the app and try again.",
+    "requestFailed": "The upload request failed. Try a smaller file or check your network connection.",
+    "genericFailed": "Upload failed. Please try again in a moment.",
+    "timeout": "The upload timed out. Please try again with a shorter or smaller file.",
+    "invalidResponse": "Couldn't read the upload response.",
+    "fileTooLarge": "The file is too large. Please try again with a shorter or smaller video.",
+    "compressFailed": "Couldn't reduce the image to 1MB or less. Please choose another image."
+  },
+  "contact": {
+    "mailSubject": "Please write your inquiry",
+    "mailBody": "Hello,\n\nPlease write your inquiry below.\n\n- Name:\n- Contact:\n- Inquiry:",
+    "mailAppMissing": "No mail app is installed."
+  }
+}

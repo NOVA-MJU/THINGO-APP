@@ -1,1 +1,14 @@
-{}
+{
+  "title": "通知",
+  "settings": "通知设置",
+  "markAllRead": "全部已读",
+  "empty": "暂无新通知",
+  "addKeyword": "添加关键词",
+  "errors": {
+    "markReadFailed": "标记为已读失败，请稍后再试。",
+    "markAllReadFailed": "全部标记为已读失败，请稍后再试。",
+    "openLinkFailed": "无法打开关联页面。"
+  },
+  "itemAccessibilityLabel": "{{category}}通知，{{title}}",
+  "androidChannelName": "默认通知"
+}

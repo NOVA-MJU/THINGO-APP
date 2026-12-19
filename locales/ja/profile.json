@@ -1,1 +1,182 @@
-{}
+{
+  "myPage": {
+    "title": "マイページ",
+    "profileSection": "プロフィール",
+    "noImage": "画像なし",
+    "editProfile": "プロフィールを編集",
+    "activitySection": "マイアクティビティ",
+    "mapFavorites": "明知マップのお気に入り",
+    "myPosts": "自分の投稿",
+    "myComments": "自分のコメント",
+    "likedPosts": "保存した投稿",
+    "keywordAlarms": "キーワード通知設定",
+    "blockedUsers": "ブロックしたユーザー",
+    "infoSection": "情報",
+    "termsOfService": "Thingo サービス利用規約",
+    "locationTerms": "位置情報サービス利用規約",
+    "privacyPolicy": "プライバシーポリシー",
+    "contact": "お問い合わせ",
+    "logoutConfirm": "ログアウトしますか？",
+    "deleteAccount": "退会する"
+  },
+  "guest": {
+    "loginRequired": "ログインが必要です",
+    "subtitle": "自分のアクティビティと通知をまとめて確認",
+    "checkingGoogleAccount": "Googleアカウントを確認しています...",
+    "mjuGoogleOnly": "明知大学のGoogleアカウント(@mju.ac.kr)のみ利用できます",
+    "emailLogin": "メールアカウントでログイン"
+  },
+  "list": {
+    "totalCount_one": "全{{count}}件",
+    "totalCount_other": "全{{count}}件"
+  },
+  "myPosts": {
+    "title": "自分の投稿",
+    "empty": "投稿はまだありません。"
+  },
+  "myComments": {
+    "title": "自分のコメント",
+    "empty": "コメントはまだありません。"
+  },
+  "likedPosts": {
+    "title": "保存した投稿",
+    "empty": "保存した投稿はありません。"
+  },
+  "blockedUsers": {
+    "title": "ブロックしたユーザー",
+    "empty": "ブロックしたユーザーはいません。",
+    "blockedAt": "ブロック日 {{date}}",
+    "unblock": "ブロック解除",
+    "unblocking": "解除中...",
+    "unblockFailed": "ブロックを解除できませんでした",
+    "unblockConfirmTitle": "「{{nickname}}」のブロックを解除しますか？",
+    "unblockConfirmDescription": "ブロックを解除すると、このユーザーの掲示板の投稿、\nコメント、明知マップのレビューが再び表示されます。"
+  },
+  "deleteAccount": {
+    "title": "退会",
+    "passwordCheck": "パスワードの確認",
+    "confirmTitle": "退会の確認",
+    "warning": "退会するとすべての会員情報が削除され、復元できません。本当に退会しますか？",
+    "passwordPlaceholder": "パスワードを入力してください",
+    "processing": "処理中...",
+    "submit": "退会する",
+    "failedTitle": "退会できませんでした",
+    "failedMessage": "パスワードを確認してください。"
+  },
+  "edit": {
+    "title": "プロフィールを編集",
+    "accountInfo": "アカウント情報",
+    "email": "メールアドレス",
+    "emailReadonly": "※ メールアドレスは変更できません。",
+    "googleAccountNotice": "※ 大学のGoogleアカウントで登録しています。メールでもログインしたい場合は、ログイン画面の「パスワードを忘れた場合」からパスワードを作成できます。",
+    "currentPassword": "現在のパスワード",
+    "currentPasswordPlaceholder": "現在のパスワードを入力してください",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワードを入力してください",
+    "passwordRule": "英字・数字・記号を含む8文字以上",
+    "confirmPassword": "新しいパスワード(確認)",
+    "confirmPasswordPlaceholder": "パスワードをもう一度入力してください",
+    "changePassword": "パスワードを変更する",
+    "basicInfo": "基本情報",
+    "profileImage": "プロフィール",
+    "uploading": "アップロード中...",
+    "uploadImage": "画像をアップロード",
+    "deleteProfileImage": "プロフィール画像を削除",
+    "nickname": "ニックネーム",
+    "nicknamePlaceholder": "ニックネームを入力してください",
+    "nicknameChecked": "確認済み",
+    "checkNickname": "重複確認",
+    "college": "学部",
+    "collegePlaceholder": "学部を選択してください",
+    "department": "学科",
+    "departmentPlaceholder": "学科を選択してください",
+    "studentNumber": "学籍番号",
+    "studentNumberReadonly": "※ 学籍番号は変更できません。",
+    "studentType": "区分",
+    "studentTypes": {
+      "STUDENT": "学部生",
+      "GRADUATE_STUDENT": "大学院生"
+    },
+    "studentTypeNotice": "※ ホーム画面の学事日程には、選択した区分の日程のみ表示されます。",
+    "save": "保存する",
+    "nicknameCheckTitle": "ニックネームの確認",
+    "passwordMismatch": "新しいパスワードが一致しません。",
+    "passwordChanged": "パスワードを変更しました。",
+    "passwordChangeFailed": "パスワードを変更できませんでした。",
+    "nicknameAvailable": "このニックネームは使用できます。",
+    "nicknameTaken": "このニックネームはすでに使われています。",
+    "nicknameCheckRequired": "ニックネームの重複確認をしてください。",
+    "departmentRequired": "学科を選択してください。",
+    "updateFailed": "情報を更新できませんでした。"
+  },
+  "keywordAlarms": {
+    "title": "キーワード通知設定",
+    "inputPlaceholder": "通知を受け取るキーワードを入力してください",
+    "register": "登録",
+    "registering": "登録中",
+    "registerAccessibility": "キーワードを登録",
+    "invalidFormat": "正しい形式のキーワードを入力してください。",
+    "minLengthGuide": "空白を除いて2文字以上入力してください。",
+    "categoryRequired": "通知を受け取るカテゴリを1つ以上選択してください。",
+    "maxKeywords": "キーワードは最大{{max}}件まで登録できます。",
+    "recommended": "おすすめキーワード",
+    "selectRecommendedAccessibility": "キーワード「{{keyword}}」を選択",
+    "loadFailed": "キーワード一覧を読み込めませんでした。",
+    "emptyTitle": "キーワードを登録して",
+    "emptyDescription": "知りたいお知らせをいち早く確認しましょう",
+    "total_one": "全{{count}}件",
+    "total_other": "全{{count}}件",
+    "broadKeywordTitle": "このキーワードでは通知が多く届く可能性があります。",
+    "broadKeywordDescription": "より正確に検索できるよう、具体的なキーワードを入力してください。",
+    "reenter": "入力し直す",
+    "deleteConfirm": "キーワード「{{keyword}}」を削除しますか？",
+    "deleting": "削除中",
+    "createFailed": "キーワードを登録できませんでした",
+    "updateFailed": "キーワードを編集できませんでした",
+    "deleteFailed": "キーワードを削除できませんでした",
+    "toggleFailed": "通知設定を変更できませんでした",
+    "category": {
+      "label": "カテゴリ",
+      "selectAtLeastOne": "1つ以上選択",
+      "selectAtLeastOneParenthesized": "(1つ以上選択)",
+      "resetAccessibility": "カテゴリの選択をリセット",
+      "options": {
+        "NOTICE": "お知らせ",
+        "MJU_CALENDAR": "学事日程",
+        "COMMUNITY": "掲示板",
+        "CAFETERIA": "学食"
+      }
+    },
+    "editModal": {
+      "title": "キーワードを編集",
+      "closeAccessibility": "キーワード編集を閉じる",
+      "dragToCloseAccessibility": "下にドラッグしてキーワード編集を閉じる",
+      "deleteAccessibility": "キーワード「{{keyword}}」を削除",
+      "keywordLabel": "キーワード",
+      "keywordPlaceholder": "現在のキーワード",
+      "saving": "保存中"
+    },
+    "item": {
+      "turnOnAccessibility": "「{{keyword}}」の通知をオンにする",
+      "turnOffAccessibility": "「{{keyword}}」の通知をオフにする",
+      "editAccessibility": "キーワード「{{keyword}}」を編集"
+    }
+  },
+  "upload": {
+    "imageFailed": "画像をアップロードできませんでした。",
+    "mediaFailed": "写真・動画をアップロードできませんでした。",
+    "videoTooLarge": "動画は最大{{maxSize}}までアップロードできます。より短いか、サイズの小さい動画でもう一度お試しください。",
+    "fileLoadFailed": "ファイルを読み込めませんでした。別のファイルを選択するか、アプリを再起動してからもう一度お試しください。",
+    "requestFailed": "アップロードのリクエストに失敗しました。ファイルサイズを小さくするか、ネットワーク状態を確認してください。",
+    "genericFailed": "アップロードに失敗しました。しばらくしてからもう一度お試しください。",
+    "timeout": "アップロードがタイムアウトしました。より短いか、サイズの小さいファイルでもう一度お試しください。",
+    "invalidResponse": "アップロードの応答を確認できませんでした。",
+    "fileTooLarge": "ファイルサイズが大きすぎます。より短いか、サイズの小さい動画でもう一度お試しください。",
+    "compressFailed": "画像を1MB以下に縮小できませんでした。別の画像を選択してください。"
+  },
+  "contact": {
+    "mailSubject": "お問い合わせ内容を記入してください",
+    "mailBody": "こんにちは。\n\nお問い合わせ内容を以下にご記入ください。\n\n- お名前:\n- 連絡先:\n- お問い合わせ内容:",
+    "mailAppMissing": "メールアプリがインストールされていません。"
+  }
+}

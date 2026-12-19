@@ -1,1 +1,110 @@
-{}
+{
+  "tabs": {
+    "all": "ALL",
+    "meal": "食堂菜单",
+    "board": "论坛",
+    "notices": "通知公告",
+    "academicCalendar": "校历"
+  },
+  "header": {
+    "goToAllTab": "前往 ALL 标签页",
+    "searchPlaceholder": "请输入搜索内容",
+    "notifications": "通知"
+  },
+  "loginRequiredDialog": {
+    "message": "此功能需要登录。"
+  },
+  "noticeCategories": {
+    "all": "全部",
+    "general": "一般",
+    "academic": "教务",
+    "scholarship": "奖学金",
+    "career": "就业",
+    "activity": "学生活动",
+    "rule": "校规修订"
+  },
+  "boardCategories": {
+    "free": "自由讨论区",
+    "notice": "公告区"
+  },
+  "meal": {
+    "breakfast": "早餐",
+    "lunch": "午餐",
+    "dinner": "晚餐",
+    "noMenu": "暂无菜单信息。",
+    "today": "今天",
+    "location": "首尔校区 学生会馆3楼 食堂",
+    "prices": "早餐 ₩1,000 | 午餐·晚餐 ₩6,500",
+    "weekdaysOnly": "*仅工作日营业。"
+  },
+  "mealRating": {
+    "score_one": "{{count}}分",
+    "score_other": "{{count}}分",
+    "rateFailedTitle": "评分失败",
+    "rateFailedMessage": "未能提交你的评分。",
+    "beFirst": "来做第一个评分的人吧",
+    "noRatings": "暂无评分",
+    "myRating": "我的评分",
+    "howWasMenu": "今天的菜怎么样？"
+  },
+  "allScreen": {
+    "mondayBreakfast": "周一早餐",
+    "viewMealMenu": "查看{{meal}}菜单",
+    "viewAcademicCalendar": "查看校历",
+    "noUpcomingEvents": "暂无即将到来的校历日程。",
+    "hotNotices": "热门公告",
+    "hotNoticesDescription": "近一周浏览量最高",
+    "moreNotices": "查看更多公告",
+    "moreAcademicCalendar": "查看更多校历",
+    "noEventsToday": "今天没有日程。",
+    "hotBoard": "热门帖子",
+    "hotBoardDescription": "大家最想看的帖子",
+    "moreBoard": "查看更多帖子"
+  },
+  "academicCalendar": {
+    "tabs": {
+      "calendar": "日历",
+      "notice": "教务公告"
+    },
+    "filters": {
+      "all": "全部",
+      "undergrad": "本科",
+      "graduate": "研究生院",
+      "holiday": "节假日"
+    },
+    "legend": {
+      "all": "全部（本科·研究生）"
+    },
+    "monthTitleFormat": "yyyy年M月",
+    "selectDate": "请选择日期",
+    "noEvents": "没有日程。"
+  },
+  "news": {
+    "sources": {
+      "all": "全部",
+      "official": "明知大学",
+      "broadcast": "明大广播台"
+    }
+  },
+  "newspaper": {
+    "categories": {
+      "all": "全部",
+      "report": "报道",
+      "society": "社会"
+    },
+    "empty": "暂无文章。"
+  },
+  "board": {
+    "tabs": {
+      "info": "信息区",
+      "free": "自由讨论区"
+    },
+    "noPreview": "暂无正文预览。",
+    "write": "发帖",
+    "empty": "还没有帖子。",
+    "writeFirstPost": "来发第一篇帖子吧。",
+    "loadFailed": "无法加载帖子列表。",
+    "totalCount_one": "共{{count}}篇",
+    "totalCount_other": "共{{count}}篇"
+  }
+}

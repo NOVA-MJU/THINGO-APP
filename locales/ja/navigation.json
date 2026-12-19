@@ -1,1 +1,48 @@
-{}
+{
+  "menu": {
+    "myongjiMap": "明知マップ",
+    "notices": "お知らせ",
+    "academicCalendar": "学事日程",
+    "meal": "学食",
+    "newspaper": "明大新聞",
+    "news": "明大ニュース",
+    "infoBoard": "情報掲示板",
+    "freeBoard": "自由掲示板",
+    "myPage": "マイページ",
+    "sso": "SSO"
+  },
+  "bottomTabs": {
+    "home": "ホーム",
+    "map": "マップ",
+    "category": "カテゴリー",
+    "my": "マイ"
+  },
+  "categoriesScreen": {
+    "title": "カテゴリー"
+  },
+  "notFound": {
+    "message": "申し訳ありません。お探しのページが見つかりませんでした。",
+    "goHome": "ホームに戻る"
+  },
+  "footer": {
+    "terms": "Thingo サービス利用規約",
+    "locationTerms": "位置情報サービス利用規約",
+    "privacyPolicy": "プライバシーポリシー",
+    "contact": "お問い合わせ"
+  },
+  "loginSheet": {
+    "close": "ログインシートを閉じる",
+    "title": "大学のアカウントでログイン",
+    "description": "初めての方は新規登録、会員の方はログインに進みます",
+    "checkingGoogleAccount": "Googleアカウントを確認しています...",
+    "mjuGoogleAccountOnly": "明知大学のGoogleアカウント（@mju.ac.kr）のみ利用できます",
+    "emailLogin": "メールアドレスでログイン"
+  },
+  "sidebar": {
+    "loginOrSignup": "ログイン/新規登録"
+  },
+  "pagination": {
+    "previous": "前へ",
+    "next": "次へ"
+  }
+}

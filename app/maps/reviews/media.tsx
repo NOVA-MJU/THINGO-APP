@@ -15,6 +15,8 @@ import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import OwnReviewActionsDialog from './_components/own-review-actions-dialog';
 import { showAlert, showConfirm } from '@/lib/alert';
+import i18n from '@/lib/i18n';
+import { getShortWeekdayNames } from '@/lib/i18n/date-locale';
 import {
   deletePlaceReview,
   getPlaceReview,
@@ -28,6 +30,7 @@ import {
 import { format, parseISO } from 'date-fns';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Animated,
   Image,
@@ -42,7 +45,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from 'react-native-svg';
 
-const KOREAN_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 const STORY_INDICATOR_TOP = 8;
 const MEDIA_TOP_FROM_SAFE_AREA = 16;
 const CLOSE_TOP_FROM_MEDIA = 16;
@@ -67,6 +69,7 @@ type StoryMediaEntry = {
 };
 
 export default function PlaceReviewMediaScreen() {
+  const { t } = useTranslation(['reviews', 'common']);
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const { user } = useAuth();
@@ -487,7 +490,7 @@ export default function PlaceReviewMediaScreen() {
       setReviewDetailsById((previous) => ({ ...previous, [nextReview.id]: nextReview }));
     } catch (error) {
       if (isLoginRequiredError(error)) showLoginRequiredModal();
-      else showAlert('좋아요 처리 실패', '잠시 후 다시 시도해주세요.');
+      else showAlert(t('alerts.likeFailed'), t('common:errors.tryAgainLater'));
     }
   }
 
@@ -511,8 +514,8 @@ export default function PlaceReviewMediaScreen() {
     if (!activeReview) return;
     setIsOwnReviewMenuOpen(false);
     showConfirm(
-      '리뷰를 삭제할까요?',
-      '삭제한 리뷰와 사진은 되돌릴 수 없어요.',
+      t('media.deleteConfirmTitle'),
+      t('media.deleteConfirmDescription'),
       () => {
         deletePlaceReview(activeReview.id)
           .then(() => {
@@ -522,11 +525,11 @@ export default function PlaceReviewMediaScreen() {
           })
           .catch((error) => {
             if (isLoginRequiredError(error)) showLoginRequiredModal();
-            else showAlert('리뷰 삭제 실패', '잠시 후 다시 시도해주세요.');
+            else showAlert(t('alerts.deleteFailed'), t('common:errors.tryAgainLater'));
           });
       },
       undefined,
-      { confirmText: '삭제하기' }
+      { confirmText: t('common:actions.deleteAction') }
     );
   }
 
@@ -614,7 +617,7 @@ export default function PlaceReviewMediaScreen() {
           )
         ) : (
           <View className="h-full w-full items-center justify-center bg-grey-40">
-            <Text className="text-white text-body05">이미지 없음</Text>
+            <Text className="text-white text-body05">{t('media.noImage')}</Text>
           </View>
         )}
       </View>
@@ -660,7 +663,7 @@ export default function PlaceReviewMediaScreen() {
                 {isOwnReview && (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="내 리뷰 수정·삭제"
+                    accessibilityLabel={t('media.ownReviewActionsAccessibilityLabel')}
                     hitSlop={10}
                     onPress={() => setIsOwnReviewMenuOpen(true)}
                     className="h-8 w-8 items-center justify-center rounded-full active:bg-white/20"
@@ -671,7 +674,9 @@ export default function PlaceReviewMediaScreen() {
               </View>
               <Text className="mt-5 text-grey-20 text-caption02">
                 {formatReviewDate(activeReview.createdAt)}
-                {activeReview.viewCount > 0 ? ` · 조회 ${activeReview.viewCount}` : ''}
+                {activeReview.viewCount > 0
+                  ? ` · ${t('review.viewCount', { count: activeReview.viewCount })}`
+                  : ''}
               </Text>
               <ReviewContentPreview
                 content={activeReview.content}
@@ -704,7 +709,7 @@ export default function PlaceReviewMediaScreen() {
         {!activeReview && resolvedPlaceName ? (
           <View className="absolute left-5 right-5 z-20" style={{ bottom: reviewBottomOffset }}>
             <Text className="leading-[21px] text-white text-body04" numberOfLines={2}>
-              {resolvedPlaceName} 사진입니다.
+              {t('media.placePhotoCaption', { placeName: resolvedPlaceName })}
             </Text>
           </View>
         ) : null}
@@ -744,6 +749,7 @@ function ReviewContentPreview({
   onOpen: () => void;
   onLineCountChange: (lineCount: number) => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const [measuredLines, setMeasuredLines] = React.useState<string[]>([]);
   const shouldShowMore = canOpen && measuredLines.length > 2;
   const firstLine = measuredLines[0]?.trimEnd() ?? content;
@@ -753,7 +759,7 @@ function ReviewContentPreview({
     <Pressable
       onPress={onOpen}
       accessibilityRole="button"
-      accessibilityLabel="리뷰 내용 전체보기"
+      accessibilityLabel={t('media.openContentAccessibilityLabel')}
       className="relative mt-1"
     >
       <Text
@@ -780,7 +786,9 @@ function ReviewContentPreview({
             >
               {secondLine}
             </Text>
-            <Text className="leading-[18px] text-grey-20 text-caption02"> ... 더보기</Text>
+            <Text className="leading-[18px] text-grey-20 text-caption02">
+              {` ${t('review.moreEllipsis')}`}
+            </Text>
           </View>
         </View>
       ) : (
@@ -849,8 +857,8 @@ function ReviewAvatar({ profileImageUrl }: { profileImageUrl: string | null }) {
 
 function resolveReviewNickname(nickname: string | null | undefined, fallbackNickname?: string) {
   const trimmedNickname = nickname?.trim();
-  if (trimmedNickname && trimmedNickname !== '닉네임') return trimmedNickname;
-  return fallbackNickname?.trim() || '닉네임';
+  if (trimmedNickname && trimmedNickname !== '닉네임') return trimmedNickname; // i18n-ignore: 서버가 닉네임 대신 주는 기본값
+  return fallbackNickname?.trim() || i18n.t('reviews:review.nicknameFallback');
 }
 
 function resolveReviewProfileImageUrl(
@@ -863,7 +871,7 @@ function resolveReviewProfileImageUrl(
 function formatReviewDate(value: string) {
   try {
     const date = parseISO(value);
-    return `${format(date, 'yyyy.MM.dd')} (${KOREAN_WEEKDAYS[date.getDay()]})`;
+    return `${format(date, 'yyyy.MM.dd')} (${getShortWeekdayNames()[date.getDay()]})`;
   } catch {
     return '';
   }

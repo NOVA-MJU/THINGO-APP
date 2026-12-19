@@ -6,6 +6,7 @@ import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { Trash2, X } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Animated,
   Easing,
@@ -54,6 +55,7 @@ export default function KeywordEditModal({
   onSave,
   onDelete,
 }: KeywordEditModalProps) {
+  const { t } = useTranslation(['profile', 'common']);
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const backdropOpacity = React.useRef(new Animated.Value(0)).current;
@@ -223,7 +225,11 @@ export default function KeywordEditModal({
             { backgroundColor: 'rgba(0, 0, 0, 0.4)', opacity: backdropOpacity },
           ]}
         />
-        <Pressable className="flex-1" onPress={onClose} accessibilityLabel="키워드 수정 닫기" />
+        <Pressable
+          className="flex-1"
+          onPress={onClose}
+          accessibilityLabel={t('keywordAlarms.editModal.closeAccessibility')}
+        />
         <Animated.View
           style={[
             {
@@ -266,7 +272,7 @@ export default function KeywordEditModal({
             <View
               {...handlePanResponder.panHandlers}
               accessibilityRole="button"
-              accessibilityLabel="아래로 끌어 키워드 수정 닫기"
+              accessibilityLabel={t('keywordAlarms.editModal.dragToCloseAccessibility')}
               className="-mt-4 h-8 items-center justify-center web:cursor-grab web:select-none"
             >
               <View className="h-1 w-10 rounded-full bg-grey-10" />
@@ -275,7 +281,9 @@ export default function KeywordEditModal({
             <View className="h-[43px] flex-row items-start px-4">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${alarm?.keyword ?? ''} 키워드 삭제`}
+                accessibilityLabel={t('keywordAlarms.editModal.deleteAccessibility', {
+                  keyword: alarm?.keyword ?? '',
+                })}
                 onPress={() => alarm && onDelete(alarm)}
                 disabled={saving || deleting}
                 className="h-[27px] w-[52px] items-center justify-start active:opacity-70"
@@ -283,11 +291,13 @@ export default function KeywordEditModal({
                 <Icon as={Trash2} size={20} className="text-grey-30" />
               </Pressable>
               <View className="h-[27px] flex-1 items-center justify-center">
-                <Text className="text-black text-title03">키워드 수정</Text>
+                <Text className="text-black text-title03">
+                  {t('keywordAlarms.editModal.title')}
+                </Text>
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="키워드 수정 닫기"
+                accessibilityLabel={t('keywordAlarms.editModal.closeAccessibility')}
                 onPress={onClose}
                 disabled={saving || deleting}
                 className="h-[27px] w-[52px] items-end justify-center active:opacity-70"
@@ -299,10 +309,12 @@ export default function KeywordEditModal({
             <View className="h-1 bg-grey-02" />
 
             <View className="px-4 pt-4">
-              <Text className="text-grey-80 text-body02">키워드</Text>
+              <Text className="text-grey-80 text-body02">
+                {t('keywordAlarms.editModal.keywordLabel')}
+              </Text>
               <Input
                 className={cn('mt-2 h-11', isKeywordInvalid && 'border-error')}
-                placeholder="기존 키워드 텍스트 노출"
+                placeholder={t('keywordAlarms.editModal.keywordPlaceholder')}
                 value={keyword}
                 onChangeText={setKeyword}
                 maxLength={10}
@@ -322,8 +334,8 @@ export default function KeywordEditModal({
                   }
                 >
                   {isKeywordInvalid
-                    ? '올바른 형식의 키워드를 입력해주세요.'
-                    : '공백 제외 2글자 이상 입력해주세요.'}
+                    ? t('keywordAlarms.invalidFormat')
+                    : t('keywordAlarms.minLengthGuide')}
                 </Text>
               </View>
             </View>
@@ -337,7 +349,7 @@ export default function KeywordEditModal({
               />
               {showCategoryError && (
                 <Text className="mt-2 text-error text-caption02">
-                  알림을 받을 카테고리를 1개 이상 선택해 주세요.
+                  {t('keywordAlarms.categoryRequired')}
                 </Text>
               )}
             </View>
@@ -358,7 +370,7 @@ export default function KeywordEditModal({
                     : undefined
                 }
               >
-                {saving ? '저장 중' : '저장'}
+                {saving ? t('keywordAlarms.editModal.saving') : t('common:actions.save')}
               </Text>
             </Button>
           </View>

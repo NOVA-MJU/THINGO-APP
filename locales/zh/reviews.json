@@ -1,1 +1,241 @@
-{}
+{
+  "writeReview": "写评价",
+  "community": {
+    "title": "社区",
+    "comingSoon": "即将上线！",
+    "mediaTitle": "照片和视频",
+    "addPhoto": "添加照片",
+    "reviewsTitle": "评价",
+    "sort": {
+      "accessibilityLabel": "选择评价排序",
+      "latest": "最新",
+      "likes": "最多点赞"
+    },
+    "emptyTitle": "还没有评价",
+    "emptyDescription": "去过的话，来写第一条评价吧"
+  },
+  "alerts": {
+    "deleteFailed": "评价删除失败",
+    "notDeletable": "无法删除此评价。",
+    "reportSubmitted": "举报已提交。",
+    "reportFailed": "举报提交失败",
+    "blockFailed": "屏蔽用户失败",
+    "blockTargetMissing": "找不到要屏蔽的用户信息。",
+    "likeFailed": "点赞失败",
+    "hidePhotosFailed": "无法隐藏照片"
+  },
+  "deleteDialog": {
+    "title": "要删除这条评价吗？",
+    "description": "删除后的评价无法恢复。",
+    "cancelAccessibilityLabel": "取消删除评价",
+    "confirmAccessibilityLabel": "确认删除评价",
+    "deleting": "正在删除"
+  },
+  "blockDialog": {
+    "title": "要屏蔽“{{nickname}}”吗？",
+    "description": "屏蔽后，该用户发布的所有论坛帖子、\n评论和明知地图评价将立即隐藏。",
+    "notice": "（不会通知对方你已将其屏蔽。）",
+    "blocking": "正在屏蔽...",
+    "block": "屏蔽"
+  },
+  "report": {
+    "title": "请选择举报原因。",
+    "etcPlaceholder": "请输入举报原因。",
+    "submitting": "正在举报...",
+    "submit": "举报",
+    "reasons": {
+      "commercialAd": {
+        "title": "商业广告或宣传",
+        "description": "以营利为目的的宣传、销售，或诱导注册其他服务或网站"
+      },
+      "inappropriate": {
+        "title": "与主题或服务性质不符",
+        "description": "与论坛主题或地点无关的内容、无意义的文字、刷屏或标题党"
+      },
+      "abuse": {
+        "title": "辱骂、贬低或人身攻击",
+        "description": "诽谤或中伤特定个人或团体、损害名誉、挑起同学间矛盾"
+      },
+      "obscene": {
+        "title": "淫秽或不健康内容",
+        "description": "色情内容、诱导不正当交友、传播偷拍等非法拍摄内容"
+      },
+      "privacyScam": {
+        "title": "泄露个人信息、冒充或诈骗",
+        "description": "泄露真实姓名、联系方式或社交账号，冒充管理员，疑似诈骗"
+      },
+      "etc": {
+        "title": "其他"
+      }
+    }
+  },
+  "prompt": {
+    "question": "感觉怎么样？",
+    "description": "留下明知大学学生的真实评价吧！"
+  },
+  "review": {
+    "mine": "我的评价",
+    "options": "评价选项",
+    "report": "举报",
+    "blockAuthor": "屏蔽此用户",
+    "expandAccessibilityLabel": "展开评价",
+    "moreEllipsis": "... 更多",
+    "collapseAccessibilityLabel": "收起评价",
+    "collapse": "收起",
+    "viewCount_one": "浏览 {{count}}",
+    "viewCount_other": "浏览 {{count}}",
+    "nicknameFallback": "昵称"
+  },
+  "keywords": {
+    "tasty": "好吃",
+    "again": "还想再来",
+    "value": "性价比高",
+    "generous": "分量足",
+    "fresh": "食材新鲜",
+    "not-bad": "还不错",
+    "neat": "干净整洁",
+    "cozy": "温馨舒适",
+    "open": "氛围好",
+    "premium": "高档",
+    "focus": "适合专注",
+    "solo": "适合一个人吃",
+    "kind": "服务亲切",
+    "clean": "卫生干净",
+    "toilet-clean": "卫生间干净",
+    "takeout": "可容纳团体",
+    "adult": "适合招待长辈",
+    "none": "没有合适的关键词"
+  },
+  "write": {
+    "keywordGroups": {
+      "food": "菜品/价格",
+      "mood": "氛围",
+      "etc": "其他"
+    },
+    "editFailed": "评价修改失败",
+    "submitFailed": "评价发布失败",
+    "placeNameFallback": "地点名称",
+    "keywordTitle": "这里怎么样？",
+    "keywordDescription": "请选择最符合的关键词。（1-5个）",
+    "mediaTitle": "添加照片/视频",
+    "optional": "（可选）",
+    "mediaGuide": "请勿上传含有他人面孔或与地点无关的照片。",
+    "removeMediaGuide": "点击要移除照片上的X，再点击下方的“修改评价”，即可只删除这些照片。",
+    "removeMediaAccessibilityLabel": "移除第{{position}}张照片",
+    "contentTitle": "请填写评价",
+    "contentDescription": "请根据实际到访经历，留下这里的小贴士和评价。",
+    "contentPlaceholder": "发布含有辱骂、诽谤、广告或损害他人名誉的评价，\n可能会被限制使用服务",
+    "submit": "发布评价",
+    "submitting": "正在发布...",
+    "edit": "修改评价",
+    "editing": "正在修改...",
+    "exitDialogTitle": "要放弃撰写评价吗？"
+  },
+  "media": {
+    "deleteConfirmTitle": "要删除这条评价吗？",
+    "deleteConfirmDescription": "删除的评价和照片无法恢复。",
+    "noImage": "无图片",
+    "ownReviewActionsAccessibilityLabel": "修改或删除我的评价",
+    "placePhotoCaption": "这是{{placeName}}的照片。",
+    "openContentAccessibilityLabel": "查看完整评价",
+    "video": "视频"
+  },
+  "dismissPhotos": {
+    "placeGone": "这家店已经关门了",
+    "notThisPlace": "不是这家店的照片",
+    "title": "要隐藏这些照片吗？",
+    "description": "以后不会再推荐。相册中的照片会保留。"
+  },
+  "visitedButton": {
+    "findAccessibilityLabel": "通过我的照片查找去过的地方",
+    "find": "查找去过的地方",
+    "finding": "正在查找",
+    "hidePinsAccessibilityLabel": "隐藏去过的地方的标记",
+    "showPinsAccessibilityLabel_one": "在地图上显示{{count}}个去过的地方",
+    "showPinsAccessibilityLabel_other": "在地图上显示{{count}}个去过的地方",
+    "label_one": "去过 {{count}}",
+    "label_other": "去过 {{count}}"
+  },
+  "myPhotos": {
+    "takenHereCount_one": "我在这里拍的照片 {{count}}张",
+    "takenHereCount_other": "我在这里拍的照片 {{count}}张",
+    "onlyMe": "仅自己可见",
+    "hideAccessibilityLabel": "隐藏这些照片",
+    "writeWithPhotos_one": "用{{count}}张照片写评价",
+    "writeWithPhotos_other": "用{{count}}张照片写评价",
+    "foundByLocation": "根据照片位置找到。只有发布到评价中的照片会被其他人看到。",
+    "viewLargeAccessibilityLabel": "查看我的照片大图"
+  },
+  "photoPicker": {
+    "selectForReviewAccessibilityLabel": "选择用于评价的照片"
+  },
+  "emptyMedia": {
+    "title": "还没有照片",
+    "description": "菜单、美食、店内氛围，什么都可以",
+    "addFirstPhoto": "上传第一张照片并写评价",
+    "searchingMine": "正在从相册中查找在这里拍的照片",
+    "findMine": "从相册中查找在这里拍的照片"
+  },
+  "photoViewer": {
+    "doneAccessibilityLabel_one": "已选{{count}}张，完成",
+    "doneAccessibilityLabel_other": "已选{{count}}张，完成",
+    "showPhotoAccessibilityLabel": "查看第{{position}}张照片",
+    "viewLargeAccessibilityLabel": "查看大图"
+  },
+  "gallery": {
+    "photoAccessibilityLabel": "地点照片 {{position}} / {{total}}"
+  },
+  "photoCount_one": "照片{{count}}张",
+  "photoCount_other": "照片{{count}}张",
+  "visitArea": {
+    "title_one": "我在附近拍的照片 {{count}}张",
+    "title_other": "我在附近拍的照片 {{count}}张",
+    "description_one": "在{{count}}栋建筑拍摄。选择建筑后，可以为该建筑内的店铺写评价。",
+    "description_other": "在{{count}}栋建筑拍摄。选择建筑后，可以为该建筑内的店铺写评价。",
+    "choosePlace": "选择店铺"
+  },
+  "visitCandidates": {
+    "notNearbyPhotos": "所选照片不是附近店铺的照片",
+    "question": "是哪家店？",
+    "sameVisitSection": "已用同一次拍的照片写过评价的店铺",
+    "buildingSection_one": "这栋建筑里的店铺",
+    "buildingSection_other": "这些建筑里的店铺",
+    "nearbySection": "附近店铺",
+    "moreNearby": "查看更多附近店铺",
+    "searchPlaceholder": "列表中没有？按店名搜索",
+    "clearSearch": "清除搜索词",
+    "noSearchResults": "没有找到该店铺。可能还没有收录到Thingo"
+  },
+  "visitGroup": {
+    "moveToPhotoAccessibilityLabel": "将地图移到拍摄这张照片的地方",
+    "placeAndOthers_one": "{{placeName}} 等{{count}}处",
+    "placeAndOthers_other": "{{placeName}} 等{{count}}处"
+  },
+  "visitPhotos": {
+    "buildingTitle_one": "我在这栋建筑拍的照片 {{count}}张",
+    "buildingTitle_other": "我在这栋建筑拍的照片 {{count}}张",
+    "selectedGuide_one": "已选{{count}}张照片 · 点击下方店铺即可用这些照片写评价",
+    "selectedGuide_other": "已选{{count}}张照片 · 点击下方店铺即可用这些照片写评价",
+    "selectGuide": "请选择要上传的照片，再点击下方店铺"
+  },
+  "photoSuggestions": {
+    "uploadFailed": "照片上传失败",
+    "maxCountReached_one": "最多可上传{{count}}张照片",
+    "maxCountReached_other": "最多可上传{{count}}张照片",
+    "permissionDenied": "照片访问权限已关闭，无法找到这个地点的照片。",
+    "openSettings": "前往设置开启",
+    "title": "在这里拍的照片",
+    "selectMorePhotos": "选择更多照片",
+    "tapToAdd": "点击添加",
+    "searching": "正在从相册中查找{{placeName}}的照片",
+    "readFailed": "无法读取相册。",
+    "emptyTitle": "没有在这个地点拍的照片",
+    "emptyDescription": "室内照片可能没有位置信息。\n请用上方的+按钮选择。",
+    "inviteTitle": "要帮你找出在这里拍的照片吗？",
+    "inviteDescription": "根据照片位置只挑出{{placeName}}的照片。\n位置信息不会离开你的手机。",
+    "inviteButton": "查找照片",
+    "selectedPhotoAccessibilityLabel": "已选照片 第{{position}}张",
+    "selectPhotoAccessibilityLabel": "选择照片",
+    "originalLoadFailed": "无法加载原始照片。如果是iCloud照片，请稍后再试。"
+  }
+}

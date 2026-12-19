@@ -2,6 +2,7 @@ import { GoogleIcon } from '@/components/icons';
 import { Text } from '@/components/ui/text';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import type { GoogleSignInButtonProps } from './google-sign-in-button';
 
 const WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
@@ -74,6 +75,7 @@ let activeIdTokenHandler: { current: (idToken: string) => void } | null = null;
 // ID 토큰을 받는 흐름은 구글이 그린 버튼으로만 시작할 수 있고 그 버튼은 iframe이라 모양을 바꿀 수 없다.
 // 앱과 같은 모양을 직접 그리고 그 위에 거의 투명한 구글 버튼을 겹쳐 클릭을 받는다. 완전히 투명하면 브라우저가 클릭을 막을 수 있어 0.01로 둔다
 export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonProps) {
+  const { t } = useTranslation('auth');
   const containerRef = useRef<View>(null);
   const onIdTokenRef = useRef(onIdToken);
   onIdTokenRef.current = onIdToken;
@@ -125,23 +127,15 @@ export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonPr
   if (isInAppBrowser) {
     return (
       <View className="rounded-md bg-grey-02 p-3">
-        <Text className="text-grey-80 text-body04">
-          앱 안에서 연 화면에서는 구글 로그인이 되지 않아요
-        </Text>
-        <Text className="mt-1 text-grey-40 text-caption02">
-          오른쪽 위 메뉴에서 {"'다른 브라우저로 열기'"}를 눌러 Chrome이나 Safari에서 다시
-          시도해주세요.
-        </Text>
+        <Text className="text-grey-80 text-body04">{t('google.inAppBrowserTitle')}</Text>
+        <Text className="mt-1 text-grey-40 text-caption02">{t('google.inAppBrowserMessage')}</Text>
       </View>
     );
   }
 
   if (loadFailed) {
     return (
-      <Text className="text-center text-grey-40 text-caption02">
-        구글 로그인 버튼을 불러오지 못했어요. 광고 차단 기능을 끄거나 인터넷 연결을 확인한 뒤
-        새로고침해주세요.
-      </Text>
+      <Text className="text-center text-grey-40 text-caption02">{t('google.loadFailed')}</Text>
     );
   }
 
@@ -152,7 +146,7 @@ export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonPr
     >
       <View className="h-[50px] flex-row items-center justify-center gap-2 rounded-xl border border-grey-20 bg-white">
         <GoogleIcon size={20} />
-        <Text className="text-grey-80 text-body02">구글로 계속하기</Text>
+        <Text className="text-grey-80 text-body02">{t('google.continue')}</Text>
       </View>
       {/* 구글 버튼 높이는 40px로 고정이라 세로로 늘려 50px 전체가 눌리게 한다 */}
       <View

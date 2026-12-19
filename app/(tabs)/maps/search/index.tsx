@@ -21,6 +21,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import * as Location from 'expo-location';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   FlatList,
@@ -59,6 +60,7 @@ function useDebouncedValue<T>(value: T, delay: number) {
 }
 
 export default function MapsSearchScreen() {
+  const { t } = useTranslation(['maps', 'common']);
   const inset = useSafeAreaInsets();
   const router = useRouter();
   const { selectSearchResult } = useMapSearchSelection();
@@ -266,7 +268,7 @@ export default function MapsSearchScreen() {
               ref={inputRef}
               value={query}
               onChangeText={setQuery}
-              placeholder="명지도 검색"
+              placeholder={t('search.placeholder')}
               placeholderTextColor="#AEB2B6"
               returnKeyType="search"
               multiline={false}
@@ -351,15 +353,16 @@ function RecentSearches({
   onPress: (keyword: string) => void;
   onDelete: (keyword: string) => void;
 }) {
+  const { t } = useTranslation(['maps', 'common']);
   // 최근 검색어가 없으면 영역 자체를 숨기고 테마지도가 바로 보이게 한다
   if (recentSearches.length === 0) return null;
 
   return (
     <View className="mt-8 gap-2.5">
       <View className="flex-row items-end justify-between px-4">
-        <Text className="text-black text-body02">최근 검색어</Text>
+        <Text className="text-black text-body02">{t('search.recentSearches')}</Text>
         <TouchableOpacity onPress={onClear} hitSlop={6}>
-          <Text className="text-grey-60 text-caption02">전체 삭제</Text>
+          <Text className="text-grey-60 text-caption02">{t('search.clearAll')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -399,19 +402,20 @@ function SuggestionList({
   isError: boolean;
   onPress: (suggestion: MapSearchSuggestion) => void;
 }) {
+  const { t } = useTranslation(['maps', 'common']);
   if (isPending) {
     return <LoadingState />;
   }
 
   if (isError) {
-    return <MessageState message="검색어 제안을 불러올 수 없습니다." />;
+    return <MessageState message={t('search.suggestionsError')} />;
   }
 
   if (suggestions.length === 0) {
     return (
       <MessageState
-        message={`'${query}'에 대한 제안이 없습니다.`}
-        description="키보드의 검색 버튼을 눌러 전체 결과를 확인해보세요."
+        message={t('search.noSuggestions', { query })}
+        description={t('search.noSuggestionsHint')}
       />
     );
   }
@@ -459,14 +463,15 @@ function SearchResultList({
   onRetry: () => void;
   onPress: (item: MapSearchItem) => void;
 }) {
+  const { t } = useTranslation(['maps', 'common']);
   if (isPending) return <LoadingState />;
 
   if (isError) {
     return (
       <View className="items-center gap-3 px-4 pt-8">
-        <Text className="text-grey-60 text-body05">검색 결과를 불러올 수 없습니다.</Text>
+        <Text className="text-grey-60 text-body05">{t('search.resultsError')}</Text>
         <TouchableOpacity onPress={onRetry} className="rounded-lg bg-blue-05 px-4 py-2">
-          <Text className="text-blue-35 text-body05">다시 시도</Text>
+          <Text className="text-blue-35 text-body05">{t('common:actions.retry')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -475,8 +480,8 @@ function SearchResultList({
   if (results.length === 0) {
     return (
       <MessageState
-        message={`'${query}'을(를) 찾을 수 없습니다.`}
-        description="장소명, 건물명, 카테고리로 다시 검색해보세요."
+        message={t('search.noResults', { query })}
+        description={t('search.noResultsHint')}
       />
     );
   }

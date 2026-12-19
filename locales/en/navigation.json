@@ -1,1 +1,48 @@
-{}
+{
+  "menu": {
+    "myongjiMap": "Myongji Map",
+    "notices": "Notices",
+    "academicCalendar": "Academic calendar",
+    "meal": "Cafeteria menu",
+    "newspaper": "MJU Newspaper",
+    "news": "MJU News",
+    "infoBoard": "Info board",
+    "freeBoard": "Free board",
+    "myPage": "My page",
+    "sso": "SSO"
+  },
+  "bottomTabs": {
+    "home": "Home",
+    "map": "Map",
+    "category": "Explore",
+    "my": "My"
+  },
+  "categoriesScreen": {
+    "title": "Categories"
+  },
+  "notFound": {
+    "message": "Sorry, we couldn't find the page you requested.",
+    "goHome": "Back to home"
+  },
+  "footer": {
+    "terms": "Thingo Terms of Service",
+    "locationTerms": "Location-Based Services Terms",
+    "privacyPolicy": "Privacy Policy",
+    "contact": "Contact us"
+  },
+  "loginSheet": {
+    "close": "Close login sheet",
+    "title": "Log in with your university account",
+    "description": "New here? You'll sign up. Already a member? You'll log in.",
+    "checkingGoogleAccount": "Checking your Google account...",
+    "mjuGoogleAccountOnly": "Only Myongji University Google accounts (@mju.ac.kr) can be used",
+    "emailLogin": "Log in with email"
+  },
+  "sidebar": {
+    "loginOrSignup": "Log in / Sign up"
+  },
+  "pagination": {
+    "previous": "Prev",
+    "next": "Next"
+  }
+}

@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- 터미널에 결과를 보여주는 스크립트 */
 // 번역 파일과 하드코딩된 한글을 확인한다. 실행: pnpm check:i18n
 // 1) locales/<언어>/<namespace>.json의 키 구성과 {{변수}}가 한국어(원문)와 같은지
 // 2) 화면 코드에 번역 파일을 거치지 않은 한글이 남았는지 (주석, console, 웹 SEO <Head>, i18n-ignore 표시 줄은 제외)
