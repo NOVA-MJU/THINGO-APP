@@ -8,6 +8,7 @@ import { useAuth } from '@/context/auth-context';
 import { useRouter } from 'expo-router';
 import { showAlert } from '@/lib/alert';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export default function DeleteAccountScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { t } = useTranslation(['profile', 'common']);
   const { user, logout } = useAuth();
   const [password, setPassword] = useState('');
   const [isPending, setIsPending] = useState(false);
@@ -33,7 +35,7 @@ export default function DeleteAccountScreen() {
         router.dismissAll();
       }
     } catch {
-      showAlert('탈퇴 실패', '비밀번호를 확인해주세요.');
+      showAlert(t('deleteAccount.failedTitle'), t('deleteAccount.failedMessage'));
     } finally {
       setIsPending(false);
     }
@@ -42,29 +44,27 @@ export default function DeleteAccountScreen() {
   return (
     <View className="flex-1">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="회원 탈퇴" />
+        <AppHeader title={t('deleteAccount.title')} />
       </View>
       <ScrollView className="bg-grey-02" contentContainerClassName="flex-grow">
         <View className="flex-1 gap-3 px-4 py-8">
-          <Text className="text-black text-title01">회원 탈퇴</Text>
+          <Text className="text-black text-title01">{t('deleteAccount.title')}</Text>
           <View className="rounded-xl bg-white p-6">
             <Text className="text-black text-body04">
-              {needsPassword ? '비밀번호 확인' : '탈퇴 확인'}
+              {needsPassword ? t('deleteAccount.passwordCheck') : t('deleteAccount.confirmTitle')}
             </Text>
-            <Text className="mt-1 text-grey-40 text-caption02">
-              탈퇴 시 모든 회원 정보가 삭제되며 복구할 수 없습니다. 정말 탈퇴하시겠습니까?
-            </Text>
+            <Text className="mt-1 text-grey-40 text-caption02">{t('deleteAccount.warning')}</Text>
             {needsPassword && (
               <Input
                 className="mt-4"
-                placeholder="비밀번호를 입력하세요"
+                placeholder={t('deleteAccount.passwordPlaceholder')}
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry
               />
             )}
             <Button className="mt-6" variant="default" onPress={() => router.back()}>
-              <Text>취소</Text>
+              <Text>{t('common:actions.cancel')}</Text>
             </Button>
             <Button
               className="mt-2"
@@ -72,7 +72,7 @@ export default function DeleteAccountScreen() {
               onPress={handleDeleteAccount}
               disabled={(needsPassword && !password) || isPending}
             >
-              <Text>{isPending ? '처리 중...' : '탈퇴하기'}</Text>
+              <Text>{isPending ? t('deleteAccount.processing') : t('deleteAccount.submit')}</Text>
             </Button>
           </View>
         </View>

@@ -1,0 +1,111 @@
+{
+  "detail": {
+    "invalidAddress": "잘못된 게시글 주소입니다.",
+    "loadError": "게시글을 불러오지 못했습니다.",
+    "back": "이전",
+    "report": "신고",
+    "block": "차단",
+    "like": "좋아요",
+    "processing": "처리 중...",
+    "comments": "댓글",
+    "loginRequiredService": "로그인이 필요한 서비스입니다."
+  },
+  "alerts": {
+    "likeFailed": "좋아요 처리 실패",
+    "commentEmpty": "댓글을 입력해주세요.",
+    "commentFailed": "댓글 작성 실패",
+    "reportSubmitted": "신고가 접수되었습니다.",
+    "reportFailed": "신고 접수 실패",
+    "blockFailed": "사용자 차단 실패",
+    "deleteFailed": "게시글 삭제 실패",
+    "commentLikeFailed": "댓글 좋아요 처리 실패",
+    "replyEmpty": "대댓글을 입력해주세요.",
+    "replyFailed": "대댓글 작성 실패",
+    "commentDeleteFailed": "댓글 삭제 실패"
+  },
+  "loginRequired": {
+    "message": "로그인 후 이용 가능합니다.",
+    "button": "Thingo 로그인하기"
+  },
+  "deleteDialog": {
+    "title": "게시글을 삭제하시겠습니까?",
+    "description": "삭제한 게시글과 댓글은 복구할 수 없습니다.",
+    "deleting": "삭제 중..."
+  },
+  "blockDialog": {
+    "title": "'{{name}}' 차단하시겠어요?",
+    "description": "차단하면 이 사용자가 작성한 모든 게시판 글과\n댓글, 명지도 리뷰가 즉시 숨겨집니다.",
+    "notice": "(상대방에게는 차단 사실을 알리지 않아요.)",
+    "blocking": "차단 중..."
+  },
+  "report": {
+    "title": "신고 사유를 알려주세요.",
+    "reasons": {
+      "commercialAd": {
+        "title": "상업적 광고 및 홍보성",
+        "description": "영리 목적의 홍보·판매, 타 서비스나 사이트 가입 유도"
+      },
+      "inappropriate": {
+        "title": "주제 및 서비스 성격에 부적절함",
+        "description": "게시판 주제나 장소와 무관한 내용, 무의미한 초성·도배·낚시"
+      },
+      "abuse": {
+        "title": "욕설/비하/인신공격",
+        "description": "특정인이나 단체에 대한 비방, 명예훼손, 학우 간 분란 조장"
+      },
+      "obscene": {
+        "title": "음란성/불건전한 내용",
+        "description": "선정적인 내용, 불건전한 만남 유도, 불법촬영물 등 유통"
+      },
+      "privacyScam": {
+        "title": "개인정보 노출 및 사칭/사기",
+        "description": "개인 실명·연락처·SNS ID 노출, 관리자 사칭, 사기 의심"
+      },
+      "etc": {
+        "title": "기타"
+      }
+    },
+    "etcPlaceholder": "신고 사유를 입력해주세요.",
+    "submitting": "신고 중...",
+    "submit": "신고하기"
+  },
+  "comment": {
+    "placeholder": "댓글을 작성해주세요.",
+    "replyPlaceholder": "답글을 작성해주세요.",
+    "avatarLabel": "{{nickname}} 프로필"
+  },
+  "editor": {
+    "defaultPlaceholder": "자유롭게 말을 남겨보세요."
+  },
+  "write": {
+    "boardOptions": {
+      "info": "정보게시판",
+      "free": "자유게시판"
+    },
+    "selectBoard": "게시판 선택",
+    "noEditPermission": "게시글 수정 권한이 없습니다.",
+    "titleRequired": "제목을 입력해주세요.",
+    "contentRequired": "본문을 입력해주세요.",
+    "updateFailed": "게시글 수정 실패",
+    "createFailed": "게시글 작성 실패",
+    "loadingPost": "게시글을 불러오고 있습니다.",
+    "checkingUser": "사용자 정보를 확인하고 있습니다.",
+    "exitDialog": {
+      "editTitle": "게시물 수정을 중단하시겠습니까?",
+      "createTitle": "게시물 작성을 중단하시겠습니까?",
+      "editDescription": "변경된 내용이 저장되지 않습니다.",
+      "createDescription": "기록된 모든 내용이 삭제됩니다.",
+      "discard": "그만하기"
+    },
+    "updating": "수정 중...",
+    "creating": "작성 중...",
+    "titlePlaceholder": "제목",
+    "contentPlaceholder": "내용을 입력해주세요.",
+    "image": {
+      "uploading": "업로드 중...",
+      "upload": "이미지 업로드",
+      "remove": "업로드 이미지 삭제",
+      "preview": "미리보기"
+    }
+  }
+}

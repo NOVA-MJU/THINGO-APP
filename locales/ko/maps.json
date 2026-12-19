@@ -1,0 +1,182 @@
+{
+  "categories": {
+    "groups": {
+      "food": "식사 (F&B)",
+      "study": "학습 및 휴식 (Study/Rest)",
+      "convenience": "편의 (Convenience)",
+      "mapGuide": "건물·이동 (Map Guide)"
+    },
+    "chips": {
+      "daedong": "대동명지도",
+      "cafeteria": "학생식당",
+      "restaurant": "음식점",
+      "cafe": "카페",
+      "truck": "야식트럭",
+      "convenienceStore": "편의점",
+      "lounge": "라운지",
+      "readingRoom": "열람실",
+      "studyRoom": "스터디룸",
+      "gym": "운동 시설",
+      "breakRoom": "휴게실",
+      "terrace": "테라스",
+      "clubRoom": "동아리방",
+      "printer": "프린터",
+      "certificateKiosk": "자동증명발급기",
+      "bank": "은행·ATM",
+      "mail": "우편",
+      "smoking": "흡연 부스",
+      "powerBank": "보조배터리",
+      "restroom": "화장실",
+      "building": "건물",
+      "parking": "주차장",
+      "campusEntrance": "캠퍼스 출입구",
+      "buildingEntrance": "건물 출입구",
+      "corridor": "건물 통로",
+      "shortcut": "지름길",
+      "bus": "버스"
+    }
+  },
+  "daedongCategories": {
+    "korean": "한식",
+    "cafeDessert": "카페·디저트",
+    "bar": "주류",
+    "meat": "고기",
+    "snack": "간편식·분식",
+    "japanese": "일식",
+    "chinese": "중식",
+    "westernAsian": "양식·아시안"
+  },
+  "buildingLabel": {
+    "library": "도서관"
+  },
+  "quickTooltip": {
+    "food": "뭐 먹을지 고민이라면?\n명월 Pick 맛집을 확인해보세요!",
+    "rest": "공강 때 도서관 말고\n편하게 쉴 곳을 찾으시나요?"
+  },
+  "location": {
+    "errorTitle": "위치 오류",
+    "browserUnsupported": "이 브라우저에서는 현재 위치를 사용할 수 없습니다.",
+    "unavailable": "현재 위치를 가져올 수 없습니다.",
+    "servicesDisabledTitle": "위치 서비스 비활성화",
+    "servicesDisabledMessage": "기기의 위치 서비스를 켜주세요.",
+    "floor": "{{floor}}층",
+    "basementFloor": "지하 {{floor}}층"
+  },
+  "visitList": {
+    "title_one": "다녀온 곳 {{count}}곳",
+    "title_other": "다녀온 곳 {{count}}곳",
+    "description": "아직 리뷰에 안 올린 내 사진을 건물별로 모았어요. 지도 가운데에서 가까운 순이고, 누르면 그 핀으로 지도를 옮겨요.",
+    "allReviewed": "이 주변 사진은 모두 리뷰에 올렸어요"
+  },
+  "header": {
+    "searchPlaceholder": "건물명, 강의실 코드를 검색해보세요",
+    "favorites": "즐겨찾기"
+  },
+  "controls": {
+    "backToCampus": "학교로 돌아가기",
+    "campus": "학교",
+    "currentLocation": "현재 위치로 이동"
+  },
+  "outOfCampus": {
+    "title": "현위치 이용 안내",
+    "message": "학교 밖이라면 명지도 서비스 이용이 어려울 수 있어요!"
+  },
+  "bus": {
+    "arrivingSoon": "곧 도착",
+    "seconds": "{{seconds}}초",
+    "minutesSeconds": "{{minutes}}분 {{seconds}}초",
+    "stopsAway_one": "{{count}}정류장 전",
+    "stopsAway_other": "{{count}}정류장 전",
+    "loadError": "버스 정보를 불러올 수 없습니다.",
+    "lastBus": "막차 {{time}}",
+    "noArrivals": "도착 예정 정보 없음",
+    "congestion": {
+      "relaxed": "여유",
+      "normal": "보통",
+      "crowded": "혼잡",
+      "veryCrowded": "매우혼잡"
+    }
+  },
+  "roomSearch": {
+    "placeholder": "강의실·시설 찾기 (예: 1353)",
+    "noResults": "결과 없음",
+    "clear": "검색어 지우기",
+    "openInFloorPlan": "{{place}} 안내도에서 보기",
+    "inOtherBuilding": "이 건물엔 없고 다른 건물에 있어요",
+    "otherBuilding": "다른 건물"
+  },
+  "floorPlanCarousel": {
+    "enlargeLabel": "{{building}} {{floor}} 층별 안내도 크게 보기",
+    "enlarge": "크게 보기"
+  },
+  "kind": {
+    "building": "건물",
+    "place": "장소"
+  },
+  "detail": {
+    "location": "위치"
+  },
+  "buildingDetail": {
+    "noOperatingInfo": "운영 정보가 없습니다",
+    "parkingFee": {
+      "title": "주차 요금 안내",
+      "first30Minutes": "최초 30분 2,500원",
+      "per10Minutes": "추가 10분당 700원",
+      "dailyMaximum": "일 최대 72,000원",
+      "studentDaily": "학생인증 시 1일 3,000원 (주차 차단기에서 호출)"
+    },
+    "viewFloorPlan": "{{floor}} 층별 안내도 보기"
+  },
+  "place": {
+    "roadAddress": "도로명",
+    "noOperatingInfo": "운영 정보 없음"
+  },
+  "buildingList": {
+    "empty": "표시할 건물이 없습니다."
+  },
+  "placeList": {
+    "empty": "표시할 장소가 없습니다."
+  },
+  "daedong": {
+    "byMyeongwol": "by 명월"
+  },
+  "unknownPlace": {
+    "reviewErrorTitle": "리뷰를 쓸 수 없어요",
+    "whatKind": "어떤 가게인가요?",
+    "writeReview": "리뷰 쓰기",
+    "chooseKind": "가게 종류를 골라 주세요",
+    "openNaverMap": "네이버 지도에서 보기"
+  },
+  "dateFormat": {
+    "visitDateThisYear": "M월 d일",
+    "visitDateOtherYear": "yyyy년 M월 d일",
+    "photoDayThisYear": "M월 d일 (EEEEEE)",
+    "photoDayOtherYear": "yyyy년 M월 d일 (EEEEEE)"
+  },
+  "reviewPin": {
+    "placePhotos_one": "{{name}}  사진 {{count}}",
+    "placePhotos_other": "{{name}}  사진 {{count}}",
+    "myPhotos_one": "내가 찍은 사진 {{count}}장",
+    "myPhotos_other": "내가 찍은 사진 {{count}}장"
+  },
+  "search": {
+    "placeholder": "명지도 검색",
+    "recentSearches": "최근 검색어",
+    "clearAll": "전체 삭제",
+    "suggestionsError": "검색어 제안을 불러올 수 없습니다.",
+    "noSuggestions": "'{{query}}'에 대한 제안이 없습니다.",
+    "noSuggestionsHint": "키보드의 검색 버튼을 눌러 전체 결과를 확인해보세요.",
+    "resultsError": "검색 결과를 불러올 수 없습니다.",
+    "noResults": "'{{query}}'을(를) 찾을 수 없습니다.",
+    "noResultsHint": "장소명, 건물명, 카테고리로 다시 검색해보세요.",
+    "themeMaps": "테마지도"
+  },
+  "floorPlan": {
+    "viewFloor": "{{floor}}층 안내도 보기",
+    "title": "층별 안내도",
+    "notReady": "준비 중인 도면이에요",
+    "zoomIn": "도면 확대",
+    "zoomOut": "도면 축소",
+    "showOnMap": "지도에서 보기"
+  }
+}

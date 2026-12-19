@@ -1,0 +1,48 @@
+{
+  "title": "Favorites",
+  "sort": {
+    "latest": "Newest",
+    "name": "A-Z",
+    "placeAdded": "Recently added"
+  },
+  "groupMenu": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "accessibilityLabel": "{{name}} group menu"
+  },
+  "loadError": "Couldn't load the list",
+  "groupList": {
+    "empty": "No favorite groups yet"
+  },
+  "placeList": {
+    "empty": "No saved places yet"
+  },
+  "addGroup": "New group",
+  "saving": "Saving...",
+  "busGroup": {
+    "title": "Bus",
+    "comingSoon": "This feature is coming soon."
+  },
+  "deleteGroup": {
+    "title": "Delete the group '{{name}}'?",
+    "description": "All saved places and notes in this group will be deleted\nand cannot be restored.",
+    "deleting": "Deleting...",
+    "failed": "Couldn't delete the group"
+  },
+  "removePlaceFailed": "Couldn't remove from favorites",
+  "groupEdit": {
+    "editTitle": "Rename group",
+    "nameLabel": "Group name",
+    "namePlaceholder": "Enter a group name.",
+    "colorLabel": "Group color",
+    "colorAccessibilityLabel": "Choose group color",
+    "updating": "Saving...",
+    "createFailed": "Couldn't create the group",
+    "updateFailed": "Couldn't update the group"
+  },
+  "saveSheet": {
+    "saveFailed": "Couldn't save to favorites",
+    "memoPlaceholder": "Add a note about this place",
+    "groupsLoadError": "Couldn't load your groups"
+  }
+}

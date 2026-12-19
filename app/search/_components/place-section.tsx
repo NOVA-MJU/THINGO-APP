@@ -6,6 +6,7 @@ import { getMapIcon, getMapIconClassName } from '@/lib/maps/icons';
 import { listItemEnter } from '@/lib/motion';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -14,6 +15,7 @@ const PLACE_LIMIT = 3;
 // 통합검색 맨 위 '명지도 장소' 칸. '보건실', '학생지원팀'처럼 장소를 찾는 검색은 공지보다 위치가 답이라
 // 이름이 확실히 맞는 교내 장소(엄격 검색)가 있을 때만 보여준다
 export default function PlaceSection({ query }: { query: string }) {
+  const { t } = useTranslation('search');
   const router = useRouter();
   const { data: places = [] } = useQuery({
     queryKey: ['map-place-matches', query],
@@ -38,7 +40,7 @@ export default function PlaceSection({ query }: { query: string }) {
 
   return (
     <View className="px-4 pt-5">
-      <Text className="text-black text-body02">명지도 장소</Text>
+      <Text className="text-black text-body02">{t('places.title')}</Text>
       <View className="mt-2">
         {places.map((place, index) => {
           const Icon = getMapIcon(place.iconKey ?? '', place.categoryCode);
@@ -64,7 +66,7 @@ export default function PlaceSection({ query }: { query: string }) {
                   ) : null}
                 </View>
                 <Text className="text-blue-35 text-caption02">
-                  {hasFloorPlan ? '층별 안내도' : '지도에서 보기'}
+                  {hasFloorPlan ? t('places.floorPlan') : t('places.viewOnMap')}
                 </Text>
                 <ArrowRightIcon size={16} className="text-grey-30" />
               </TouchableOpacity>

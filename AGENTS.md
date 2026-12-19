@@ -23,7 +23,7 @@ pnpm expo run:ios
 pnpm expo run:android
 ```
 
-- 앱은 한국어만 지원하고 locales/ko.json 는 한국어 감지용 형식적인 파일임
+- 앱은 한국어(기본), 영어, 일본어, 중국어 간체(zh), 베트남어를 지원한다(i18next, lib/i18n). 화면 글자는 locales/<언어>/<namespace>.json에 다섯 언어 같은 키로 넣고 t()로 쓰며(복수형은 `_one`/`_other` 둘 다), 서버로 보내거나 비교하는 한글과 웹 SEO 문구는 i18n-ignore 주석을 달고 그대로 둔다. iOS 권한 문구는 locales/native. 확인: pnpm check:i18n
 
 - git commit, push 명령어 사용 금지
 

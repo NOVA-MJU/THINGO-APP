@@ -9,6 +9,7 @@ import { distanceMeters } from '@/lib/photo-location';
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { ChevronRight } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import DismissPhotosDialog from './dismiss-photos-dialog';
 
@@ -33,6 +34,7 @@ export default function VisitCandidatesSheet({
   // 고른 사진을 숨긴다 (다른 가게 사진, 지금은 없어진 예전 가게 사진)
   onDismissPhotos: (photoIds: string[]) => void;
 }) {
+  const { t } = useTranslation('reviews');
   const [isDismissDialogOpen, setIsDismissDialogOpen] = React.useState(false);
   return (
     <View className="pt-2">
@@ -44,7 +46,7 @@ export default function VisitCandidatesSheet({
           className="mt-4 items-center py-2"
         >
           <Text className="text-grey-40 underline text-caption02">
-            고른 사진은 이 근처 가게 사진이 아니에요
+            {t('visitCandidates.notNearbyPhotos')}
           </Text>
         </TouchableOpacity>
       )}
@@ -69,6 +71,7 @@ function PlaceList({
   visits: VisitedPlace[];
   onSelect: (candidate: VisitedPlaceCandidate) => void;
 }) {
+  const { t } = useTranslation('reviews');
   const [query, setQuery] = React.useState('');
   const [extraPlaceCount, setExtraPlaceCount] = React.useState(0);
   const reviewablePlaces = useReviewablePlaces();
@@ -113,10 +116,10 @@ function PlaceList({
 
   return (
     <View>
-      <Text className="mx-4 mb-1 text-black text-body04">어느 가게였나요?</Text>
+      <Text className="mx-4 mb-1 text-black text-body04">{t('visitCandidates.question')}</Text>
       {sameVisitCandidates.length > 0 && (
         <>
-          <SectionLabel label="같이 찍은 사진을 리뷰에 올린 곳" />
+          <SectionLabel label={t('visitCandidates.sameVisitSection')} />
           {sameVisitCandidates.map((candidate) => (
             <CandidateRow
               key={candidate.id}
@@ -127,7 +130,7 @@ function PlaceList({
         </>
       )}
       {buildingCandidates.length > 0 && (
-        <SectionLabel label={visits.length === 1 ? '이 건물 가게' : '이 건물들 가게'} />
+        <SectionLabel label={t('visitCandidates.buildingSection', { count: visits.length })} />
       )}
       {buildingCandidates.map((candidate) => (
         <CandidateRow
@@ -136,7 +139,9 @@ function PlaceList({
           onPress={() => onSelect(candidate)}
         />
       ))}
-      {nearbyCandidates.length + extraPlaceCount > 0 && <SectionLabel label="주변 가게" />}
+      {nearbyCandidates.length + extraPlaceCount > 0 && (
+        <SectionLabel label={t('visitCandidates.nearbySection')} />
+      )}
       {[...nearbyCandidates, ...morePlaces.slice(0, extraPlaceCount)].map((candidate) => (
         <CandidateRow
           key={candidate.id}
@@ -151,7 +156,7 @@ function PlaceList({
           onPress={() => setExtraPlaceCount((count) => count + MORE_PLACES_STEP)}
           className="mx-4 mt-2 h-10 flex-row items-center justify-center gap-1 rounded-xl bg-grey-02"
         >
-          <Text className="text-grey-60 text-caption01">주변 가게 더 보기</Text>
+          <Text className="text-grey-60 text-caption01">{t('visitCandidates.moreNearby')}</Text>
         </TouchableOpacity>
       )}
 
@@ -162,7 +167,7 @@ function PlaceList({
           <BottomSheetTextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="목록에 없으면 가게 이름으로 찾기"
+            placeholder={t('visitCandidates.searchPlaceholder')}
             placeholderTextColor="#909499"
             returnKeyType="search"
             autoCorrect={false}
@@ -171,7 +176,7 @@ function PlaceList({
           {query.length > 0 && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="검색어 지우기"
+              accessibilityLabel={t('visitCandidates.clearSearch')}
               hitSlop={8}
               onPress={() => setQuery('')}
             >
@@ -181,7 +186,7 @@ function PlaceList({
         </View>
         {normalizedQuery.length > 0 && searchResults.length === 0 && (
           <Text className="px-2 text-grey-40 text-caption02">
-            찾는 가게가 없어요. 띵고에 아직 없는 가게일 수 있어요
+            {t('visitCandidates.noSearchResults')}
           </Text>
         )}
       </View>

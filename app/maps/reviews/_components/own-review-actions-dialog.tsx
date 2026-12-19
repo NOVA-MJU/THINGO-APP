@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/text';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { type LucideIcon, PencilLine, Trash2 } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 
 // 리뷰 사진 스토리에서 내 리뷰의 ⋯를 눌렀을 때 뜨는 수정·삭제 창.
@@ -18,6 +19,7 @@ export default function OwnReviewActionsDialog({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -25,18 +27,25 @@ export default function OwnReviewActionsDialog({
         showCloseButton={false}
       >
         <DialogHeader>
-          <DialogTitle className="text-center text-grey-80 text-body04">내 리뷰</DialogTitle>
+          <DialogTitle className="text-center text-grey-80 text-body04">
+            {t('review.mine')}
+          </DialogTitle>
         </DialogHeader>
         <View className="gap-1">
-          <ActionRow label="수정하기" icon={PencilLine} onPress={onEdit} />
-          <ActionRow label="삭제하기" icon={Trash2} destructive onPress={onDelete} />
+          <ActionRow label={t('common:actions.editAction')} icon={PencilLine} onPress={onEdit} />
+          <ActionRow
+            label={t('common:actions.deleteAction')}
+            icon={Trash2}
+            destructive
+            onPress={onDelete}
+          />
         </View>
         <TouchableOpacity
           accessibilityRole="button"
           onPress={() => onOpenChange(false)}
           className="h-11 items-center justify-center rounded-xl border border-grey-10 bg-white"
         >
-          <Text className="text-grey-60 text-body04">취소</Text>
+          <Text className="text-grey-60 text-body04">{t('common:actions.cancel')}</Text>
         </TouchableOpacity>
       </DialogContent>
     </Dialog>

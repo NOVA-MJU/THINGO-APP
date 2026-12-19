@@ -12,6 +12,7 @@ import {
   useEditorContent,
 } from '@10play/tentap-editor';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -66,7 +67,7 @@ export const PostEditor = React.forwardRef<PostEditorHandle, PostEditorProps>(fu
     editable = true,
     initialHtml,
     onChange,
-    placeholder = '자유롭게 말을 남겨보세요.',
+    placeholder: placeholderProp,
     shouldHideDisabledToolbarItems = false,
     style,
     toolbarHidden,
@@ -74,6 +75,8 @@ export const PostEditor = React.forwardRef<PostEditorHandle, PostEditorProps>(fu
   },
   ref
 ) {
+  const { t } = useTranslation('posts');
+  const placeholder = placeholderProp ?? t('editor.defaultPlaceholder');
   const initialContent = React.useMemo(() => normalizeHtml(initialHtml), [initialHtml]);
   const lastAppliedHtmlRef = React.useRef(initialContent);
   const lastPlaceholderRef = React.useRef(placeholder);

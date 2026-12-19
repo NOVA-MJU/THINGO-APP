@@ -1,0 +1,111 @@
+{
+  "detail": {
+    "invalidAddress": "This post link is invalid.",
+    "loadError": "Couldn't load the post.",
+    "back": "Back",
+    "report": "Report",
+    "block": "Block",
+    "like": "Like",
+    "processing": "Processing...",
+    "comments": "Comments",
+    "loginRequiredService": "Please log in to use this feature."
+  },
+  "alerts": {
+    "likeFailed": "Couldn't update like",
+    "commentEmpty": "Please enter a comment.",
+    "commentFailed": "Couldn't post comment",
+    "reportSubmitted": "Your report has been submitted.",
+    "reportFailed": "Couldn't submit report",
+    "blockFailed": "Couldn't block user",
+    "deleteFailed": "Couldn't delete post",
+    "commentLikeFailed": "Couldn't update comment like",
+    "replyEmpty": "Please enter a reply.",
+    "replyFailed": "Couldn't post reply",
+    "commentDeleteFailed": "Couldn't delete comment"
+  },
+  "loginRequired": {
+    "message": "Log in to use this feature.",
+    "button": "Log in to Thingo"
+  },
+  "deleteDialog": {
+    "title": "Delete this post?",
+    "description": "Deleted posts and comments cannot be restored.",
+    "deleting": "Deleting..."
+  },
+  "blockDialog": {
+    "title": "Block '{{name}}'?",
+    "description": "If you block this user, all of their board posts,\ncomments and Myongji Map reviews will be hidden right away.",
+    "notice": "(They won't be notified that you blocked them.)",
+    "blocking": "Blocking..."
+  },
+  "report": {
+    "title": "Tell us why you are reporting this.",
+    "reasons": {
+      "commercialAd": {
+        "title": "Commercial ads or promotion",
+        "description": "Promotion or sales for profit, or pushing sign-ups to other services or sites"
+      },
+      "inappropriate": {
+        "title": "Off-topic or inappropriate for this service",
+        "description": "Unrelated to the board or place, meaningless text, spam or clickbait"
+      },
+      "abuse": {
+        "title": "Profanity, insults or personal attacks",
+        "description": "Slander or defamation of people or groups, stirring up conflict between students"
+      },
+      "obscene": {
+        "title": "Obscene or indecent content",
+        "description": "Sexual content, soliciting inappropriate meetups, sharing illegally filmed material"
+      },
+      "privacyScam": {
+        "title": "Personal info exposure, impersonation or scam",
+        "description": "Exposing someone's real name, contact or social media ID, impersonating admins, suspected fraud"
+      },
+      "etc": {
+        "title": "Other"
+      }
+    },
+    "etcPlaceholder": "Enter the reason for your report.",
+    "submitting": "Reporting...",
+    "submit": "Report"
+  },
+  "comment": {
+    "placeholder": "Write a comment.",
+    "replyPlaceholder": "Write a reply.",
+    "avatarLabel": "{{nickname}}'s profile"
+  },
+  "editor": {
+    "defaultPlaceholder": "Share anything you like."
+  },
+  "write": {
+    "boardOptions": {
+      "info": "Info board",
+      "free": "Free board"
+    },
+    "selectBoard": "Choose board",
+    "noEditPermission": "You don't have permission to edit this post.",
+    "titleRequired": "Please enter a title.",
+    "contentRequired": "Please enter the content.",
+    "updateFailed": "Couldn't update post",
+    "createFailed": "Couldn't create post",
+    "loadingPost": "Loading the post...",
+    "checkingUser": "Checking your account...",
+    "exitDialog": {
+      "editTitle": "Stop editing this post?",
+      "createTitle": "Stop writing this post?",
+      "editDescription": "Your changes won't be saved.",
+      "createDescription": "Everything you wrote will be deleted.",
+      "discard": "Discard"
+    },
+    "updating": "Saving...",
+    "creating": "Posting...",
+    "titlePlaceholder": "Title",
+    "contentPlaceholder": "Enter the content.",
+    "image": {
+      "uploading": "Uploading...",
+      "upload": "Upload image",
+      "remove": "Remove uploaded image",
+      "preview": "Preview"
+    }
+  }
+}

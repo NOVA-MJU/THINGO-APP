@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Thingo cần quyền truy cập thư viện ảnh để gợi ý ảnh bạn đã chụp tại địa điểm khi viết đánh giá, và để tải ảnh lên hồ sơ, bài viết và đánh giá.",
+    "NSLocationWhenInUseUsageDescription": "Thingo cần vị trí của bạn để hướng dẫn các cơ sở trong trường ở gần bạn.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Thingo cần vị trí của bạn để hướng dẫn các cơ sở trong trường ở gần bạn.",
+    "NSLocationAlwaysUsageDescription": "Thingo cần vị trí của bạn để hướng dẫn các cơ sở trong trường ở gần bạn."
+  }
+}

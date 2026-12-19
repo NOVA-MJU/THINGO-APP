@@ -4,8 +4,10 @@ import { Text } from '@/components/ui/text';
 import ThingoLogoLarge from '@/components/icons/thingo-logo-large';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 export default function NotFoundScreen() {
+  const { t } = useTranslation('navigation');
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -20,9 +22,9 @@ export default function NotFoundScreen() {
         <Text className="text-[96px] font-bold leading-none tracking-tighter text-mju-primary">
           404
         </Text>
-        <Text>죄송합니다. 현재 찾을 수 없는 페이지를 요청하셨습니다.</Text>
+        <Text>{t('notFound.message')}</Text>
         <Button onPress={() => (Platform.OS === 'web' ? router.push('/') : router.dismissAll())}>
-          <Text>홈으로 돌아가기</Text>
+          <Text>{t('notFound.goHome')}</Text>
         </Button>
       </View>
     </>

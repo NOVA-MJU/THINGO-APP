@@ -1,0 +1,182 @@
+{
+  "categories": {
+    "groups": {
+      "food": "Food & drinks",
+      "study": "Study & rest",
+      "convenience": "Convenience",
+      "mapGuide": "Buildings & getting around"
+    },
+    "chips": {
+      "daedong": "Daedong Map",
+      "cafeteria": "Student cafeteria",
+      "restaurant": "Restaurants",
+      "cafe": "Cafes",
+      "truck": "Food trucks",
+      "convenienceStore": "Convenience stores",
+      "lounge": "Lounges",
+      "readingRoom": "Reading rooms",
+      "studyRoom": "Study rooms",
+      "gym": "Gyms",
+      "breakRoom": "Break rooms",
+      "terrace": "Terraces",
+      "clubRoom": "Club rooms",
+      "printer": "Printers",
+      "certificateKiosk": "Certificate kiosks",
+      "bank": "Banks & ATMs",
+      "mail": "Mail",
+      "smoking": "Smoking areas",
+      "powerBank": "Power banks",
+      "restroom": "Restrooms",
+      "building": "Buildings",
+      "parking": "Parking",
+      "campusEntrance": "Campus entrances",
+      "buildingEntrance": "Building entrances",
+      "corridor": "Passageways",
+      "shortcut": "Shortcuts",
+      "bus": "Bus"
+    }
+  },
+  "daedongCategories": {
+    "korean": "Korean",
+    "cafeDessert": "Cafe & dessert",
+    "bar": "Bar & pub",
+    "meat": "Meat & BBQ",
+    "snack": "Snacks & quick meals",
+    "japanese": "Japanese",
+    "chinese": "Chinese",
+    "westernAsian": "Western & Asian"
+  },
+  "buildingLabel": {
+    "library": "Library"
+  },
+  "quickTooltip": {
+    "food": "Not sure what to eat?\nSee Myeongwol's picks!",
+    "rest": "Free period? Find a\ncomfy spot besides the library"
+  },
+  "location": {
+    "errorTitle": "Location error",
+    "browserUnsupported": "Your current location isn't available in this browser.",
+    "unavailable": "Couldn't get your current location.",
+    "servicesDisabledTitle": "Location services off",
+    "servicesDisabledMessage": "Please turn on your device's location services.",
+    "floor": "Floor {{floor}}",
+    "basementFloor": "B{{floor}}"
+  },
+  "visitList": {
+    "title_one": "{{count}} place I've been",
+    "title_other": "{{count}} places I've been",
+    "description": "Your photos not yet posted in a review, grouped by building. Sorted by distance from the map center. Tap one to move the map to that pin.",
+    "allReviewed": "You've posted all your photos from around here in reviews"
+  },
+  "header": {
+    "searchPlaceholder": "Search buildings or classroom codes",
+    "favorites": "Favorites"
+  },
+  "controls": {
+    "backToCampus": "Back to campus",
+    "campus": "Campus",
+    "currentLocation": "Go to my location"
+  },
+  "outOfCampus": {
+    "title": "About your location",
+    "message": "Myongji Map may not work well when you're off campus!"
+  },
+  "bus": {
+    "arrivingSoon": "Arriving soon",
+    "seconds": "{{seconds}}s",
+    "minutesSeconds": "{{minutes}}m {{seconds}}s",
+    "stopsAway_one": "{{count}} stop away",
+    "stopsAway_other": "{{count}} stops away",
+    "loadError": "Couldn't load bus information.",
+    "lastBus": "Last bus {{time}}",
+    "noArrivals": "No arrival info",
+    "congestion": {
+      "relaxed": "Not crowded",
+      "normal": "Moderate",
+      "crowded": "Crowded",
+      "veryCrowded": "Very crowded"
+    }
+  },
+  "roomSearch": {
+    "placeholder": "Find a room or facility (e.g. 1353)",
+    "noResults": "No results",
+    "clear": "Clear search",
+    "openInFloorPlan": "View {{place}} on the floor plan",
+    "inOtherBuilding": "Not in this building, but found in another",
+    "otherBuilding": "Another building"
+  },
+  "floorPlanCarousel": {
+    "enlargeLabel": "Enlarge the {{building}} {{floor}} floor plan",
+    "enlarge": "Enlarge"
+  },
+  "kind": {
+    "building": "Building",
+    "place": "Place"
+  },
+  "detail": {
+    "location": "Location"
+  },
+  "buildingDetail": {
+    "noOperatingInfo": "No hours info",
+    "parkingFee": {
+      "title": "Parking fees",
+      "first30Minutes": "First 30 min: 2,500 KRW",
+      "per10Minutes": "Each additional 10 min: 700 KRW",
+      "dailyMaximum": "Daily maximum: 72,000 KRW",
+      "studentDaily": "Students: 3,000 KRW per day with student verification (call from the parking gate)"
+    },
+    "viewFloorPlan": "View floor plan for {{floor}}"
+  },
+  "place": {
+    "roadAddress": "Address",
+    "noOperatingInfo": "No hours info"
+  },
+  "buildingList": {
+    "empty": "No buildings to show."
+  },
+  "placeList": {
+    "empty": "No places to show."
+  },
+  "daedong": {
+    "byMyeongwol": "by Myeongwol"
+  },
+  "unknownPlace": {
+    "reviewErrorTitle": "Couldn't write a review",
+    "whatKind": "What kind of place is it?",
+    "writeReview": "Write a review",
+    "chooseKind": "Choose a place type",
+    "openNaverMap": "View on Naver Map"
+  },
+  "dateFormat": {
+    "visitDateThisYear": "MMM d",
+    "visitDateOtherYear": "MMM d, yyyy",
+    "photoDayThisYear": "EEE, MMM d",
+    "photoDayOtherYear": "EEE, MMM d, yyyy"
+  },
+  "reviewPin": {
+    "placePhotos_one": "{{name}}  {{count}} photo",
+    "placePhotos_other": "{{name}}  {{count}} photos",
+    "myPhotos_one": "{{count}} photo I took",
+    "myPhotos_other": "{{count}} photos I took"
+  },
+  "search": {
+    "placeholder": "Search Myongji Map",
+    "recentSearches": "Recent searches",
+    "clearAll": "Clear all",
+    "suggestionsError": "Couldn't load suggestions.",
+    "noSuggestions": "No suggestions for '{{query}}'.",
+    "noSuggestionsHint": "Tap the search key on your keyboard to see all results.",
+    "resultsError": "Couldn't load search results.",
+    "noResults": "Couldn't find '{{query}}'.",
+    "noResultsHint": "Try searching by place name, building name or category.",
+    "themeMaps": "Theme maps"
+  },
+  "floorPlan": {
+    "viewFloor": "View floor {{floor}} plan",
+    "title": "Floor plan",
+    "notReady": "This floor plan is coming soon",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showOnMap": "View on map"
+  }
+}

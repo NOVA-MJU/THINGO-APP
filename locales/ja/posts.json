@@ -1,0 +1,111 @@
+{
+  "detail": {
+    "invalidAddress": "投稿のアドレスが正しくありません。",
+    "loadError": "投稿を読み込めませんでした。",
+    "back": "戻る",
+    "report": "通報",
+    "block": "ブロック",
+    "like": "いいね",
+    "processing": "処理中...",
+    "comments": "コメント",
+    "loginRequiredService": "ログインが必要なサービスです。"
+  },
+  "alerts": {
+    "likeFailed": "いいねできませんでした",
+    "commentEmpty": "コメントを入力してください。",
+    "commentFailed": "コメントを投稿できませんでした",
+    "reportSubmitted": "通報を受け付けました。",
+    "reportFailed": "通報できませんでした",
+    "blockFailed": "ユーザーをブロックできませんでした",
+    "deleteFailed": "投稿を削除できませんでした",
+    "commentLikeFailed": "コメントにいいねできませんでした",
+    "replyEmpty": "返信を入力してください。",
+    "replyFailed": "返信を投稿できませんでした",
+    "commentDeleteFailed": "コメントを削除できませんでした"
+  },
+  "loginRequired": {
+    "message": "ログインするとご利用いただけます。",
+    "button": "Thingoにログイン"
+  },
+  "deleteDialog": {
+    "title": "投稿を削除しますか？",
+    "description": "削除した投稿とコメントは元に戻せません。",
+    "deleting": "削除中..."
+  },
+  "blockDialog": {
+    "title": "「{{name}}」さんをブロックしますか？",
+    "description": "ブロックすると、このユーザーが書いたすべての掲示板の投稿、\nコメント、明知マップのレビューがすぐに非表示になります。",
+    "notice": "（相手にはブロックしたことは通知されません。）",
+    "blocking": "ブロック中..."
+  },
+  "report": {
+    "title": "通報の理由を教えてください。",
+    "reasons": {
+      "commercialAd": {
+        "title": "商業広告・宣伝",
+        "description": "営利目的の宣伝・販売、他のサービスやサイトへの登録の勧誘"
+      },
+      "inappropriate": {
+        "title": "テーマやサービスの性質に不適切",
+        "description": "掲示板のテーマや場所と関係のない内容、意味のない文字・連投・釣り"
+      },
+      "abuse": {
+        "title": "暴言・差別・個人攻撃",
+        "description": "特定の人や団体への誹謗中傷、名誉毀損、学生間のトラブルを煽る内容"
+      },
+      "obscene": {
+        "title": "わいせつ・不健全な内容",
+        "description": "扇情的な内容、不健全な出会いの勧誘、盗撮物などの流布"
+      },
+      "privacyScam": {
+        "title": "個人情報の公開・なりすまし・詐欺",
+        "description": "実名・連絡先・SNS IDの公開、管理者へのなりすまし、詐欺の疑い"
+      },
+      "etc": {
+        "title": "その他"
+      }
+    },
+    "etcPlaceholder": "通報の理由を入力してください。",
+    "submitting": "通報中...",
+    "submit": "通報する"
+  },
+  "comment": {
+    "placeholder": "コメントを書いてください。",
+    "replyPlaceholder": "返信を書いてください。",
+    "avatarLabel": "{{nickname}}さんのプロフィール"
+  },
+  "editor": {
+    "defaultPlaceholder": "自由に書き込んでみましょう。"
+  },
+  "write": {
+    "boardOptions": {
+      "info": "情報掲示板",
+      "free": "自由掲示板"
+    },
+    "selectBoard": "掲示板を選択",
+    "noEditPermission": "この投稿を編集する権限がありません。",
+    "titleRequired": "タイトルを入力してください。",
+    "contentRequired": "本文を入力してください。",
+    "updateFailed": "投稿を編集できませんでした",
+    "createFailed": "投稿を作成できませんでした",
+    "loadingPost": "投稿を読み込んでいます。",
+    "checkingUser": "ユーザー情報を確認しています。",
+    "exitDialog": {
+      "editTitle": "投稿の編集をやめますか？",
+      "createTitle": "投稿の作成をやめますか？",
+      "editDescription": "変更した内容は保存されません。",
+      "createDescription": "入力した内容はすべて削除されます。",
+      "discard": "やめる"
+    },
+    "updating": "更新中...",
+    "creating": "投稿中...",
+    "titlePlaceholder": "タイトル",
+    "contentPlaceholder": "内容を入力してください。",
+    "image": {
+      "uploading": "アップロード中...",
+      "upload": "画像をアップロード",
+      "remove": "アップロードした画像を削除",
+      "preview": "プレビュー"
+    }
+  }
+}

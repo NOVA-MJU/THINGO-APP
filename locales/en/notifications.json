@@ -1,0 +1,14 @@
+{
+  "title": "Notifications",
+  "settings": "Notification settings",
+  "markAllRead": "Mark all as read",
+  "empty": "No new notifications",
+  "addKeyword": "Add keywords",
+  "errors": {
+    "markReadFailed": "Couldn't mark as read. Please try again in a moment.",
+    "markAllReadFailed": "Couldn't mark all as read. Please try again in a moment.",
+    "openLinkFailed": "Couldn't open the linked page."
+  },
+  "itemAccessibilityLabel": "{{category}} notification, {{title}}",
+  "androidChannelName": "General notifications"
+}

@@ -7,6 +7,7 @@ import { formatFloorPlanLabel } from '@/lib/maps/format';
 import { cn } from '@/lib/utils';
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, type TextStyle, TouchableOpacity, View } from 'react-native';
 
 // 한 번에 보여줄 결과 수 (시트가 너무 길어지지 않게)
@@ -29,6 +30,7 @@ export default function BuildingRoomSearch({
   buildingNames: Record<string, string>;
   onOpenRoom: (buildingId: string, floorLabel: string, target: string) => void;
 }) {
+  const { t } = useTranslation('maps');
   const [query, setQuery] = React.useState('');
 
   const current = React.useMemo(() => loadBuildingFloorPlans(buildingId), [buildingId]);
@@ -65,18 +67,20 @@ export default function BuildingRoomSearch({
         <BottomSheetTextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="강의실·시설 찾기 (예: 1353)"
+          placeholder={t('roomSearch.placeholder')}
           placeholderTextColor="#909499"
           returnKeyType="search"
           autoCorrect={false}
           autoCapitalize="none"
           style={[{ flex: 1, fontSize: 13, color: '#0B1215', paddingVertical: 0 }, WEB_NO_OUTLINE]}
         />
-        {isEmpty && <Text className="text-grey-40 text-caption02">결과 없음</Text>}
+        {isEmpty && (
+          <Text className="text-grey-40 text-caption02">{t('roomSearch.noResults')}</Text>
+        )}
         {hasQuery && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="검색어 지우기"
+            accessibilityLabel={t('roomSearch.clear')}
             hitSlop={8}
             onPress={() => setQuery('')}
           >
@@ -91,7 +95,9 @@ export default function BuildingRoomSearch({
             <TouchableOpacity
               key={`${result.floorLabel}:${result.key}`}
               accessibilityRole="button"
-              accessibilityLabel={`${formatFloorPlanLabel(result.floorLabel)} ${result.text} 안내도에서 보기`}
+              accessibilityLabel={t('roomSearch.openInFloorPlan', {
+                place: `${formatFloorPlanLabel(result.floorLabel)} ${result.text}`,
+              })}
               activeOpacity={0.7}
               onPress={() => onOpenRoom(buildingId, result.floorLabel, result.key)}
               className={cn(
@@ -109,16 +115,18 @@ export default function BuildingRoomSearch({
 
           {otherResults.length > 0 && (
             <Text className="pt-1.5 text-grey-40 text-caption03">
-              이 건물엔 없고 다른 건물에 있어요
+              {t('roomSearch.inOtherBuilding')}
             </Text>
           )}
           {otherResults.map((result, index) => {
-            const buildingName = buildingNames[result.buildingId] ?? '다른 건물';
+            const buildingName = buildingNames[result.buildingId] ?? t('roomSearch.otherBuilding');
             return (
               <TouchableOpacity
                 key={`${result.buildingId}:${result.floorLabel}:${result.key}`}
                 accessibilityRole="button"
-                accessibilityLabel={`${buildingName} ${formatFloorPlanLabel(result.floorLabel)} ${result.text} 안내도에서 보기`}
+                accessibilityLabel={t('roomSearch.openInFloorPlan', {
+                  place: `${buildingName} ${formatFloorPlanLabel(result.floorLabel)} ${result.text}`,
+                })}
                 activeOpacity={0.7}
                 onPress={() => onOpenRoom(result.buildingId, result.floorLabel, result.key)}
                 className={cn(

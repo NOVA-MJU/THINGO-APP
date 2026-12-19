@@ -8,6 +8,7 @@ import { dismissPlacePhotos, getDismissedPlacePhotos } from '@/lib/maps/dismisse
 import { getUploadedPhotoPlaces } from '@/lib/maps/uploaded-review-photos';
 import { MY_PLACE_REVIEWS_QUERY_KEY } from '@/hooks/use-my-place-reviews';
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import { getReviewedPlaceIds } from '@/lib/maps/reviewed-places';
 import { categoryHints, isFoodPhoto, narrowCandidatesByFood } from '@/lib/photo-food';
 import { getPhotoLabels } from '@/lib/photo-labels';
@@ -249,7 +250,8 @@ export function useDismissPlacePhotos() {
     mutationFn: ({ placeIds, photoIds }: { placeIds: number[]; photoIds: string[] }) =>
       dismissPlacePhotos(placeIds, photoIds),
     onSuccess: () => refreshMyPhotoSuggestions(queryClient),
-    onError: () => showAlert('사진을 숨기지 못했어요', '잠시 후 다시 시도해주세요.'),
+    onError: () =>
+      showAlert(i18n.t('reviews:alerts.hidePhotosFailed'), i18n.t('common:errors.tryAgainLater')),
   });
 }
 

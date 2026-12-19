@@ -12,12 +12,14 @@ import { Text } from '@/components/ui/text';
 import { showAlert } from '@/lib/alert';
 import { useRouter } from 'expo-router';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ForgotPasswordScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { t } = useTranslation(['auth', 'common']);
   const [step, setStep] = React.useState(0);
   const [email, setEmail] = React.useState('');
   const [isRequesting, setIsRequesting] = React.useState(false);
@@ -30,7 +32,7 @@ export default function ForgotPasswordScreen() {
   // 인증번호 전송 요청
   async function handleRequestCode() {
     if (!email) {
-      showAlert('이메일을 입력해주세요.');
+      showAlert(t('alerts.enterEmail'));
       return;
     }
     setIsRequesting(true);
@@ -38,9 +40,12 @@ export default function ForgotPasswordScreen() {
       await verifyRecoveryEmail(email);
       await sendEmailVerificationCode(email);
       setCodeSent(true);
-      showAlert('인증번호 전송', '입력하신 이메일로 인증번호를 발송했습니다.');
+      showAlert(t('forgotPassword.codeSentTitle'), t('forgotPassword.codeSentMessage'));
     } catch {
-      showAlert('이메일 확인 실패', '가입된 이메일이 아니거나 형식이 잘못되었습니다.');
+      showAlert(
+        t('forgotPassword.emailCheckFailedTitle'),
+        t('forgotPassword.emailCheckFailedMessage')
+      );
     } finally {
       setIsRequesting(false);
     }
@@ -52,7 +57,7 @@ export default function ForgotPasswordScreen() {
       await verifyRecoveryCode(email, code);
       setCodeVerified(true);
     } catch {
-      showAlert('인증 실패', '인증번호가 올바르지 않거나 만료되었습니다.');
+      showAlert(t('forgotPassword.verifyFailedTitle'), t('forgotPassword.verifyFailedMessage'));
     }
   }
 
@@ -63,16 +68,16 @@ export default function ForgotPasswordScreen() {
 
   // 아이디 찾기 버튼
   function onFindIdPress() {
-    showAlert('아이디 찾기', '아이디는 학교 이메일(@mju.ac.kr)입니다.');
+    showAlert(t('findId.button'), t('findId.message'));
   }
 
   // 비밀번호 변경하기
   async function requestPasswordReset() {
     if (newPassword !== confirmPassword)
-      return showAlert('비밀번호 불일치', '비밀번호가 일치하지 않습니다.');
+      return showAlert(t('forgotPassword.mismatchTitle'), t('alerts.passwordMismatch'));
     try {
       await resetPassword(email, newPassword);
-      showAlert('완료', '비밀번호가 재설정되었습니다.', () => {
+      showAlert(t('common:actions.done'), t('forgotPassword.resetDone'), () => {
         if (router.canGoBack()) {
           router.back();
         } else {
@@ -80,24 +85,24 @@ export default function ForgotPasswordScreen() {
         }
       });
     } catch {
-      showAlert('오류', '비밀번호 재설정에 실패했습니다.');
+      showAlert(t('common:labels.error'), t('forgotPassword.resetFailed'));
     }
   }
 
   return (
     <View className="flex-1">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="비밀번호 재설정" />
+        <AppHeader title={t('forgotPassword.title')} />
       </View>
       <ScrollView className="bg-grey-02" contentContainerClassName="flex-grow">
         <View className="flex-1">
           {step === 0 && (
             <View className="px-4">
               <View className="mt-5 rounded-xl bg-white p-4">
-                <Text className="text-grey-80 text-body04">이메일</Text>
+                <Text className="text-grey-80 text-body04">{t('fields.email')}</Text>
                 <View className="mt-2 flex-row gap-2.5">
                   <Input
-                    placeholder="이메일을 입력하세요(@mju.ac.kr)"
+                    placeholder={t('forgotPassword.emailPlaceholder')}
                     className="flex-1"
                     value={email}
                     onChangeText={setEmail}
@@ -111,13 +116,15 @@ export default function ForgotPasswordScreen() {
                     disabled={!email || isRequesting || codeSent}
                     onPress={handleRequestCode}
                   >
-                    <Text>인증요청</Text>
+                    <Text>{t('fields.requestVerification')}</Text>
                   </Button>
                 </View>
-                <Text className="mt-4 text-grey-80 text-body04">인증번호</Text>
+                <Text className="mt-4 text-grey-80 text-body04">
+                  {t('forgotPassword.verificationCode')}
+                </Text>
                 <View className="mt-2 flex-row gap-2.5">
                   <Input
-                    placeholder="인증번호를 입력하세요"
+                    placeholder={t('forgotPassword.verificationCodePlaceholder')}
                     className="flex-1"
                     editable={codeSent && !codeVerified}
                     value={code}
@@ -129,7 +136,7 @@ export default function ForgotPasswordScreen() {
                     disabled={!codeSent || !code || codeVerified}
                     onPress={handleSubmitCode}
                   >
-                    <Text>인증확인</Text>
+                    <Text>{t('forgotPassword.verifyCode')}</Text>
                   </Button>
                 </View>
                 <Button
@@ -138,18 +145,18 @@ export default function ForgotPasswordScreen() {
                   disabled={!codeVerified}
                   onPress={handleNextStep}
                 >
-                  <Text>비밀번호 재설정</Text>
+                  <Text>{t('forgotPassword.title')}</Text>
                 </Button>
                 <View className="mt-6 flex-row items-center">
                   <TouchableOpacity className="flex-1" onPress={onFindIdPress}>
                     <View className="h-10 items-center justify-center">
-                      <Text className="text-grey-20 text-caption02">아이디 찾기</Text>
+                      <Text className="text-grey-20 text-caption02">{t('findId.button')}</Text>
                     </View>
                   </TouchableOpacity>
                   <View className="h-4 w-[1px] bg-grey-20" />
                   <TouchableOpacity className="flex-1">
                     <View className="h-10 items-center justify-center">
-                      <Text className="text-grey-20 text-caption02">비밀번호 찾기</Text>
+                      <Text className="text-grey-20 text-caption02">{t('findPassword')}</Text>
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -160,9 +167,9 @@ export default function ForgotPasswordScreen() {
           {step === 1 && (
             <View className="px-4">
               <View className="mt-5 rounded-xl bg-white p-4">
-                <Text className="text-grey-80 text-body04">새 비밀번호</Text>
+                <Text className="text-grey-80 text-body04">{t('forgotPassword.newPassword')}</Text>
                 <Input
-                  placeholder="새 비밀번호를 입력하세요"
+                  placeholder={t('forgotPassword.newPasswordPlaceholder')}
                   className="mt-2"
                   secureTextEntry
                   textContentType="newPassword"
@@ -170,9 +177,11 @@ export default function ForgotPasswordScreen() {
                   value={newPassword}
                   onChangeText={setNewPassword}
                 />
-                <Text className="mt-4 text-grey-80 text-body04">새 비밀번호 확인</Text>
+                <Text className="mt-4 text-grey-80 text-body04">
+                  {t('forgotPassword.confirmNewPassword')}
+                </Text>
                 <Input
-                  placeholder="비밀번호를 다시 입력하세요"
+                  placeholder={t('fields.confirmPasswordPlaceholder')}
                   className="mt-2"
                   secureTextEntry
                   textContentType="newPassword"
@@ -186,7 +195,7 @@ export default function ForgotPasswordScreen() {
                   disabled={!newPassword || !confirmPassword}
                   onPress={requestPasswordReset}
                 >
-                  <Text>비밀번호 변경</Text>
+                  <Text>{t('forgotPassword.changePassword')}</Text>
                 </Button>
               </View>
             </View>

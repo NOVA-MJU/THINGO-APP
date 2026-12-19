@@ -10,29 +10,36 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Pagination } from '@/components/ui/pagination';
 import { Text } from '@/components/ui/text';
+import { getDateFnsLocale, getShortWeekdayNames } from '@/lib/i18n/date-locale';
 import { openLink } from '@/lib/open-link';
 import { cn, parseUTCDate } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
-const CATEGORY_LABEL: Record<string, string> = {
-  general: '일반',
-  academic: '학사',
-  scholarship: '장학',
-  career: '진로',
-  activity: '학생활동',
-  rule: '학칙개정',
-};
+// 서버 공지 카테고리 값 -> 화면에 보여줄 번역 키
+const CATEGORY_LABEL_KEYS = {
+  general: 'noticeCategories.general',
+  academic: 'noticeCategories.academic',
+  scholarship: 'noticeCategories.scholarship',
+  career: 'noticeCategories.career',
+  activity: 'noticeCategories.activity',
+  rule: 'noticeCategories.rule',
+} as const;
+
+function isNoticeCategoryWithLabel(category: string): category is keyof typeof CATEGORY_LABEL_KEYS {
+  return category in CATEGORY_LABEL_KEYS;
+}
 
 // 선택된 날짜를 'MM.DD (요일)' 형식으로 변환
 function formatSelectedDate(dateStr: string): string {
   const date = new Date(dateStr + 'T00:00:00');
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-  const dow = ['일', '월', '화', '수', '목', '금', '토'][date.getDay()];
+  const dow = getShortWeekdayNames()[date.getDay()];
   return `${month}.${day} (${dow})`;
 }
 
@@ -42,9 +49,40 @@ function formatEventDateRange(startDate: string, endDate: string): string {
   return startDate === endDate ? fmt(startDate) : `${fmt(startDate)} - ${fmt(endDate)}`;
 }
 
-const TABS = ['캘린더', '학사공지'];
-const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
-const FILTER_OPTIONS = ['전체', '학부', '대학원', '휴일'];
+type CalendarTab = 'calendar' | 'notice';
+const TABS: CalendarTab[] = ['calendar', 'notice'];
+const TAB_LABEL_KEYS = {
+  calendar: 'academicCalendar.tabs.calendar',
+  notice: 'academicCalendar.tabs.notice',
+} as const;
+
+type CalendarFilter = 'all' | 'undergrad' | 'graduate' | 'holiday';
+const FILTER_OPTIONS: CalendarFilter[] = ['all', 'undergrad', 'graduate', 'holiday'];
+const FILTER_LABEL_KEYS = {
+  all: 'academicCalendar.filters.all',
+  undergrad: 'academicCalendar.filters.undergrad',
+  graduate: 'academicCalendar.filters.graduate',
+  holiday: 'academicCalendar.filters.holiday',
+} as const;
+// 예전 주소는 filter에 한글 이름을 넣었다. 이미 공유된 링크도 같은 필터로 열리게 한다
+// i18n-ignore-start
+const LEGACY_FILTER_PARAMS: Record<string, CalendarFilter> = {
+  전체: 'all',
+  학부: 'undergrad',
+  대학원: 'graduate',
+  휴일: 'holiday',
+};
+// i18n-ignore-end
+
+function isCalendarFilter(value: string): value is CalendarFilter {
+  return FILTER_OPTIONS.some((option) => option === value);
+}
+
+function toCalendarFilter(param: string | undefined): CalendarFilter {
+  const value = param ?? '';
+  if (isCalendarFilter(value)) return value;
+  return LEGACY_FILTER_PARAMS[value] ?? 'all';
+}
 
 // 캘린더 리본 컬러 매핑
 const RIBBON_COLOR: Record<string, string> = {
@@ -105,7 +143,11 @@ function getRibbonsForDate(data: CalendarData | null, dateStr: string): string[]
 type EventItem = { dateLabel: string; description: string };
 
 // 선택된 날짜와 필터 조건에 맞는 일정 목록을 반환
-function getEventsForDate(data: CalendarData | null, dateStr: string, filter: string): EventItem[] {
+function getEventsForDate(
+  data: CalendarData | null,
+  dateStr: string,
+  filter: CalendarFilter
+): EventItem[] {
   if (!data) return [];
   const inRange = (e: CalendarEvent) => e.startDate <= dateStr && dateStr <= e.endDate;
   const toItem = (e: CalendarEvent): EventItem => ({
@@ -115,16 +157,16 @@ function getEventsForDate(data: CalendarData | null, dateStr: string, filter: st
 
   const result: EventItem[] = [];
   // '전체', '학부', '대학원' all show joint (all) events
-  if (filter !== '휴일') {
+  if (filter !== 'holiday') {
     data.all.filter(inRange).forEach((e) => result.push(toItem(e)));
   }
-  if (filter === '전체' || filter === '학부') {
+  if (filter === 'all' || filter === 'undergrad') {
     data.undergrad.filter(inRange).forEach((e) => result.push(toItem(e)));
   }
-  if (filter === '전체' || filter === '대학원') {
+  if (filter === 'all' || filter === 'graduate') {
     data.graduate.filter(inRange).forEach((e) => result.push(toItem(e)));
   }
-  if (filter === '전체' || filter === '휴일') {
+  if (filter === 'all' || filter === 'holiday') {
     data.holiday.filter(inRange).forEach((e) => result.push(toItem(e)));
   }
   return result;
@@ -134,6 +176,7 @@ const today = new Date();
 const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
 export default function AcademicCalendarScreen() {
+  const { t, i18n } = useTranslation('home');
   const router = useRouter();
   const params = useLocalSearchParams<{
     tab?: string;
@@ -144,12 +187,10 @@ export default function AcademicCalendarScreen() {
     page?: string;
   }>();
 
-  const currentTab = params.tab === 'notice' ? '학사공지' : '캘린더';
+  const currentTab: CalendarTab = params.tab === 'notice' ? 'notice' : 'calendar';
   const currentYear = Number(params.year ?? today.getFullYear());
   const currentMonth = Number(params.month ?? today.getMonth() + 1);
-  const selectedFilter = FILTER_OPTIONS.includes(params.filter ?? '')
-    ? (params.filter ?? '전체')
-    : '전체';
+  const selectedFilter = toCalendarFilter(params.filter);
   const selectedDate = params.date ?? todayStr;
   const currentPage = Number(params.page ?? '1');
 
@@ -167,7 +208,7 @@ export default function AcademicCalendarScreen() {
 
   // 캘린더 데이터 조회
   React.useEffect(() => {
-    if (currentTab !== '캘린더') return;
+    if (currentTab !== 'calendar') return;
     setCalendarLoading(true);
     getCalendar(currentYear, currentMonth)
       .then(setCalendarData)
@@ -177,7 +218,7 @@ export default function AcademicCalendarScreen() {
 
   // 학사공지 데이터 조회
   React.useEffect(() => {
-    if (currentTab !== '학사공지') return;
+    if (currentTab !== 'notice') return;
     setLoading(true);
     getNotices({ category: 'academic', page: currentPage - 1, size: 10 })
       .then((res) => {
@@ -186,7 +227,8 @@ export default function AcademicCalendarScreen() {
       })
       .catch(() => setAcademicNotices([]))
       .finally(() => setLoading(false));
-  }, [currentTab, currentPage]);
+    // 공지 제목은 고른 언어로 번역돼 오므로 언어를 바꾸면 다시 불러온다
+  }, [currentTab, currentPage, i18n.language]);
 
   // 페이지 변경 시 화면 상단으로 스크롤
   React.useEffect(() => {
@@ -240,15 +282,15 @@ export default function AcademicCalendarScreen() {
       {/* 탭 네비게이션 */}
       <View className="bg-grey-02">
         <View className="mt-2 flex-row">
-          {TABS.map((label, index) => (
+          {TABS.map((tab) => (
             <Pressable
-              key={index}
+              key={tab}
               onPress={() => {
-                router.setParams({ tab: label === '학사공지' ? 'notice' : 'calendar', page: '1' });
+                router.setParams({ tab, page: '1' });
               }}
               className={cn(
                 'flex-1 border py-2',
-                currentTab === label
+                currentTab === tab
                   ? 'rounded-t-sm border-grey-10 border-b-white bg-white'
                   : 'border-grey-02 border-b-grey-10'
               )}
@@ -256,10 +298,10 @@ export default function AcademicCalendarScreen() {
               <Text
                 className={cn(
                   'text-center',
-                  currentTab === label ? 'text-black text-body04' : 'text-grey-40 text-body05'
+                  currentTab === tab ? 'text-black text-body04' : 'text-grey-40 text-body05'
                 )}
               >
-                {label}
+                {t(TAB_LABEL_KEYS[tab])}
               </Text>
             </Pressable>
           ))}
@@ -267,7 +309,7 @@ export default function AcademicCalendarScreen() {
       </View>
 
       {/* 본문 */}
-      {currentTab === '캘린더' && (
+      {currentTab === 'calendar' && (
         <View className="flex-1 py-3">
           <View className="px-5">
             {/* 캘린더 */}
@@ -281,7 +323,11 @@ export default function AcademicCalendarScreen() {
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleResetMonth()}>
                   <Text className="text-black text-body02">
-                    {currentYear}년 {currentMonth}월
+                    {format(
+                      new Date(currentYear, currentMonth - 1, 1),
+                      t('academicCalendar.monthTitleFormat'),
+                      { locale: getDateFnsLocale() }
+                    )}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => handleNextMonth()}>
@@ -293,7 +339,7 @@ export default function AcademicCalendarScreen() {
 
               {/* 요일판 */}
               <View className="flex-row items-center gap-1">
-                {DAYS.map((day, index) => (
+                {getShortWeekdayNames().map((day, index) => (
                   <View
                     key={day}
                     className={cn(
@@ -358,26 +404,36 @@ export default function AcademicCalendarScreen() {
           {/* 범례 */}
           <View className="mt-3 flex-row items-center justify-end px-5">
             <View className="h-2.5 w-2.5 bg-blue-35" />
-            <Text className="ms-1 text-grey-40 text-caption04">전체 (학부·대학원)</Text>
+            <Text className="ms-1 text-grey-40 text-caption04">
+              {t('academicCalendar.legend.all')}
+            </Text>
             <View className="ms-4 h-2.5 w-2.5 bg-blue-15" />
-            <Text className="ms-1 text-grey-40 text-caption04">학부</Text>
+            <Text className="ms-1 text-grey-40 text-caption04">
+              {t('academicCalendar.filters.undergrad')}
+            </Text>
             <View className="ms-4 h-2.5 w-2.5 bg-blue-05" />
-            <Text className="ms-1 text-grey-40 text-caption04">대학원</Text>
+            <Text className="ms-1 text-grey-40 text-caption04">
+              {t('academicCalendar.filters.graduate')}
+            </Text>
             <View className="ms-4 h-2.5 w-2.5 bg-grey-02" />
-            <Text className="ms-1 text-grey-40 text-caption04">휴일</Text>
+            <Text className="ms-1 text-grey-40 text-caption04">
+              {t('academicCalendar.filters.holiday')}
+            </Text>
           </View>
 
           {/* 세부일정 */}
           <View className="mt-6">
             <View className="flex-row items-center justify-between border-b border-grey-02 py-1 pe-[14px] ps-5">
               <Text className="text-mju-primary text-body02">
-                {selectedDate ? formatSelectedDate(selectedDate) : '날짜를 선택하세요'}
+                {selectedDate ? formatSelectedDate(selectedDate) : t('academicCalendar.selectDate')}
               </Text>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <TouchableOpacity>
                     <View className="flex-row items-center gap-1 p-1">
-                      <Text className="text-grey-30 text-caption02">{selectedFilter}</Text>
+                      <Text className="text-grey-30 text-caption02">
+                        {t(FILTER_LABEL_KEYS[selectedFilter])}
+                      </Text>
                       <ArrowDownIcon size={16} className="text-grey-30" />
                     </View>
                   </TouchableOpacity>
@@ -395,7 +451,7 @@ export default function AcademicCalendarScreen() {
                           selectedFilter === option ? 'text-blue-35' : 'text-grey-30'
                         )}
                       >
-                        {option}
+                        {t(FILTER_LABEL_KEYS[option])}
                       </Text>
                     </DropdownMenuItem>
                   ))}
@@ -404,7 +460,9 @@ export default function AcademicCalendarScreen() {
             </View>
             <View className="pb-3 pt-2">
               {scheduleEvents.length === 0 && selectedDate && (
-                <Text className="px-5 py-2 text-grey-30 text-caption02">일정이 없습니다.</Text>
+                <Text className="px-5 py-2 text-grey-30 text-caption02">
+                  {t('academicCalendar.noEvents')}
+                </Text>
               )}
               {scheduleEvents.map((item, index) => (
                 <View key={index} className="flex-row items-start gap-2 px-5 py-2">
@@ -419,7 +477,7 @@ export default function AcademicCalendarScreen() {
         </View>
       )}
 
-      {currentTab === '학사공지' && (
+      {currentTab === 'notice' && (
         <View className="flex-1">
           {/* 학사공지 목록 */}
           <View className="relative flex-1 py-3">
@@ -427,7 +485,9 @@ export default function AcademicCalendarScreen() {
               <TouchableOpacity key={index} onPress={() => openLink(item.link)}>
                 <View className="gap-[3px] border-b border-grey-02 px-4 py-2.5">
                   <Text className="text-blue-15 text-caption01" numberOfLines={1}>
-                    {CATEGORY_LABEL[item.category] ?? item.category}
+                    {isNoticeCategoryWithLabel(item.category)
+                      ? t(CATEGORY_LABEL_KEYS[item.category])
+                      : item.category}
                   </Text>
                   <Text className="text-black text-body05" numberOfLines={2}>
                     {item.title}

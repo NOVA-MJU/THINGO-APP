@@ -1,0 +1,52 @@
+{
+  "placeholder": "検索ワードを入力してください",
+  "recent": {
+    "title": "最近の検索",
+    "clearAll": "すべて削除",
+    "empty": "最近の検索履歴はありません"
+  },
+  "suggested": {
+    "title": "おすすめの検索ワード"
+  },
+  "popular": {
+    "title": "人気の検索ワード"
+  },
+  "tabs": {
+    "all": "ALL",
+    "communities": "掲示板",
+    "notices": "お知らせ",
+    "calendars": "学事日程",
+    "newspapers": "明大新聞",
+    "broadcasts": "明大ニュース"
+  },
+  "sections": {
+    "community": "コミュニティ"
+  },
+  "noticeCategories": {
+    "all": "すべて",
+    "general": "一般",
+    "academic": "学事",
+    "scholarship": "奨学金",
+    "career": "進路",
+    "activity": "学生活動",
+    "rule": "学則改正"
+  },
+  "loadError": "検索結果を読み込めませんでした。",
+  "noResults": "検索結果がありません。",
+  "aiSummary": {
+    "title": "<highlight>AI</highlight>要約の検索結果",
+    "loading": "関連する投稿を読んで要約しています",
+    "loadError": "AI要約を読み込めませんでした。",
+    "empty": "要約できる投稿が見つかりませんでした。",
+    "collapse": "閉じる"
+  },
+  "autocomplete": {
+    "loadError": "検索候補を読み込めません。",
+    "empty": "「{{query}}」の候補はありません。"
+  },
+  "places": {
+    "title": "明知マップの場所",
+    "floorPlan": "フロアマップ",
+    "viewOnMap": "地図で見る"
+  }
+}

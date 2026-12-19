@@ -16,29 +16,30 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Location from 'expo-location';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, Pressable, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // 그룹 상세(장소 목록) 정렬 옵션. 그룹 목록 페이지와 달리 '최신순'은 없다(서버 sort가 place_added/name만 지원).
-const SORT_OPTIONS = ['장소 추가순', '가나다순'] as const;
-type SortOption = (typeof SORT_OPTIONS)[number];
+const SORT_OPTIONS: FavoriteGroupPlaceSort[] = ['place_added', 'name'];
 
-const SORT_OPTION_TO_API: Record<SortOption, FavoriteGroupPlaceSort> = {
-  '장소 추가순': 'place_added',
-  가나다순: 'name',
-};
+const SORT_OPTION_LABEL_KEYS = {
+  place_added: 'sort.placeAdded',
+  name: 'sort.name',
+} as const satisfies Record<FavoriteGroupPlaceSort, string>;
 
 // 마이페이지 > 명지도 즐겨찾기 > 그룹 상세. app/(tabs)/maps/favorites/[favoriteId]/index.tsx와
 // 동일한 화면을 마이페이지 스택에서도 그대로 보여준다(뒤로가기가 지도 탭이 아니라 마이페이지로 돌아가야 하므로
 // 별도 라우트로 둠). 목록/필터/삭제 로직은 완전히 동일하다.
 export default function ProfileMapsFavoriteDetailScreen() {
+  const { t } = useTranslation(['favorites', 'common']);
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { favoriteId } = useLocalSearchParams<{ favoriteId: string }>();
   const groupId = Number(favoriteId);
 
   const [isSortMenuOpen, setSortMenuOpen] = React.useState(false);
-  const [sortOption, setSortOption] = React.useState<SortOption>('장소 추가순');
+  const [sortOption, setSortOption] = React.useState<FavoriteGroupPlaceSort>('place_added');
   // 거리 표시용 현재 위치. 이미 권한이 있을 때만 조용히 가져오고, 없거나 실패해도 거리 없이 정상 동작한다
   // (재요청 안 함 — app/(tabs)/maps/search/index.tsx와 동일한 패턴).
   const [coordinates, setCoordinates] = React.useState<{
@@ -72,7 +73,7 @@ export default function ProfileMapsFavoriteDetailScreen() {
     };
   }, []);
 
-  const apiSort = SORT_OPTION_TO_API[sortOption];
+  const apiSort = sortOption;
   const groupDetailQuery = useQuery({
     queryKey: ['favorite-group-places', groupId, apiSort, coordinates],
     queryFn: () =>
@@ -106,8 +107,8 @@ export default function ProfileMapsFavoriteDetailScreen() {
       // 실패했으니 로컬 별 표시를 원래대로 되돌림
       setLocalFavoriteOverrides((prev) => ({ ...prev, [pinId]: true }));
       showAlert(
-        '즐겨찾기 해제 실패',
-        getFavoriteGroupErrorMessage(error, '잠시 후 다시 시도해주세요.')
+        t('removePlaceFailed'),
+        getFavoriteGroupErrorMessage(error, t('common:errors.tryAgainLater'))
       );
     },
   });
@@ -170,7 +171,9 @@ export default function ProfileMapsFavoriteDetailScreen() {
               hitSlop={4}
               onPress={() => setSortMenuOpen((prev) => !prev)}
             >
-              <Text className="text-grey-60 text-caption02">{sortOption}</Text>
+              <Text className="text-grey-60 text-caption02">
+                {t(SORT_OPTION_LABEL_KEYS[sortOption])}
+              </Text>
               <View style={isSortMenuOpen ? { transform: [{ rotate: '180deg' }] } : undefined}>
                 <ArrowDownIcon size={14} className="text-grey-40" />
               </View>
@@ -189,9 +192,9 @@ export default function ProfileMapsFavoriteDetailScreen() {
             {groupDetailQuery.isLoading ? (
               <ActivityIndicator color="#2587ff" />
             ) : groupDetailQuery.isError ? (
-              <Text className="text-grey-30 text-body05">목록을 불러오지 못했습니다</Text>
+              <Text className="text-grey-30 text-body05">{t('loadError')}</Text>
             ) : (
-              <Text className="text-grey-30 text-body05">아직 저장된 장소가 없어요</Text>
+              <Text className="text-grey-30 text-body05">{t('placeList.empty')}</Text>
             )}
           </View>
         }
@@ -283,7 +286,7 @@ export default function ProfileMapsFavoriteDetailScreen() {
                     option === sortOption ? 'text-blue-35' : 'text-grey-30'
                   )}
                 >
-                  {option}
+                  {t(SORT_OPTION_LABEL_KEYS[option])}
                 </Text>
               </TouchableOpacity>
             ))}

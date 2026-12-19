@@ -6,28 +6,34 @@ import { parseUTCDate } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, TouchableOpacity, View } from 'react-native';
 import { Footer } from '@/components/footer';
 import { getNotices, type Notice, type NoticeCategory } from '@/api/notices';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
-const CATEGORIES: { label: string; value: NoticeCategory }[] = [
-  { label: '전체', value: 'all' },
-  { label: '일반', value: 'general' },
-  { label: '학사', value: 'academic' },
-  { label: '장학', value: 'scholarship' },
-  { label: '진로', value: 'career' },
-  { label: '학생활동', value: 'activity' },
-  { label: '학칙개정', value: 'rule' },
-];
+const CATEGORIES = [
+  { labelKey: 'noticeCategories.all', value: 'all' },
+  { labelKey: 'noticeCategories.general', value: 'general' },
+  { labelKey: 'noticeCategories.academic', value: 'academic' },
+  { labelKey: 'noticeCategories.scholarship', value: 'scholarship' },
+  { labelKey: 'noticeCategories.career', value: 'career' },
+  { labelKey: 'noticeCategories.activity', value: 'activity' },
+  { labelKey: 'noticeCategories.rule', value: 'rule' },
+] as const satisfies readonly { labelKey: string; value: NoticeCategory }[];
 
 export default function NoticeScreen() {
+  const { t, i18n } = useTranslation('home');
   const router = useRouter();
   const params = useLocalSearchParams<{ category?: string; page?: string }>();
 
   const categoryValue = (params.category as NoticeCategory) ?? 'all';
   const currentPage = Number(params.page ?? '1');
-  const selectedCategory = CATEGORIES.find((c) => c.value === categoryValue)?.label ?? '전체';
+  const categoryLabel = (category: string) => {
+    const matched = CATEGORIES.find((option) => option.value === category);
+    return matched ? t(matched.labelKey) : category;
+  };
+  const selectedCategory = categoryLabel(categoryValue);
 
   const scrollRef = React.useRef<ScrollView>(null);
   const { onScroll: onTabBarScroll, bottomSpace: tabBarSpace } = useTabBarScroll();
@@ -54,10 +60,11 @@ export default function NoticeScreen() {
       })
       .catch(() => setNotices([]))
       .finally(() => setLoading(false));
-  }, [categoryValue, currentPage]);
+    // 공지 제목은 고른 언어로 번역돼 오므로 언어를 바꾸면 다시 불러온다
+  }, [categoryValue, currentPage, i18n.language]);
 
   const handleCategorySelect = (label: string) => {
-    const value = CATEGORIES.find((c) => c.label === label)?.value ?? 'all';
+    const value = CATEGORIES.find((option) => t(option.labelKey) === label)?.value ?? 'all';
     router.setParams({ category: value, page: '1' });
   };
 
@@ -75,7 +82,7 @@ export default function NoticeScreen() {
     >
       <View className="mt-4">
         <CategoryFilter
-          categories={CATEGORIES.map((c) => c.label)}
+          categories={CATEGORIES.map((option) => t(option.labelKey))}
           selected={selectedCategory}
           onSelect={handleCategorySelect}
           nestedScrollEnabled
@@ -86,9 +93,7 @@ export default function NoticeScreen() {
         {notices.map((notice, index) => (
           <TouchableOpacity key={index} onPress={() => openLink(notice.link)}>
             <View className="flex w-full flex-col gap-1 border-b border-grey-02 px-4 py-2.5">
-              <Text className="text-blue-15 text-caption01">
-                {CATEGORIES.find((c) => c.value === notice.category)?.label ?? notice.category}
-              </Text>
+              <Text className="text-blue-15 text-caption01">{categoryLabel(notice.category)}</Text>
               <Text className="text-black text-body05">{notice.title}</Text>
               <Text className="text-grey-30 text-caption04">
                 {format(parseUTCDate(notice.date), 'yyyy.MM.dd')}

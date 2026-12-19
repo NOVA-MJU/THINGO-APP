@@ -3,6 +3,7 @@ import { openContactMail } from '@/lib/contact';
 import { openLink } from '@/lib/open-link';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -28,6 +29,7 @@ export function Footer({
   // 웹은 맨 아래까지 내리면 탭바가 내려가 숨어 있어서 푸터에 탭바 자리를 비워 두지 않는다
   bottomSpace?: number;
 }) {
+  const { t } = useTranslation('navigation');
   const insets = useSafeAreaInsets();
 
   // 앱에는 푸터가 없어 탭바 여백만 남긴다
@@ -72,19 +74,19 @@ export function Footer({
       {/* 텍스트 링크 */}
       <View className="flex-row flex-wrap items-center gap-[5px] py-1">
         <TouchableOpacity onPress={() => openLink(TERMS_URL)}>
-          <Text className="text-grey-30 text-caption05">Thingo 서비스 이용약관</Text>
+          <Text className="text-grey-30 text-caption05">{t('footer.terms')}</Text>
         </TouchableOpacity>
         <Text className="text-grey-20 text-caption05">|</Text>
         <TouchableOpacity onPress={() => openLink(LOCATION_PRIVACY_URL)}>
-          <Text className="text-grey-30 text-caption05">위치기반 서비스 이용약관</Text>
+          <Text className="text-grey-30 text-caption05">{t('footer.locationTerms')}</Text>
         </TouchableOpacity>
         <Text className="text-grey-20 text-caption05">|</Text>
         <TouchableOpacity onPress={() => openLink(PRIVACY_URL)}>
-          <Text className="text-grey-30 text-caption05">개인정보 처리방침</Text>
+          <Text className="text-grey-30 text-caption05">{t('footer.privacyPolicy')}</Text>
         </TouchableOpacity>
         <Text className="text-grey-20 text-caption05">|</Text>
         <TouchableOpacity onPress={openContactMail}>
-          <Text className="text-grey-30 text-caption05">문의하기</Text>
+          <Text className="text-grey-30 text-caption05">{t('footer.contact')}</Text>
         </TouchableOpacity>
       </View>
 

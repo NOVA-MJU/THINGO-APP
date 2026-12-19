@@ -1,6 +1,7 @@
 import { useAuth } from '@/context/auth-context';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   Linking,
@@ -29,29 +30,29 @@ const NAV_SECTIONS = [
   {
     title: 'Information',
     items: [
-      { label: '명지도', href: '/maps' },
-      { label: '공지사항', href: null, tabIndex: 4 },
-      { label: '학사일정', href: null, tabIndex: 5 },
-      { label: '학식', href: null, tabIndex: 1 },
-      { label: '명대신문', href: null, tabIndex: 6 },
-      { label: '명대뉴스', href: null, tabIndex: 7 },
+      { labelKey: 'menu.myongjiMap', href: '/maps', tabIndex: null },
+      { labelKey: 'menu.notices', href: null, tabIndex: 4 },
+      { labelKey: 'menu.academicCalendar', href: null, tabIndex: 5 },
+      { labelKey: 'menu.meal', href: null, tabIndex: 1 },
+      { labelKey: 'menu.newspaper', href: null, tabIndex: 6 },
+      { labelKey: 'menu.news', href: null, tabIndex: 7 },
     ],
   },
   {
     title: 'Community',
     items: [
-      { label: '정보게시판', href: null, tabIndex: 2 },
-      { label: '자유게시판', href: null, tabIndex: 2 },
+      { labelKey: 'menu.infoBoard', href: null, tabIndex: 2 },
+      { labelKey: 'menu.freeBoard', href: null, tabIndex: 2 },
     ],
   },
   {
     title: 'My',
     items: [
-      { label: '마이페이지', href: '/profile', tabIndex: null },
-      { label: 'SSO', href: 'https://portal.mju.ac.kr', isExternal: true, tabIndex: null },
+      { labelKey: 'menu.myPage', href: '/profile', tabIndex: null },
+      { labelKey: 'menu.sso', href: 'https://portal.mju.ac.kr', isExternal: true, tabIndex: null },
     ],
   },
-];
+] as const;
 
 interface SidebarProps {
   visible: boolean;
@@ -60,6 +61,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ visible, onClose, onNavigate }: SidebarProps) {
+  const { t } = useTranslation(['navigation', 'common']);
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -140,7 +142,7 @@ export default function Sidebar({ visible, onClose, onNavigate }: SidebarProps) 
               <TouchableOpacity onPress={handleLogin}>
                 <View className="flex-row items-center gap-1 self-start rounded-[4px] border border-grey-20 py-1 pe-2 ps-1">
                   <LoginIcon className="text-mju-primary" />
-                  <Text className="text-black text-caption02">로그인/회원가입</Text>
+                  <Text className="text-black text-caption02">{t('sidebar.loginOrSignup')}</Text>
                 </View>
               </TouchableOpacity>
             </View>
@@ -183,7 +185,7 @@ export default function Sidebar({ visible, onClose, onNavigate }: SidebarProps) 
                   <View>
                     {section.items.map((item) => (
                       <TouchableOpacity
-                        key={item.label}
+                        key={item.labelKey}
                         onPress={() => {
                           if (item.tabIndex != null) {
                             handleClose();
@@ -205,7 +207,7 @@ export default function Sidebar({ visible, onClose, onNavigate }: SidebarProps) 
                               'transition hover:bg-blue-05 hover:transition-none'
                           )}
                         >
-                          <Text className="text-black text-body05">{item.label}</Text>
+                          <Text className="text-black text-body05">{t(item.labelKey)}</Text>
                           {'isExternal' in item && item.isExternal && (
                             <ExternalLinkIcon size={24} className="text-mju-primary" />
                           )}
@@ -224,7 +226,7 @@ export default function Sidebar({ visible, onClose, onNavigate }: SidebarProps) 
                 <TouchableOpacity onPress={handleLogout}>
                   <View className="flex-row items-center gap-1 self-start rounded-[4px] border border-grey-20 py-1 pe-2 ps-1">
                     <LoginIcon className="text-mju-primary" />
-                    <Text className="text-black text-caption02">로그아웃</Text>
+                    <Text className="text-black text-caption02">{t('common:actions.logout')}</Text>
                   </View>
                 </TouchableOpacity>
               </View>

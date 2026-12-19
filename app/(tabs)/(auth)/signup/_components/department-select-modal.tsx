@@ -1,6 +1,7 @@
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,6 +25,7 @@ export default function DepartmentSelectModal({
   onClose,
 }: Props) {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -33,7 +35,7 @@ export default function DepartmentSelectModal({
           <View className="mb-4 flex-row items-center justify-between">
             <Text className="text-grey-80 text-title02">{title}</Text>
             <TouchableOpacity onPress={onClose} hitSlop={12}>
-              <Text className="text-primary text-body04">닫기</Text>
+              <Text className="text-primary text-body04">{t('actions.close')}</Text>
             </TouchableOpacity>
           </View>
           <FlatList

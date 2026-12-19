@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "리뷰를 쓸 때 그 장소에서 찍은 사진을 찾아 보여주고, 프로필·게시글·리뷰에 사진을 올리기 위해 사진 보관함 접근 권한이 필요합니다.",
+    "NSLocationWhenInUseUsageDescription": "사용자 주변의 학교 시설을 안내하기 위해 위치 정보가 필요합니다.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "사용자 주변의 학교 시설을 안내하기 위해 위치 정보가 필요합니다.",
+    "NSLocationAlwaysUsageDescription": "사용자 주변의 학교 시설을 안내하기 위해 위치 정보가 필요합니다."
+  }
+}

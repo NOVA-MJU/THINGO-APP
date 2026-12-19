@@ -3,6 +3,7 @@ import { formatPhotoDay } from '@/lib/maps/format';
 import { LocationIcon } from '@/components/icons';
 import { Text } from '@/components/ui/text';
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import { compressImageToJpeg } from '@/lib/compress-image';
 import type { PlaceReviewMediaItem } from '@/lib/maps/place-reviews';
 import {
@@ -16,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { useMutation } from '@tanstack/react-query';
 import * as MediaLibrary from 'expo-media-library';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Image,
@@ -62,6 +64,7 @@ function PlacePhotoSuggestionsIos({
   onRemove,
   onUploadingChange,
 }: Props) {
+  const { t } = useTranslation(['reviews', 'common']);
   const { status, isLimited, requestPermission, visits, photoCount, isFetching, isError, refetch } =
     usePlacePhotos(placeId, place);
 
@@ -76,8 +79,8 @@ function PlacePhotoSuggestionsIos({
     },
     onError: (error) =>
       showAlert(
-        '사진을 올리지 못했어요',
-        error instanceof Error ? error.message : '잠시 후 다시 시도해주세요.'
+        t('photoSuggestions.uploadFailed'),
+        error instanceof Error ? error.message : t('common:errors.tryAgainLater')
       ),
   });
   const [isAutoUploading, setIsAutoUploading] = React.useState(false);
@@ -115,7 +118,7 @@ function PlacePhotoSuggestionsIos({
     }
     if (upload.isPending) return;
     if (mediaItems.length >= maxCount) {
-      showAlert(`사진은 최대 ${maxCount}개까지 올릴 수 있어요`);
+      showAlert(t('photoSuggestions.maxCountReached', { count: maxCount }));
       return;
     }
     upload.mutate(photo);
@@ -131,10 +134,12 @@ function PlacePhotoSuggestionsIos({
     return (
       <View className="mx-4 flex-row flex-wrap items-center gap-x-1">
         <Text className="text-grey-60 text-caption02">
-          사진 접근이 꺼져 있어 이 장소 사진을 못 찾았어요.
+          {t('photoSuggestions.permissionDenied')}
         </Text>
         <Pressable onPress={() => void Linking.openSettings()} hitSlop={8}>
-          <Text className="text-mju-primary underline text-caption01">설정에서 켜기</Text>
+          <Text className="text-mju-primary underline text-caption01">
+            {t('photoSuggestions.openSettings')}
+          </Text>
         </Pressable>
       </View>
     );
@@ -145,7 +150,7 @@ function PlacePhotoSuggestionsIos({
       <View className="flex-row items-center px-4">
         <View className="flex-1 flex-row items-center gap-1">
           <LocationIcon size={16} className="text-mju-primary" />
-          <Text className="text-black text-body04">여기서 찍은 사진</Text>
+          <Text className="text-black text-body04">{t('photoSuggestions.title')}</Text>
           {photoCount > 0 && <Text className="text-mju-primary text-body04">{photoCount}</Text>}
         </View>
         {isLimited ? (
@@ -153,10 +158,14 @@ function PlacePhotoSuggestionsIos({
             onPress={() => void MediaLibrary.presentPermissionsPickerAsync(['photo'])}
             hitSlop={8}
           >
-            <Text className="text-grey-60 underline text-caption02">사진 더 선택하기</Text>
+            <Text className="text-grey-60 underline text-caption02">
+              {t('photoSuggestions.selectMorePhotos')}
+            </Text>
           </Pressable>
         ) : (
-          photoCount > 0 && <Text className="text-grey-40 text-caption02">탭해서 추가</Text>
+          photoCount > 0 && (
+            <Text className="text-grey-40 text-caption02">{t('photoSuggestions.tapToAdd')}</Text>
+          )
         )}
       </View>
 
@@ -164,21 +173,25 @@ function PlacePhotoSuggestionsIos({
         <View className="mx-4 flex-row items-center gap-2 rounded-xl bg-grey-02 px-4 py-4">
           <ActivityIndicator size="small" />
           <Text className="text-grey-60 text-caption02">
-            사진첩에서 {placeName} 사진을 찾고 있어요
+            {t('photoSuggestions.searching', { placeName })}
           </Text>
         </View>
       ) : isError ? (
         <View className="mx-4 flex-row items-center rounded-xl bg-grey-02 px-4 py-4">
-          <Text className="flex-1 text-grey-60 text-caption02">사진첩을 읽지 못했어요.</Text>
+          <Text className="flex-1 text-grey-60 text-caption02">
+            {t('photoSuggestions.readFailed')}
+          </Text>
           <Pressable onPress={() => void refetch()} hitSlop={8}>
-            <Text className="text-mju-primary underline text-caption01">다시 시도</Text>
+            <Text className="text-mju-primary underline text-caption01">
+              {t('common:actions.retry')}
+            </Text>
           </Pressable>
         </View>
       ) : photoCount === 0 ? (
         <View className="mx-4 rounded-xl bg-grey-02 px-4 py-4" style={{ gap: 2 }}>
-          <Text className="text-grey-80 text-caption01">이 장소에서 찍은 사진이 없어요</Text>
+          <Text className="text-grey-80 text-caption01">{t('photoSuggestions.emptyTitle')}</Text>
           <Text className="text-grey-40 text-caption02">
-            {'실내 사진은 위치가 안 잡힐 수 있어요.\n위의 + 버튼으로 골라주세요.'}
+            {t('photoSuggestions.emptyDescription')}
           </Text>
         </View>
       ) : (
@@ -216,6 +229,7 @@ function PlacePhotoSuggestionsIos({
 }
 
 function PermissionInvite({ placeName, onAllow }: { placeName: string; onAllow: () => void }) {
+  const { t } = useTranslation(['reviews', 'common']);
   return (
     <View className="mx-4 flex-row rounded-2xl bg-blue-02 px-4 py-4" style={{ gap: 12 }}>
       <View className="h-9 w-9 items-center justify-center rounded-full bg-white">
@@ -223,9 +237,9 @@ function PermissionInvite({ placeName, onAllow }: { placeName: string; onAllow: 
       </View>
       <View className="flex-1" style={{ gap: 10 }}>
         <View style={{ gap: 2 }}>
-          <Text className="text-black text-body04">여기서 찍은 사진, 바로 찾아드릴까요?</Text>
+          <Text className="text-black text-body04">{t('photoSuggestions.inviteTitle')}</Text>
           <Text className="text-grey-60 text-caption02">
-            {`사진 위치로 ${placeName} 사진만 골라드려요.\n위치 정보는 폰 밖으로 나가지 않아요.`}
+            {t('photoSuggestions.inviteDescription', { placeName })}
           </Text>
         </View>
         <Pressable
@@ -233,7 +247,7 @@ function PermissionInvite({ placeName, onAllow }: { placeName: string; onAllow: 
           className="self-start rounded-full bg-mju-primary px-4 py-2"
           accessibilityRole="button"
         >
-          <Text className="text-white text-caption01">사진 찾아보기</Text>
+          <Text className="text-white text-caption01">{t('photoSuggestions.inviteButton')}</Text>
         </Pressable>
       </View>
     </View>
@@ -251,6 +265,7 @@ function SuggestedPhotoTile({
   uploading: boolean;
   onPress: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const thumbnailUri = useLibraryPhotoUri(photo.id);
   const selected = order > 0;
 
@@ -258,7 +273,11 @@ function SuggestedPhotoTile({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={selected ? `선택된 사진 ${order}번` : '사진 선택'}
+      accessibilityLabel={
+        selected
+          ? t('photoSuggestions.selectedPhotoAccessibilityLabel', { position: order })
+          : t('photoSuggestions.selectPhotoAccessibilityLabel')
+      }
       className={cn(
         'h-24 w-24 overflow-hidden rounded-xl bg-grey-10',
         selected && 'border-2 border-mju-primary'
@@ -303,8 +322,7 @@ async function readLibraryPhoto(id: string): Promise<PlacePhoto | null> {
 // 압축(다시 인코딩) 과정에서 원본 EXIF가 빠져 사진 위치가 서버로 올라가지 않는다
 async function uploadLibraryPhoto(photo: PlacePhoto) {
   const uri = await getLibraryPhotoUri(photo.id);
-  if (!uri)
-    throw new Error('사진 원본을 불러오지 못했어요. iCloud 사진이면 잠시 후 다시 시도해주세요.');
+  if (!uri) throw new Error(i18n.t('reviews:photoSuggestions.originalLoadFailed'));
   const compressed = await compressImageToJpeg(uri, { width: photo.width, height: photo.height });
   return uploadImage(compressed.uri, 'REVIEW_MEDIA');
 }

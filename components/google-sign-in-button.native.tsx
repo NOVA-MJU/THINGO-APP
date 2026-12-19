@@ -8,6 +8,7 @@ import {
   isErrorWithCode,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
+import { useTranslation } from 'react-i18next';
 import type { GoogleSignInButtonProps } from './google-sign-in-button';
 
 const WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
@@ -16,10 +17,15 @@ const IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
 export const isGoogleSignInAvailable = !!WEB_CLIENT_ID;
 
 // Android는 구글 Play 서비스의 상태 코드를 문자열로 넘긴다. 7은 네트워크 오류, 10은 앱 서명(SHA-1)·클라이언트 ID 설정 오류
-const SIGN_IN_ERROR_MESSAGES: Record<string, string> = {
-  [statusCodes.PLAY_SERVICES_NOT_AVAILABLE]: 'Google Play 서비스를 사용할 수 없는 기기입니다',
-  '7': '인터넷 연결을 확인한 뒤 다시 시도해주세요',
-  '10': '앱 설정 문제로 구글 로그인을 할 수 없어요. 이메일로 로그인하거나 앱을 업데이트해주세요',
+const SIGN_IN_ERROR_MESSAGE_KEYS: Record<
+  string,
+  | 'auth:google.playServicesUnavailable'
+  | 'common:errors.checkConnection'
+  | 'auth:google.appConfigError'
+> = {
+  [statusCodes.PLAY_SERVICES_NOT_AVAILABLE]: 'auth:google.playServicesUnavailable',
+  '7': 'common:errors.checkConnection',
+  '10': 'auth:google.appConfigError',
 };
 
 // 서버는 ID 토큰의 대상(aud)이 웹 클라이언트 ID인지 확인하므로 앱도 webClientId로 토큰을 받는다.
@@ -33,6 +39,7 @@ if (WEB_CLIENT_ID) {
 }
 
 export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonProps) {
+  const { t } = useTranslation(['auth', 'common']);
   if (!isGoogleSignInAvailable) return null;
 
   async function handlePress() {
@@ -43,21 +50,22 @@ export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonPr
       const response = await GoogleSignin.signIn();
       if (isCancelledResponse(response)) return;
       if (!response.data.idToken) {
-        showAlert('구글 로그인 실패', '잠시 후 다시 시도해주세요');
+        showAlert(t('google.failedTitle'), t('common:errors.tryAgainLater'));
         return;
       }
       onIdToken(response.data.idToken);
     } catch (error) {
       if (!isErrorWithCode(error)) {
-        showAlert('구글 로그인 실패', '잠시 후 다시 시도해주세요');
+        showAlert(t('google.failedTitle'), t('common:errors.tryAgainLater'));
         return;
       }
       // 사용자가 직접 닫았거나 이미 진행 중이면 알릴 것이 없다
       if (error.code === statusCodes.IN_PROGRESS || error.code === statusCodes.SIGN_IN_CANCELLED)
         return;
+      const errorMessageKey = SIGN_IN_ERROR_MESSAGE_KEYS[error.code];
       showAlert(
-        '구글 로그인 실패',
-        SIGN_IN_ERROR_MESSAGES[error.code] ?? '잠시 후 다시 시도해주세요'
+        t('google.failedTitle'),
+        errorMessageKey ? t(errorMessageKey) : t('common:errors.tryAgainLater')
       );
     }
   }
@@ -70,7 +78,7 @@ export function GoogleSignInButton({ onIdToken, disabled }: GoogleSignInButtonPr
       disabled={disabled}
     >
       <GoogleIcon size={20} />
-      <Text className="text-grey-80 text-body02">구글로 계속하기</Text>
+      <Text className="text-grey-80 text-body02">{t('google.continue')}</Text>
     </Button>
   );
 }

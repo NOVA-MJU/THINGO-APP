@@ -1,0 +1,241 @@
+{
+  "writeReview": "Viết đánh giá",
+  "community": {
+    "title": "Cộng đồng",
+    "comingSoon": "Sắp ra mắt!",
+    "mediaTitle": "Ảnh & video",
+    "addPhoto": "Thêm ảnh",
+    "reviewsTitle": "Đánh giá",
+    "sort": {
+      "accessibilityLabel": "Sắp xếp đánh giá",
+      "latest": "Mới nhất",
+      "likes": "Nhiều lượt thích nhất"
+    },
+    "emptyTitle": "Chưa có đánh giá nào",
+    "emptyDescription": "Nếu đã đến đây, hãy là người đầu tiên đánh giá nhé"
+  },
+  "alerts": {
+    "deleteFailed": "Không thể xóa đánh giá",
+    "notDeletable": "Bạn không thể xóa đánh giá này.",
+    "reportSubmitted": "Đã gửi báo cáo.",
+    "reportFailed": "Không thể gửi báo cáo",
+    "blockFailed": "Không thể chặn người dùng",
+    "blockTargetMissing": "Không tìm thấy thông tin người dùng cần chặn.",
+    "likeFailed": "Không thể thích",
+    "hidePhotosFailed": "Không thể ẩn ảnh"
+  },
+  "deleteDialog": {
+    "title": "Xóa đánh giá này?",
+    "description": "Đánh giá đã xóa không thể khôi phục.",
+    "cancelAccessibilityLabel": "Hủy xóa đánh giá",
+    "confirmAccessibilityLabel": "Xác nhận xóa đánh giá",
+    "deleting": "Đang xóa"
+  },
+  "blockDialog": {
+    "title": "Chặn '{{nickname}}'?",
+    "description": "Khi chặn, tất cả bài viết, bình luận\nvà đánh giá Bản đồ Myongji của người này sẽ bị ẩn ngay.",
+    "notice": "(Người đó sẽ không được thông báo là bạn đã chặn.)",
+    "blocking": "Đang chặn...",
+    "block": "Chặn"
+  },
+  "report": {
+    "title": "Vui lòng cho biết lý do báo cáo.",
+    "etcPlaceholder": "Nhập lý do báo cáo.",
+    "submitting": "Đang báo cáo...",
+    "submit": "Báo cáo",
+    "reasons": {
+      "commercialAd": {
+        "title": "Quảng cáo, quảng bá thương mại",
+        "description": "Quảng bá, bán hàng vì lợi nhuận, lôi kéo đăng ký dịch vụ hoặc trang web khác"
+      },
+      "inappropriate": {
+        "title": "Không phù hợp với chủ đề hoặc dịch vụ",
+        "description": "Nội dung không liên quan đến chủ đề hoặc địa điểm, vô nghĩa, spam hoặc câu view"
+      },
+      "abuse": {
+        "title": "Chửi bới, miệt thị, công kích cá nhân",
+        "description": "Nói xấu, bôi nhọ cá nhân hoặc tổ chức, gây mâu thuẫn giữa sinh viên"
+      },
+      "obscene": {
+        "title": "Nội dung khiêu dâm, không lành mạnh",
+        "description": "Nội dung gợi dục, rủ rê gặp gỡ không lành mạnh, phát tán nội dung quay lén"
+      },
+      "privacyScam": {
+        "title": "Lộ thông tin cá nhân, mạo danh, lừa đảo",
+        "description": "Tiết lộ tên thật, liên hệ, ID mạng xã hội, mạo danh quản trị viên, nghi lừa đảo"
+      },
+      "etc": {
+        "title": "Khác"
+      }
+    }
+  },
+  "prompt": {
+    "question": "Bạn thấy thế nào?",
+    "description": "Hãy để lại cảm nhận thật lòng của sinh viên Myongji nhé!"
+  },
+  "review": {
+    "mine": "Đánh giá của tôi",
+    "options": "Tùy chọn đánh giá",
+    "report": "Báo cáo",
+    "blockAuthor": "Chặn người này",
+    "expandAccessibilityLabel": "Xem toàn bộ đánh giá",
+    "moreEllipsis": "... xem thêm",
+    "collapseAccessibilityLabel": "Thu gọn đánh giá",
+    "collapse": "Thu gọn",
+    "viewCount_one": "{{count}} lượt xem",
+    "viewCount_other": "{{count}} lượt xem",
+    "nicknameFallback": "Biệt danh"
+  },
+  "keywords": {
+    "tasty": "Ngon",
+    "again": "Muốn quay lại",
+    "value": "Đáng tiền",
+    "generous": "Phần ăn nhiều",
+    "fresh": "Nguyên liệu tươi",
+    "not-bad": "Cũng ổn",
+    "neat": "Gọn gàng",
+    "cozy": "Ấm cúng",
+    "open": "Không khí tốt",
+    "premium": "Sang trọng",
+    "focus": "Dễ tập trung",
+    "solo": "Hợp ăn một mình",
+    "kind": "Thân thiện",
+    "clean": "Sạch sẽ",
+    "toilet-clean": "Nhà vệ sinh sạch",
+    "takeout": "Phù hợp đi nhóm",
+    "adult": "Hợp mời người lớn dùng bữa",
+    "none": "Không có từ khóa phù hợp"
+  },
+  "write": {
+    "keywordGroups": {
+      "food": "Món ăn & giá",
+      "mood": "Không khí",
+      "etc": "Khác"
+    },
+    "editFailed": "Không thể sửa đánh giá",
+    "submitFailed": "Không thể đăng đánh giá",
+    "placeNameFallback": "Tên địa điểm",
+    "keywordTitle": "Nơi này thế nào?",
+    "keywordDescription": "Chọn những từ khóa phù hợp nhất. (1-5)",
+    "mediaTitle": "Thêm ảnh/video",
+    "optional": "(Không bắt buộc)",
+    "mediaGuide": "Vui lòng không đăng ảnh có mặt người khác hoặc không liên quan đến địa điểm.",
+    "removeMediaGuide": "Nhấn X trên ảnh muốn bỏ rồi nhấn 'Cập nhật đánh giá' bên dưới để chỉ xóa những ảnh đó.",
+    "removeMediaAccessibilityLabel": "Bỏ ảnh thứ {{position}}",
+    "contentTitle": "Viết đánh giá của bạn",
+    "contentDescription": "Hãy chia sẻ mẹo và cảm nhận dựa trên lần ghé thăm thực tế.",
+    "contentPlaceholder": "Đánh giá có lời lẽ thô tục, vu khống, quảng cáo hoặc xúc phạm\nngười khác có thể khiến tài khoản bị hạn chế sử dụng",
+    "submit": "Đăng đánh giá",
+    "submitting": "Đang đăng...",
+    "edit": "Cập nhật đánh giá",
+    "editing": "Đang cập nhật...",
+    "exitDialogTitle": "Hủy viết đánh giá?"
+  },
+  "media": {
+    "deleteConfirmTitle": "Xóa đánh giá này?",
+    "deleteConfirmDescription": "Đánh giá và ảnh đã xóa không thể khôi phục.",
+    "noImage": "Không có ảnh",
+    "ownReviewActionsAccessibilityLabel": "Sửa hoặc xóa đánh giá của tôi",
+    "placePhotoCaption": "Ảnh của {{placeName}}.",
+    "openContentAccessibilityLabel": "Xem toàn bộ nội dung đánh giá",
+    "video": "Video"
+  },
+  "dismissPhotos": {
+    "placeGone": "Quán này đã đóng cửa",
+    "notThisPlace": "Không phải ảnh của quán này",
+    "title": "Ẩn những ảnh này?",
+    "description": "Chúng tôi sẽ không gợi ý lại. Ảnh trong thư viện ảnh vẫn được giữ nguyên."
+  },
+  "visitedButton": {
+    "findAccessibilityLabel": "Tìm nơi đã đến từ ảnh của tôi",
+    "find": "Tìm nơi đã đến",
+    "finding": "Đang tìm",
+    "hidePinsAccessibilityLabel": "Ẩn ghim nơi đã đến",
+    "showPinsAccessibilityLabel_one": "Hiện {{count}} nơi đã đến trên bản đồ",
+    "showPinsAccessibilityLabel_other": "Hiện {{count}} nơi đã đến trên bản đồ",
+    "label_one": "Đã đến {{count}}",
+    "label_other": "Đã đến {{count}}"
+  },
+  "myPhotos": {
+    "takenHereCount_one": "{{count}} ảnh tôi chụp ở đây",
+    "takenHereCount_other": "{{count}} ảnh tôi chụp ở đây",
+    "onlyMe": "Chỉ mình bạn thấy",
+    "hideAccessibilityLabel": "Ẩn những ảnh này",
+    "writeWithPhotos_one": "Viết đánh giá với {{count}} ảnh",
+    "writeWithPhotos_other": "Viết đánh giá với {{count}} ảnh",
+    "foundByLocation": "Tìm theo vị trí ảnh. Chỉ ảnh bạn đăng trong đánh giá mới hiển thị với người khác.",
+    "viewLargeAccessibilityLabel": "Xem ảnh của tôi cỡ lớn"
+  },
+  "photoPicker": {
+    "selectForReviewAccessibilityLabel": "Chọn ảnh để đăng đánh giá"
+  },
+  "emptyMedia": {
+    "title": "Chưa có ảnh nào",
+    "description": "Thực đơn, món ăn, không khí quán, gì cũng được",
+    "addFirstPhoto": "Đăng ảnh đầu tiên và viết đánh giá",
+    "searchingMine": "Đang tìm ảnh chụp ở đây trong thư viện ảnh",
+    "findMine": "Tìm ảnh chụp ở đây trong thư viện ảnh"
+  },
+  "photoViewer": {
+    "doneAccessibilityLabel_one": "Xong, đã chọn {{count}} ảnh",
+    "doneAccessibilityLabel_other": "Xong, đã chọn {{count}} ảnh",
+    "showPhotoAccessibilityLabel": "Xem ảnh thứ {{position}}",
+    "viewLargeAccessibilityLabel": "Xem ảnh cỡ lớn"
+  },
+  "gallery": {
+    "photoAccessibilityLabel": "Ảnh địa điểm {{position}} / {{total}}"
+  },
+  "photoCount_one": "{{count}} ảnh",
+  "photoCount_other": "{{count}} ảnh",
+  "visitArea": {
+    "title_one": "{{count}} ảnh tôi chụp quanh đây",
+    "title_other": "{{count}} ảnh tôi chụp quanh đây",
+    "description_one": "Chụp tại {{count}} tòa nhà. Chọn tòa nhà để viết đánh giá cho quán trong đó.",
+    "description_other": "Chụp tại {{count}} tòa nhà. Chọn tòa nhà để viết đánh giá cho quán trong đó.",
+    "choosePlace": "Chọn quán"
+  },
+  "visitCandidates": {
+    "notNearbyPhotos": "Ảnh đã chọn không phải ảnh của quán gần đây",
+    "question": "Đó là quán nào?",
+    "sameVisitSection": "Nơi bạn đã đăng ảnh chụp cùng lúc trong đánh giá",
+    "buildingSection_one": "Quán trong tòa nhà này",
+    "buildingSection_other": "Quán trong các tòa nhà này",
+    "nearbySection": "Quán gần đây",
+    "moreNearby": "Xem thêm quán gần đây",
+    "searchPlaceholder": "Không có trong danh sách? Tìm theo tên quán",
+    "clearSearch": "Xóa từ khóa",
+    "noSearchResults": "Không tìm thấy quán. Có thể quán này chưa có trên Thingo"
+  },
+  "visitGroup": {
+    "moveToPhotoAccessibilityLabel": "Di chuyển bản đồ đến nơi chụp ảnh này",
+    "placeAndOthers_one": "{{placeName}} và {{count}} nơi khác",
+    "placeAndOthers_other": "{{placeName}} và {{count}} nơi khác"
+  },
+  "visitPhotos": {
+    "buildingTitle_one": "{{count}} ảnh tôi chụp ở tòa nhà này",
+    "buildingTitle_other": "{{count}} ảnh tôi chụp ở tòa nhà này",
+    "selectedGuide_one": "Đã chọn {{count}} ảnh · Nhấn vào quán bên dưới để viết đánh giá với ảnh này",
+    "selectedGuide_other": "Đã chọn {{count}} ảnh · Nhấn vào quán bên dưới để viết đánh giá với những ảnh này",
+    "selectGuide": "Chọn ảnh muốn đăng rồi nhấn vào quán bên dưới"
+  },
+  "photoSuggestions": {
+    "uploadFailed": "Không thể tải ảnh lên",
+    "maxCountReached_one": "Bạn có thể tải lên tối đa {{count}} ảnh",
+    "maxCountReached_other": "Bạn có thể tải lên tối đa {{count}} ảnh",
+    "permissionDenied": "Quyền truy cập ảnh đang tắt nên không tìm được ảnh của địa điểm này.",
+    "openSettings": "Bật trong Cài đặt",
+    "title": "Ảnh chụp ở đây",
+    "selectMorePhotos": "Chọn thêm ảnh",
+    "tapToAdd": "Nhấn để thêm",
+    "searching": "Đang tìm ảnh {{placeName}} trong thư viện ảnh",
+    "readFailed": "Không thể đọc thư viện ảnh.",
+    "emptyTitle": "Không có ảnh chụp tại địa điểm này",
+    "emptyDescription": "Ảnh trong nhà có thể không có vị trí.\nHãy chọn bằng nút + ở trên.",
+    "inviteTitle": "Bạn muốn tìm ngay ảnh đã chụp ở đây không?",
+    "inviteDescription": "Chúng tôi chỉ chọn ảnh {{placeName}} theo vị trí ảnh.\nThông tin vị trí không rời khỏi điện thoại của bạn.",
+    "inviteButton": "Tìm ảnh",
+    "selectedPhotoAccessibilityLabel": "Ảnh đã chọn thứ {{position}}",
+    "selectPhotoAccessibilityLabel": "Chọn ảnh",
+    "originalLoadFailed": "Không thể tải ảnh gốc. Nếu là ảnh iCloud, vui lòng thử lại sau giây lát."
+  }
+}

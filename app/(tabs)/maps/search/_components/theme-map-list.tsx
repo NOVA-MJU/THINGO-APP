@@ -3,6 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { listItemEnter } from '@/lib/motion';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -12,6 +13,7 @@ const CARD_ASPECT_RATIO = 4;
 
 // 검색 화면 하단의 테마지도. 기획이 바뀌지 않는 한 항상 같은 5개 테마를 보여준다
 export default function ThemeMapList({ onPress }: { onPress: (theme: MapTheme) => void }) {
+  const { t } = useTranslation('maps');
   const {
     data: themes,
     isPending,
@@ -27,7 +29,7 @@ export default function ThemeMapList({ onPress }: { onPress: (theme: MapTheme) =
 
   return (
     <View className="mt-8 gap-3 px-4">
-      <Text className="text-black text-body02">테마지도</Text>
+      <Text className="text-black text-body02">{t('search.themeMaps')}</Text>
       {isPending
         ? Array.from({ length: 5 }).map((_, index) => (
             <Skeleton

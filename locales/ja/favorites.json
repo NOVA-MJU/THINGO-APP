@@ -1,0 +1,48 @@
+{
+  "title": "お気に入り",
+  "sort": {
+    "latest": "新着順",
+    "name": "名前順",
+    "placeAdded": "追加順"
+  },
+  "groupMenu": {
+    "edit": "編集する",
+    "delete": "削除する",
+    "accessibilityLabel": "{{name}}グループのメニュー"
+  },
+  "loadError": "リストを読み込めませんでした",
+  "groupList": {
+    "empty": "お気に入りグループがありません"
+  },
+  "placeList": {
+    "empty": "まだ保存した場所がありません"
+  },
+  "addGroup": "新しいグループを追加",
+  "saving": "保存中...",
+  "busGroup": {
+    "title": "バス",
+    "comingSoon": "準備中の機能です。"
+  },
+  "deleteGroup": {
+    "title": "「{{name}}」グループを削除しますか？",
+    "description": "グループに保存した場所とメモはすべて削除され、\n元に戻せません。",
+    "deleting": "削除中...",
+    "failed": "グループを削除できませんでした"
+  },
+  "removePlaceFailed": "お気に入りを解除できませんでした",
+  "groupEdit": {
+    "editTitle": "グループ名を編集",
+    "nameLabel": "グループ名",
+    "namePlaceholder": "グループ名を入力してください。",
+    "colorLabel": "グループの色",
+    "colorAccessibilityLabel": "グループの色を選択",
+    "updating": "更新中...",
+    "createFailed": "グループを作成できませんでした",
+    "updateFailed": "グループを更新できませんでした"
+  },
+  "saveSheet": {
+    "saveFailed": "お気に入りに保存できませんでした",
+    "memoPlaceholder": "この場所のメモを追加してみましょう",
+    "groupsLoadError": "グループ一覧を読み込めませんでした"
+  }
+}

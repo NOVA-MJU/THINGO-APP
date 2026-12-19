@@ -205,7 +205,7 @@ export function buildingKeyOf(address: string | null | undefined, placeId: numbe
     .trim()
     .replace(/\s*\(.*\)$/, '')
     .replace(/\s*,.*$/, '')
-    .replace(/\s+(지하|지상)?\s*\d+\s*(층|호).*$/, '')
+    .replace(/\s+(지하|지상)?\s*\d+\s*(층|호).*$/, '') // i18n-ignore: 서버 한국어 주소를 다듬는 정규식
     .trim();
   return key || `place:${placeId}`;
 }

@@ -1,0 +1,47 @@
+{
+  "appName": "Thingo",
+  "actions": {
+    "confirm": "确定",
+    "cancel": "取消",
+    "close": "关闭",
+    "done": "完成",
+    "save": "保存",
+    "delete": "删除",
+    "deleteAction": "删除",
+    "edit": "编辑",
+    "editAction": "编辑",
+    "retry": "重试",
+    "more": "更多",
+    "login": "登录",
+    "logout": "退出登录",
+    "back": "返回",
+    "search": "搜索"
+  },
+  "labels": {
+    "all": "全部",
+    "error": "错误",
+    "notification": "提醒",
+    "sortLatest": "最新"
+  },
+  "errors": {
+    "tryAgainLater": "请稍后再试。",
+    "checkConnection": "请检查网络连接后重试。"
+  },
+  "timeAgo": {
+    "minutes_one": "{{count}}分钟前",
+    "minutes_other": "{{count}}分钟前",
+    "hours_one": "{{count}}小时前",
+    "hours_other": "{{count}}小时前",
+    "yesterday": "昨天",
+    "days_one": "{{count}}天前",
+    "days_other": "{{count}}天前"
+  },
+  "count": {
+    "items_one": "{{count}}个",
+    "items_other": "{{count}}个"
+  },
+  "language": {
+    "title": "语言",
+    "description": "选择应用的显示语言。公告标题等学校发布的内容可能会以原文显示。"
+  }
+}

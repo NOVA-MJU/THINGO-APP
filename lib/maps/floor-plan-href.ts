@@ -1,5 +1,6 @@
 import type { MapSearchItem } from '@/api/maps';
 import { getFloorPlan } from '@/assets/map-floors';
+import i18n from '@/lib/i18n';
 import { getMapIconKey } from '@/lib/maps/icons';
 import type { Href } from 'expo-router';
 
@@ -24,7 +25,9 @@ export function getFloorPlanHref(
 export function formatPlaceLocation(location: string | null): string {
   if (!location) return '';
   return location.replace(/\s([BF])(\d+)$/, (_, floor: string, number: string) =>
-    floor === 'B' ? ` 지하 ${number}층` : ` ${number}층`
+    floor === 'B'
+      ? ` ${i18n.t('maps:location.basementFloor', { floor: number })}`
+      : ` ${i18n.t('maps:location.floor', { floor: number })}`
   );
 }
 

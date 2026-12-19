@@ -8,20 +8,39 @@ import { parseUTCDate } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
-const CATEGORIES: { label: string; value: NewsCategory }[] = [
-  { label: '전체', value: null },
-  { label: '보도', value: 'REPORT' },
-  { label: '사회', value: 'SOCIETY' },
-];
+// 주소의 category 파라미터 값(param)과 서버에 보내는 값(value). 전체는 파라미터를 비운다
+const CATEGORIES = [
+  { param: 'ALL', value: null, labelKey: 'newspaper.categories.all' },
+  { param: 'REPORT', value: 'REPORT', labelKey: 'newspaper.categories.report' },
+  { param: 'SOCIETY', value: 'SOCIETY', labelKey: 'newspaper.categories.society' },
+] as const satisfies readonly { param: string; value: NewsCategory; labelKey: string }[];
+
+type CategoryParam = (typeof CATEGORIES)[number]['param'];
+
+// 예전 주소는 category에 한글 이름을 넣었다. 이미 공유된 링크도 같은 분류로 열리게 한다
+// i18n-ignore-start
+const LEGACY_CATEGORY_PARAMS: Record<string, CategoryParam> = {
+  전체: 'ALL',
+  보도: 'REPORT',
+  사회: 'SOCIETY',
+};
+// i18n-ignore-end
+
+function findCategory(param: string | undefined) {
+  const normalizedParam = LEGACY_CATEGORY_PARAMS[param ?? ''] ?? param;
+  return CATEGORIES.find((option) => option.param === normalizedParam) ?? CATEGORIES[0];
+}
 
 export default function NewspaperScreen() {
+  const { t } = useTranslation('home');
   const router = useRouter();
   const { category, page } = useLocalSearchParams<{ category?: string; page?: string }>();
 
-  const selectedCategory = CATEGORIES.find((c) => c.label === category)?.label ?? '전체';
+  const selectedCategory = findCategory(category);
   const currentPage = Number(page ?? '1');
 
   const scrollRef = React.useRef<ScrollView>(null);
@@ -39,7 +58,7 @@ export default function NewspaperScreen() {
   React.useEffect(() => {
     setLoading(true);
     getNews({
-      category: CATEGORIES.find((c) => c.label === selectedCategory)?.value,
+      category: selectedCategory.value,
       page: currentPage - 1,
       size: 5,
     })
@@ -52,7 +71,8 @@ export default function NewspaperScreen() {
   }, [selectedCategory, currentPage]);
 
   const handleCategorySelect = (label: string) => {
-    router.setParams({ category: label, page: '1' });
+    const nextCategory = CATEGORIES.find((option) => t(option.labelKey) === label) ?? CATEGORIES[0];
+    router.setParams({ category: nextCategory.param, page: '1' });
   };
 
   return (
@@ -65,8 +85,8 @@ export default function NewspaperScreen() {
     >
       <View className="pt-4">
         <CategoryFilter
-          categories={CATEGORIES.map((c) => c.label)}
-          selected={selectedCategory}
+          categories={CATEGORIES.map((option) => t(option.labelKey))}
+          selected={t(selectedCategory.labelKey)}
           onSelect={handleCategorySelect}
         />
       </View>
@@ -101,7 +121,7 @@ export default function NewspaperScreen() {
         ))}
         {!loading && articles.length === 0 && (
           <View className="items-center py-16">
-            <Text className="text-grey-30 text-body05">등록된 기사가 없습니다.</Text>
+            <Text className="text-grey-30 text-body05">{t('newspaper.empty')}</Text>
           </View>
         )}
         {loading && (

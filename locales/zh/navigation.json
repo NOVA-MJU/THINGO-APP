@@ -1,0 +1,48 @@
+{
+  "menu": {
+    "myongjiMap": "明知地图",
+    "notices": "通知公告",
+    "academicCalendar": "校历",
+    "meal": "食堂菜单",
+    "newspaper": "明大新闻",
+    "news": "明大新闻视频",
+    "infoBoard": "信息区",
+    "freeBoard": "自由讨论区",
+    "myPage": "我的",
+    "sso": "SSO"
+  },
+  "bottomTabs": {
+    "home": "首页",
+    "map": "地图",
+    "category": "分类",
+    "my": "我的"
+  },
+  "categoriesScreen": {
+    "title": "分类"
+  },
+  "notFound": {
+    "message": "抱歉，找不到你请求的页面。",
+    "goHome": "返回首页"
+  },
+  "footer": {
+    "terms": "Thingo 服务条款",
+    "locationTerms": "位置服务条款",
+    "privacyPolicy": "隐私政策",
+    "contact": "联系我们"
+  },
+  "loginSheet": {
+    "close": "关闭登录窗口",
+    "title": "使用学校账号登录",
+    "description": "首次使用将进入注册，已是会员则直接登录",
+    "checkingGoogleAccount": "正在验证 Google 账号...",
+    "mjuGoogleAccountOnly": "仅可使用明知大学 Google 账号（@mju.ac.kr）",
+    "emailLogin": "使用邮箱登录"
+  },
+  "sidebar": {
+    "loginOrSignup": "登录/注册"
+  },
+  "pagination": {
+    "previous": "上一页",
+    "next": "下一页"
+  }
+}

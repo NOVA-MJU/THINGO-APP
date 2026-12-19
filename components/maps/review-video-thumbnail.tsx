@@ -1,5 +1,6 @@
 import { Text } from '@/components/ui/text';
 import { FilmIcon, PlayIcon } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Image, View } from 'react-native';
 
 type ReviewVideoThumbnailProps = {
@@ -8,7 +9,8 @@ type ReviewVideoThumbnailProps = {
   label?: string;
 };
 
-export function ReviewVideoThumbnail({ thumbnailUrl, label = '영상' }: ReviewVideoThumbnailProps) {
+export function ReviewVideoThumbnail({ thumbnailUrl, label }: ReviewVideoThumbnailProps) {
+  const { t } = useTranslation('reviews');
   return (
     <View className="h-full w-full overflow-hidden bg-[#111217]">
       {thumbnailUrl ? (
@@ -26,7 +28,7 @@ export function ReviewVideoThumbnail({ thumbnailUrl, label = '영상' }: ReviewV
           <FilmIcon size={22} color="#FFFFFF" />
           <View className="mt-1 flex-row items-center gap-1">
             <PlayIcon size={10} color="#FFFFFF" fill="#FFFFFF" />
-            <Text className="text-white text-caption04">{label}</Text>
+            <Text className="text-white text-caption04">{label ?? t('media.video')}</Text>
           </View>
         </View>
       )}

@@ -28,6 +28,7 @@ import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { YoutubeEmbed } from '@/components/youtube-embed';
 import {
   ActivityIndicator,
@@ -41,14 +42,24 @@ import {
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const TABS = ['ALL', '게시판', '공지사항', '학사일정', '명대신문', '명대뉴스'];
-const SECTION_RESULT_MAP: Record<string, keyof SearchResults> = {
-  게시판: 'communities',
-  공지사항: 'notices',
-  학사일정: 'calendars',
-  명대신문: 'newspapers',
-  명대뉴스: 'broadcasts',
-};
+// 탭 id는 검색 결과 키와 같다. 주소(tab 파라미터)에도 이 id가 들어가고 화면에는 TAB_LABEL_KEYS로 번역한 이름을 보여준다
+type SearchTab = 'ALL' | keyof SearchResults;
+const TABS: SearchTab[] = [
+  'ALL',
+  'communities',
+  'notices',
+  'calendars',
+  'newspapers',
+  'broadcasts',
+];
+const TAB_LABEL_KEYS = {
+  ALL: 'tabs.all',
+  communities: 'tabs.communities',
+  notices: 'tabs.notices',
+  calendars: 'tabs.calendars',
+  newspapers: 'tabs.newspapers',
+  broadcasts: 'tabs.broadcasts',
+} as const satisfies Record<SearchTab, string>;
 const MAX_RECENT_SEARCH_COUNT = 10;
 const RECENT_SEARCHES_KEY = 'recent_searches';
 const AUTOCOMPLETE_DEBOUNCE_MS = 250;
@@ -60,16 +71,27 @@ const EMPTY_RESULTS: SearchResults = {
   calendars: [],
 };
 
-const NOTICE_CATEGORY_LABELS: Record<string, string> = {
-  all: '전체',
-  general: '일반',
-  academic: '학사',
-  scholarship: '장학',
-  career: '진로',
-  activity: '학생활동',
-  rule: '학칙개정',
+// 서버 공지 카테고리 값 -> 화면에 보여줄 이름의 번역 키
+type NoticeCategoryLabelKey = `noticeCategories.${
+  | 'all'
+  | 'general'
+  | 'academic'
+  | 'scholarship'
+  | 'career'
+  | 'activity'
+  | 'rule'}`;
+const NOTICE_CATEGORY_LABEL_KEYS: Record<string, NoticeCategoryLabelKey | undefined> = {
+  all: 'noticeCategories.all',
+  general: 'noticeCategories.general',
+  academic: 'noticeCategories.academic',
+  scholarship: 'noticeCategories.scholarship',
+  career: 'noticeCategories.career',
+  activity: 'noticeCategories.activity',
+  rule: 'noticeCategories.rule',
 };
 
+// 학교 글이 한국어라 추천 검색어는 언어와 상관없이 한국어로 검색해야 결과가 나온다
+// i18n-ignore-start
 const SUGGESTED_SEARCHES_BY_MONTH: Record<number, string[]> = {
   1: ['휴학', '복학', '장학금'],
   2: ['휴학', '복학', '장학금'],
@@ -78,6 +100,7 @@ const SUGGESTED_SEARCHES_BY_MONTH: Record<number, string[]> = {
   8: ['휴학', '복학', '장학금'],
   9: ['와이파이', '유고결석계', '수강정정', '등록금', '장학금'],
 };
+// i18n-ignore-end
 
 function useDebouncedValue<T>(value: T, delay: number) {
   const [debouncedValue, setDebouncedValue] = React.useState(value);
@@ -90,12 +113,17 @@ function useDebouncedValue<T>(value: T, delay: number) {
   return debouncedValue;
 }
 
+function isSearchTab(value: string | undefined): value is SearchTab {
+  return TABS.some((searchTab) => searchTab === value);
+}
+
 export default function SearchScreen() {
+  const { t } = useTranslation(['search', 'common']);
   const router = useRouter();
   const { q, tab } = useLocalSearchParams<{ q?: string; tab?: string }>();
 
   const submittedQuery = (q ?? '').trim();
-  const currentTab = tab && TABS.includes(tab) ? tab : TABS[0];
+  const currentTab: SearchTab = isSearchTab(tab) ? tab : TABS[0];
 
   const insets = useSafeAreaInsets();
   const [query, setQuery] = React.useState(submittedQuery);
@@ -103,7 +131,7 @@ export default function SearchScreen() {
   const [popularSearches, setPopularSearches] = React.useState<string[]>([]);
   const [results, setResults] = React.useState<SearchResults>(EMPTY_RESULTS);
   const [isLoading, setIsLoading] = React.useState(false);
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const [hasSearchError, setHasSearchError] = React.useState(false);
   const isRecentSearchesLoaded = React.useRef(false);
 
   const trimmedQuery = query.trim();
@@ -139,7 +167,7 @@ export default function SearchScreen() {
     results.calendars.length > 0;
 
   const availableTabs = TABS.filter(
-    (tab) => tab === 'ALL' || (results[SECTION_RESULT_MAP[tab]]?.length ?? 0) > 0
+    (searchTab) => searchTab === 'ALL' || results[searchTab].length > 0
   );
 
   React.useEffect(() => {
@@ -170,12 +198,12 @@ export default function SearchScreen() {
     if (!submittedQuery) {
       setResults(EMPTY_RESULTS);
       setIsLoading(false);
-      setErrorMessage(null);
+      setHasSearchError(false);
       return;
     }
 
     setIsLoading(true);
-    setErrorMessage(null);
+    setHasSearchError(false);
 
     searchAll(submittedQuery)
       .then((nextResults) => {
@@ -184,7 +212,7 @@ export default function SearchScreen() {
       .catch(() => {
         if (!isActive) return;
         setResults(EMPTY_RESULTS);
-        setErrorMessage('검색 결과를 불러오지 못했습니다.');
+        setHasSearchError(true);
       })
       .finally(() => {
         if (isActive) setIsLoading(false);
@@ -236,29 +264,34 @@ export default function SearchScreen() {
   }
 
   function onNoticeMorePress(): void {
-    router.setParams({ tab: '공지사항' });
+    router.setParams({ tab: 'notices' });
   }
 
   function onCommunityMorePress(): void {
-    router.setParams({ tab: '게시판' });
+    router.setParams({ tab: 'communities' });
   }
 
   function onNewspaperMorePress(): void {
-    router.setParams({ tab: '명대신문' });
+    router.setParams({ tab: 'newspapers' });
   }
 
   function onBroadcastMorePress(): void {
-    router.setParams({ tab: '명대뉴스' });
+    router.setParams({ tab: 'broadcasts' });
   }
 
   function onCalendarMorePress(): void {
-    router.setParams({ tab: '학사일정' });
+    router.setParams({ tab: 'calendars' });
   }
 
-  function shouldShowSection(tabName: string) {
-    const key = SECTION_RESULT_MAP[tabName];
-    const hasItems = key ? results[key].length > 0 : false;
-    return hasItems && (currentTab === 'ALL' || currentTab === tabName);
+  function shouldShowSection(sectionTab: keyof SearchResults) {
+    const hasItems = results[sectionTab].length > 0;
+    return hasItems && (currentTab === 'ALL' || currentTab === sectionTab);
+  }
+
+  // 모르는 카테고리는 서버 값을 그대로 보여준다
+  function getNoticeCategoryLabel(category: string) {
+    const labelKey = NOTICE_CATEGORY_LABEL_KEYS[category];
+    return labelKey ? t(labelKey) : category;
   }
 
   function getSectionItems<T>(items: T[]) {
@@ -291,7 +324,7 @@ export default function SearchScreen() {
           <View className="h-[36px] flex-1 flex-row items-center gap-2 rounded-full bg-grey-02 px-3">
             <SearchIcon className="text-grey-30" />
             <TextInput
-              placeholder="검색어를 입력해 주세요"
+              placeholder={t('placeholder')}
               placeholderTextColor="#cdd0d4"
               multiline={false}
               value={query}
@@ -330,13 +363,13 @@ export default function SearchScreen() {
             {/* 최근 검색어 */}
             <View className="mt-8 gap-2.5">
               <View className="flex-row items-end justify-between px-4">
-                <Text className="text-black text-body02">최근 검색어</Text>
+                <Text className="text-black text-body02">{t('recent.title')}</Text>
                 <TouchableOpacity onPress={() => onClearRecentSearchHistoryPress()}>
-                  <Text className="text-grey-60 text-caption02">전체 삭제</Text>
+                  <Text className="text-grey-60 text-caption02">{t('recent.clearAll')}</Text>
                 </TouchableOpacity>
               </View>
               {recentSearches.length === 0 ? (
-                <Text className="px-4 text-grey-30 text-body05">최근 검색어 내역이 없습니다</Text>
+                <Text className="px-4 text-grey-30 text-body05">{t('recent.empty')}</Text>
               ) : (
                 <ScrollView
                   horizontal
@@ -362,7 +395,7 @@ export default function SearchScreen() {
             {/* 추천 검색어 */}
             {suggestedSearchKeywords.length > 0 && (
               <View className="mt-8 gap-2.5">
-                <Text className="ms-4 text-black text-body02">추천 검색어</Text>
+                <Text className="ms-4 text-black text-body02">{t('suggested.title')}</Text>
                 <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator={false}
@@ -381,7 +414,7 @@ export default function SearchScreen() {
 
             {/* 인기 검색어 */}
             <View className="mt-8 gap-3">
-              <Text className="ms-4 text-black text-body02">인기 검색어</Text>
+              <Text className="ms-4 text-black text-body02">{t('popular.title')}</Text>
               <FlatList
                 data={popularSearches}
                 numColumns={2}
@@ -407,8 +440,8 @@ export default function SearchScreen() {
           <View>
             {!isLoading && (
               <TabBar
-                tabs={availableTabs}
-                currentTab={currentTab}
+                tabs={availableTabs.map((searchTab) => t(TAB_LABEL_KEYS[searchTab]))}
+                currentTab={t(TAB_LABEL_KEYS[currentTab])}
                 onTabPress={(i) => router.setParams({ tab: availableTabs[i] })}
               />
             )}
@@ -482,17 +515,15 @@ export default function SearchScreen() {
             {/* 장소를 찾는 검색이면 공지보다 위치가 답이라 결과 맨 위에 명지도 장소를 먼저 보여준다 */}
             {!isLoading && currentTab === 'ALL' && <PlaceSection query={submittedQuery} />}
 
-            {!isLoading && !!errorMessage && (
-              <Text className="py-10 text-center text-grey-40 text-body05">{errorMessage}</Text>
+            {!isLoading && hasSearchError && (
+              <Text className="py-10 text-center text-grey-40 text-body05">{t('loadError')}</Text>
             )}
 
-            {!isLoading && !errorMessage && !hasResults && (
-              <Text className="py-10 text-center text-grey-40 text-body05">
-                검색 결과가 없습니다.
-              </Text>
+            {!isLoading && !hasSearchError && !hasResults && (
+              <Text className="py-10 text-center text-grey-40 text-body05">{t('noResults')}</Text>
             )}
 
-            {!isLoading && !errorMessage && hasResults && (
+            {!isLoading && !hasSearchError && hasResults && (
               // 탭을 바꿀 때도 결과가 자연스럽게 바뀌도록 탭마다 새로 페이드인한다
               <Animated.View key={currentTab} entering={contentFadeIn}>
                 {/* ai 요약 검색 결과 */}
@@ -500,12 +531,16 @@ export default function SearchScreen() {
                   <>
                     <View className="gap-3.5 px-4 py-5">
                       <Text className="text-black text-body02">
-                        <Text className="text-mju-primary">AI</Text> 요약 검색 결과
+                        <Trans
+                          t={t}
+                          i18nKey="aiSummary.title"
+                          components={{ highlight: <Text className="text-mju-primary" /> }}
+                        />
                       </Text>
                       {aiSummaryQuery.isPending ? (
                         <View className="gap-2">
                           <Text className="text-grey-40 text-caption02">
-                            관련 글을 읽고 요약하고 있어요
+                            {t('aiSummary.loading')}
                           </Text>
                           <Skeleton className="h-3.5 w-full" />
                           <Skeleton className="h-3.5 w-5/6" />
@@ -539,12 +574,14 @@ export default function SearchScreen() {
                         <View className="flex-row items-center justify-between">
                           <Text className="text-grey-40 text-body05">
                             {aiSummaryQuery.isError
-                              ? 'AI 요약을 불러오지 못했어요.'
-                              : '요약할 만한 글을 찾지 못했어요.'}
+                              ? t('aiSummary.loadError')
+                              : t('aiSummary.empty')}
                           </Text>
                           {aiSummaryQuery.isError && (
                             <TouchableOpacity onPress={() => aiSummaryQuery.refetch()}>
-                              <Text className="text-mju-primary text-body05">다시 시도</Text>
+                              <Text className="text-mju-primary text-body05">
+                                {t('common:actions.retry')}
+                              </Text>
                             </TouchableOpacity>
                           )}
                         </View>
@@ -555,10 +592,10 @@ export default function SearchScreen() {
                 )}
 
                 {/* 공지사항 검색 결과*/}
-                {shouldShowSection('공지사항') && (
+                {shouldShowSection('notices') && (
                   <View className="py-5">
                     <View className="flex-row items-center justify-between px-4">
-                      <Text className="text-black text-body02">공지사항</Text>
+                      <Text className="text-black text-body02">{t('tabs.notices')}</Text>
                       <TouchableOpacity onPress={() => onNoticeMorePress()}>
                         <ArrowRightIcon size={20} className="text-grey-60" />
                       </TouchableOpacity>
@@ -567,7 +604,7 @@ export default function SearchScreen() {
                       <TouchableOpacity key={item.id} onPress={() => openLink(item.url)}>
                         <View className="gap-[3px] border-b border-grey-02 px-4 py-2.5">
                           <Text className="text-blue-15 text-caption01">
-                            {NOTICE_CATEGORY_LABELS[item.category] ?? item.category}
+                            {getNoticeCategoryLabel(item.category)}
                           </Text>
                           <Text className="text-black text-body05" numberOfLines={2}>
                             {item.title}
@@ -582,10 +619,10 @@ export default function SearchScreen() {
                 )}
 
                 {/* 커뮤니티 검색 결과*/}
-                {shouldShowSection('게시판') && (
+                {shouldShowSection('communities') && (
                   <View className="py-5">
                     <View className="flex-row items-center justify-between px-4">
-                      <Text className="text-black text-body02">커뮤니티</Text>
+                      <Text className="text-black text-body02">{t('sections.community')}</Text>
                       <TouchableOpacity onPress={() => onCommunityMorePress()}>
                         <ArrowRightIcon size={20} className="text-grey-60" />
                       </TouchableOpacity>
@@ -621,10 +658,10 @@ export default function SearchScreen() {
                 )}
 
                 {/* 학사일정 검색 결과*/}
-                {shouldShowSection('학사일정') && (
+                {shouldShowSection('calendars') && (
                   <View className="py-5">
                     <View className="flex-row items-center justify-between px-4">
-                      <Text className="text-black text-body02">학사일정</Text>
+                      <Text className="text-black text-body02">{t('tabs.calendars')}</Text>
                       <TouchableOpacity onPress={() => onCalendarMorePress()}>
                         <ArrowRightIcon size={20} className="text-grey-60" />
                       </TouchableOpacity>
@@ -643,10 +680,10 @@ export default function SearchScreen() {
                 )}
 
                 {/* 명대신문 검색 결과*/}
-                {shouldShowSection('명대신문') && (
+                {shouldShowSection('newspapers') && (
                   <View className="py-5">
                     <View className="flex-row items-center justify-between px-4">
-                      <Text className="text-black text-body02">명대신문</Text>
+                      <Text className="text-black text-body02">{t('tabs.newspapers')}</Text>
                       <TouchableOpacity onPress={() => onNewspaperMorePress()}>
                         <ArrowRightIcon size={20} className="text-grey-60" />
                       </TouchableOpacity>
@@ -689,10 +726,10 @@ export default function SearchScreen() {
                 )}
 
                 {/* 명대뉴스 검색 결과*/}
-                {shouldShowSection('명대뉴스') && (
+                {shouldShowSection('broadcasts') && (
                   <View className="py-5">
                     <View className="flex-row items-center justify-between px-4">
-                      <Text className="text-black text-body02">명대뉴스</Text>
+                      <Text className="text-black text-body02">{t('tabs.broadcasts')}</Text>
                       <TouchableOpacity onPress={() => onBroadcastMorePress()}>
                         <ArrowRightIcon size={20} className="text-grey-60" />
                       </TouchableOpacity>
@@ -743,6 +780,8 @@ function AutocompleteList({
   isError: boolean;
   onPress: (keyword: string) => void;
 }) {
+  const { t } = useTranslation('search');
+
   if (isPending) {
     return (
       <View className="items-center py-8">
@@ -753,13 +792,15 @@ function AutocompleteList({
 
   if (isError) {
     return (
-      <Text className="px-4 py-6 text-grey-40 text-body05">검색어 제안을 불러올 수 없습니다.</Text>
+      <Text className="px-4 py-6 text-grey-40 text-body05">{t('autocomplete.loadError')}</Text>
     );
   }
 
   if (suggestions.length === 0) {
     return (
-      <Text className="px-4 py-6 text-grey-40 text-body05">{query}에 대한 제안이 없습니다.</Text>
+      <Text className="px-4 py-6 text-grey-40 text-body05">
+        {t('autocomplete.empty', { query })}
+      </Text>
     );
   }
 
