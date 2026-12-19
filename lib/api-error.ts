@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { isAxiosError } from 'axios';
 
 type ApiErrorBody = {
@@ -8,7 +9,7 @@ type ApiErrorBody = {
 export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (!isAxiosError<ApiErrorBody>(error)) return fallback;
   // 응답 자체를 못 받은 경우는 서버 오류가 아니라 연결 문제라 사용자가 할 수 있는 일을 알려 준다
-  if (!error.response) return '인터넷 연결을 확인한 뒤 다시 시도해주세요';
+  if (!error.response) return i18n.t('errors.checkConnection');
   return error.response.data?.message?.replace(/^\[[^\]]+\]\s*/, '') || fallback;
 }
 

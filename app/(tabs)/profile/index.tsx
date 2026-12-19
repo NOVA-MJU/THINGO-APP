@@ -13,6 +13,7 @@ import { useCallback, useState } from 'react';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import GuestProfileCard from './_components/guest-profile-card';
+import LanguageSection from './_components/language-section';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
 const TERMS_URL = 'https://verbena-ixia-597.notion.site/Thingo-33e22ef5d21e80b08328edd8519b0b4e';
@@ -155,6 +156,9 @@ export default function ProfileScreen() {
               <ArrowRightIcon size={20} className="text-grey-30" />
             </TouchableOpacity>
           </View>
+
+          {/* 언어 */}
+          <LanguageSection />
 
           {/* 정보 */}
           <Text className="mt-4 text-grey-80 text-title03">정보</Text>

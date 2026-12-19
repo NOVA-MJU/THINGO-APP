@@ -1,7 +1,10 @@
 import '@/global.css';
 
+import '@/lib/i18n';
+
 import { AuthProvider } from '@/context/auth-context';
 import { LoginRequiredModalProvider } from '@/context/login-required-modal-context';
+import { restoreAppLanguage } from '@/lib/i18n/app-language';
 import { subscribeToNotificationTaps } from '@/lib/push-notifications';
 import { NAV_THEME } from '@/lib/theme';
 import { ThemeProvider } from '@react-navigation/native';
@@ -47,7 +50,14 @@ export default function RootLayout() {
   const pathname = usePathname();
   const canonicalUrl = `${siteUrl}${pathname === '/' ? '' : pathname}`;
   const [fontsLoaded, fontError] = useFonts(nativeFonts);
-  const isReady = Platform.OS === 'web' || fontsLoaded || !!fontError;
+  const [isLanguageRestored, setIsLanguageRestored] = React.useState(false);
+  // 앱은 저장된 언어를 불러올 때까지 스플래시를 유지해 한국어가 잠깐 보였다 바뀌지 않게 한다.
+  // 웹은 정적 HTML을 한국어로 먼저 그리고(검색 색인) 불러온 뒤 바꾼다
+  const isReady = Platform.OS === 'web' || ((fontsLoaded || !!fontError) && isLanguageRestored);
+
+  React.useEffect(() => {
+    void restoreAppLanguage().finally(() => setIsLanguageRestored(true));
+  }, []);
 
   React.useEffect(() => {
     if (Platform.OS !== 'web' && isReady) {

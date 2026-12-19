@@ -1,0 +1,47 @@
+{
+  "appName": "Thingo",
+  "actions": {
+    "confirm": "OK",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "done": "Xong",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "deleteAction": "Xóa",
+    "edit": "Sửa",
+    "editAction": "Chỉnh sửa",
+    "retry": "Thử lại",
+    "more": "Xem thêm",
+    "login": "Đăng nhập",
+    "logout": "Đăng xuất",
+    "back": "Quay lại",
+    "search": "Tìm kiếm"
+  },
+  "labels": {
+    "all": "Tất cả",
+    "error": "Lỗi",
+    "notification": "Thông báo",
+    "sortLatest": "Mới nhất"
+  },
+  "errors": {
+    "tryAgainLater": "Vui lòng thử lại sau giây lát.",
+    "checkConnection": "Vui lòng kiểm tra kết nối Internet rồi thử lại."
+  },
+  "timeAgo": {
+    "minutes_one": "{{count}} phút trước",
+    "minutes_other": "{{count}} phút trước",
+    "hours_one": "{{count}} giờ trước",
+    "hours_other": "{{count}} giờ trước",
+    "yesterday": "Hôm qua",
+    "days_one": "{{count}} ngày trước",
+    "days_other": "{{count}} ngày trước"
+  },
+  "count": {
+    "items_one": "{{count}}",
+    "items_other": "{{count}}"
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "description": "Chọn ngôn ngữ hiển thị của ứng dụng. Nội dung do trường đăng, như tiêu đề thông báo, có thể hiển thị bằng ngôn ngữ gốc."
+  }
+}

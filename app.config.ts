@@ -23,7 +23,15 @@ const config: ExpoConfig = {
   // EAS 프로젝트 소유 Expo 계정. 빌드·서명 인증서가 이 계정의 프로젝트(extra.eas.projectId)에 묶인다
   owner: 'thingo_mju',
   version: '1.0.15',
-  locales: { ko: './locales/ko.json' },
+  // iOS 권한 안내 문구를 언어별로 둔다 (Expo가 <언어>.lproj/InfoPlist.strings로 만든다). 화면 글자 번역은 locales/<언어>/*.json
+  // ko가 비어 있으면 Expo가 뒤 언어 파일을 만들지 않고 멈춰서 ko에도 같은 문구를 둔다. 중국어는 iOS 간체 폴더 이름(zh-Hans)을 쓴다
+  locales: {
+    ko: './locales/native/ko.json',
+    en: './locales/native/en.json',
+    ja: './locales/native/ja.json',
+    'zh-Hans': './locales/native/zh-Hans.json',
+    vi: './locales/native/vi.json',
+  },
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'thingo-app',
@@ -40,7 +48,8 @@ const config: ExpoConfig = {
     googleServicesFile: './GoogleService-Info.plist',
     infoPlist: {
       CFBundleDevelopmentRegion: 'ko',
-      CFBundleLocalizations: ['ko'],
+      // 앱 안 언어 선택과 같은 언어 목록. 여기 있어야 iOS가 기기 언어에 맞는 권한 안내 문구와 시스템 버튼 글자를 쓴다
+      CFBundleLocalizations: ['ko', 'en', 'ja', 'zh-Hans', 'vi'],
       // HTTPS 같은 표준 암호화만 쓴다. 비워 두면 빌드 때마다 묻고, 답을 app.config.ts(동적 설정)에 쓰지 못해 빌드가 실패한다
       ITSAppUsesNonExemptEncryption: false,
     },

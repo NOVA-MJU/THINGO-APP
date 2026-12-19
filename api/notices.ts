@@ -1,3 +1,4 @@
+import { getCurrentLanguage } from '@/lib/i18n/app-language';
 import { client } from './client';
 
 export type NoticeCategory =
@@ -68,9 +69,11 @@ type HotNoticesResponse = {
   timestamp: string;
 };
 
-// 공지사항 목록 조회
+// 공지사항 목록 조회. lang은 서버가 공지 제목을 그 언어로 번역해 줄 때 쓴다 (모르는 파라미터는 서버가 무시한다)
 export async function getNotices(params: NoticesParams): Promise<NoticesResponse> {
-  const { data } = await client.get<NoticesResponse>('/notices', { params });
+  const { data } = await client.get<NoticesResponse>('/notices', {
+    params: { ...params, lang: getCurrentLanguage() },
+  });
   return data;
 }
 
@@ -79,6 +82,8 @@ export async function getHotNotices(params?: {
   page?: number;
   size?: number;
 }): Promise<HotNotice[]> {
-  const { data } = await client.get<HotNoticesResponse>('/notices/hot', { params });
+  const { data } = await client.get<HotNoticesResponse>('/notices/hot', {
+    params: { ...params, lang: getCurrentLanguage() },
+  });
   return data.data;
 }

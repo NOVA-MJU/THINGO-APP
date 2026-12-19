@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Thingo needs access to your photo library to suggest photos you took at a place when you write a review, and to upload photos to your profile, posts and reviews.",
+    "NSLocationWhenInUseUsageDescription": "Thingo needs your location to show campus facilities near you.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Thingo needs your location to show campus facilities near you.",
+    "NSLocationAlwaysUsageDescription": "Thingo needs your location to show campus facilities near you."
+  }
+}
