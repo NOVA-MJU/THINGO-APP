@@ -6,6 +6,7 @@ import { useAuth } from '@/context/auth-context';
 import { useGoogleLogin } from '@/hooks/useGoogleLogin';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmailLoginForm from './_components/email-login-form';
@@ -14,6 +15,7 @@ export default function LoginScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setUser } = useAuth();
+  const { t } = useTranslation('auth');
   // 마이페이지나 로그인 시트의 '이메일 계정으로 로그인'으로 들어오면(email=1) 이메일 로그인을 펼쳐 둔다.
   // 구글 클라이언트 ID가 없는 빌드는 구글 버튼이 숨겨지므로 이메일 로그인을 바로 보여 준다
   const { email } = useLocalSearchParams<{ email?: string }>();
@@ -43,10 +45,8 @@ export default function LoginScreen() {
     >
       <View className="w-full max-w-[400px] flex-1 justify-center self-center px-5 py-8">
         <ThingoLogoLarge width={100} height={38} />
-        <Text className="mt-5 text-black text-heading02">학교 계정으로{'\n'}바로 시작하세요</Text>
-        <Text className="mt-2 text-grey-60 text-body06">
-          처음이면 가입으로, 이미 회원이면 로그인으로 이어져요.
-        </Text>
+        <Text className="mt-5 text-black text-heading02">{t('login.headline')}</Text>
+        <Text className="mt-2 text-grey-60 text-body06">{t('login.subtitle')}</Text>
 
         {isGoogleSignInAvailable && (
           <View className="mt-7">
@@ -56,15 +56,15 @@ export default function LoginScreen() {
             />
             <Text className="mt-2 text-center text-grey-40 text-caption02">
               {googleLoginMutation.isPending
-                ? '구글 계정을 확인하고 있어요...'
-                : '명지대 구글 계정(@mju.ac.kr)만 이용할 수 있어요'}
+                ? t('login.checkingGoogleAccount')
+                : t('login.schoolGoogleAccountOnly')}
             </Text>
             <TouchableOpacity
               className="mt-2 h-10 items-center justify-center"
               onPress={() => setShowEmailForm((shown) => !shown)}
             >
               <Text className="text-grey-40 underline text-caption02">
-                {showEmailForm ? '이메일 로그인 닫기' : '이메일 계정으로 로그인'}
+                {showEmailForm ? t('login.closeEmailLogin') : t('login.openEmailLogin')}
               </Text>
             </TouchableOpacity>
           </View>

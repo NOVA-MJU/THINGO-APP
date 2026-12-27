@@ -3,13 +3,15 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { RotateCcw } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-export const ALARM_CATEGORIES: { value: AlarmCategory; label: string }[] = [
-  { value: 'NOTICE', label: '공지사항' },
-  { value: 'MJU_CALENDAR', label: '학사일정' },
-  { value: 'COMMUNITY', label: '게시판' },
-  { value: 'CAFETERIA', label: '학식' },
+// 화면 이름은 profile 번역 파일의 keywordAlarms.category.options.<값>에 있다
+export const ALARM_CATEGORIES: AlarmCategory[] = [
+  'NOTICE',
+  'MJU_CALENDAR',
+  'COMMUNITY',
+  'CAFETERIA',
 ];
 
 type CategorySelectorProps = {
@@ -25,6 +27,7 @@ export default function CategorySelector({
   onReset,
   variant = 'default',
 }: CategorySelectorProps) {
+  const { t } = useTranslation('profile');
   const sheetVariant = variant === 'sheet';
 
   function toggle(category: AlarmCategory) {
@@ -41,19 +44,21 @@ export default function CategorySelector({
             sheetVariant ? 'font-semibold text-grey-80 text-body02' : 'text-grey-80 text-body04'
           }
         >
-          카테고리
+          {t('keywordAlarms.category.label')}
         </Text>
         <Text
           className={sheetVariant ? 'text-grey-40 text-caption05' : 'text-grey-40 text-caption02'}
         >
-          {sheetVariant ? '(1개 이상 선택)' : '1개 이상 선택'}
+          {sheetVariant
+            ? t('keywordAlarms.category.selectAtLeastOneParenthesized')
+            : t('keywordAlarms.category.selectAtLeastOne')}
         </Text>
       </View>
       <View className={cn('flex-row flex-wrap gap-2', sheetVariant ? 'mt-2.5' : 'mt-2')}>
         {onReset && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="카테고리 선택 리셋"
+            accessibilityLabel={t('keywordAlarms.category.resetAccessibility')}
             onPress={onReset}
             className={cn(
               'items-center justify-center rounded-full active:opacity-70',
@@ -64,13 +69,13 @@ export default function CategorySelector({
           </Pressable>
         )}
         {ALARM_CATEGORIES.map((category) => {
-          const selected = value.includes(category.value);
+          const selected = value.includes(category);
           return (
             <Pressable
-              key={category.value}
+              key={category}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: selected }}
-              onPress={() => toggle(category.value)}
+              onPress={() => toggle(category)}
               className={cn(
                 'justify-center rounded-full border active:opacity-70',
                 'h-[30px] px-3',
@@ -78,7 +83,7 @@ export default function CategorySelector({
               )}
             >
               <Text className={cn('text-body05', selected ? 'text-blue-35' : 'text-grey-40')}>
-                {category.label}
+                {t(`keywordAlarms.category.options.${category}`)}
               </Text>
             </Pressable>
           );

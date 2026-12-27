@@ -1,0 +1,52 @@
+{
+  "placeholder": "请输入搜索词",
+  "recent": {
+    "title": "最近搜索",
+    "clearAll": "全部删除",
+    "empty": "暂无最近搜索记录"
+  },
+  "suggested": {
+    "title": "推荐搜索"
+  },
+  "popular": {
+    "title": "热门搜索"
+  },
+  "tabs": {
+    "all": "ALL",
+    "communities": "论坛",
+    "notices": "通知公告",
+    "calendars": "校历",
+    "newspapers": "明大新闻",
+    "broadcasts": "明大资讯"
+  },
+  "sections": {
+    "community": "社区"
+  },
+  "noticeCategories": {
+    "all": "全部",
+    "general": "一般",
+    "academic": "教务",
+    "scholarship": "奖学金",
+    "career": "就业",
+    "activity": "学生活动",
+    "rule": "校规修订"
+  },
+  "loadError": "无法加载搜索结果。",
+  "noResults": "没有搜索结果。",
+  "aiSummary": {
+    "title": "<highlight>AI</highlight> 摘要搜索结果",
+    "loading": "正在阅读相关内容并生成摘要",
+    "loadError": "无法加载 AI 摘要。",
+    "empty": "没有找到可以摘要的内容。",
+    "collapse": "收起"
+  },
+  "autocomplete": {
+    "loadError": "无法加载搜索建议。",
+    "empty": "没有关于“{{query}}”的建议。"
+  },
+  "places": {
+    "title": "明知地图地点",
+    "floorPlan": "楼层平面图",
+    "viewOnMap": "在地图上查看"
+  }
+}

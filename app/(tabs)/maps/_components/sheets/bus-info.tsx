@@ -5,6 +5,7 @@ import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, TouchableOpacity, View } from 'react-native';
 import { BusIcon, FavoriteIcon } from '@/components/icons/map';
 import { XIcon } from '@/components/icons';
@@ -14,30 +15,60 @@ interface Props {
   onClose?: () => void;
 }
 
-const CONGESTION_STYLE: Record<string, { containerClassName: string; textClassName: string }> = {
-  여유: { containerClassName: 'bg-blue-05', textClassName: 'text-blue-35' },
-  보통: { containerClassName: 'bg-[#EDAE26]/20', textClassName: 'text-[#EDAE26]' },
-  혼잡: { containerClassName: 'bg-[#F45353]/20', textClassName: 'text-error' },
-  매우혼잡: { containerClassName: 'bg-[#F45353]/20', textClassName: 'text-error' },
+type CongestionLabelKey =
+  | 'bus.congestion.relaxed'
+  | 'bus.congestion.normal'
+  | 'bus.congestion.crowded'
+  | 'bus.congestion.veryCrowded';
+
+// 키는 서버가 보내는 혼잡도 값이라 그대로 두고, 화면 글자는 labelKey로 번역한다
+const CONGESTION_STYLE: Record<
+  string,
+  { containerClassName: string; textClassName: string; labelKey: CongestionLabelKey }
+> = {
+  // i18n-ignore-start: 서버 혼잡도 값
+  여유: {
+    containerClassName: 'bg-blue-05',
+    textClassName: 'text-blue-35',
+    labelKey: 'bus.congestion.relaxed',
+  },
+  보통: {
+    containerClassName: 'bg-[#EDAE26]/20',
+    textClassName: 'text-[#EDAE26]',
+    labelKey: 'bus.congestion.normal',
+  },
+  혼잡: {
+    containerClassName: 'bg-[#F45353]/20',
+    textClassName: 'text-error',
+    labelKey: 'bus.congestion.crowded',
+  },
+  매우혼잡: {
+    containerClassName: 'bg-[#F45353]/20',
+    textClassName: 'text-error',
+    labelKey: 'bus.congestion.veryCrowded',
+  },
+  // i18n-ignore-end
 };
 
 // "8분 36초", "3분", "30초" → 초 단위 숫자. "곧 도착"은 null
+// i18n-ignore-start: 서버가 보내는 남은 시간 글자를 읽는다
 function parseRemainingSeconds(time: string): number | null {
   if (time === '곧 도착') return null;
   const m = time.match(/(\d+)분/);
   const s = time.match(/(\d+)초/);
+  // i18n-ignore-end
   if (!m && !s) return null;
   return (m ? parseInt(m[1], 10) * 60 : 0) + (s ? parseInt(s[1], 10) : 0);
 }
 
-function formatSeconds(total: number): string {
-  if (total <= 0) return '곧 도착';
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return m === 0 ? `${s}초` : `${m}분 ${s}초`;
+// 서버 stationCount는 "2정류장" 형식이라 숫자만 꺼내 화면 언어로 다시 쓴다
+function parseStationCount(stationCount: string): number | null {
+  const matched = stationCount.match(/\d+/);
+  return matched ? Number(matched[0]) : null;
 }
 
 export default function BusInfoSheet({ station, onClose }: Props) {
+  const { t } = useTranslation('maps');
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
   const queryClient = useQueryClient();
@@ -72,6 +103,19 @@ export default function BusInfoSheet({ station, onClose }: Props) {
     return () => clearInterval(timer);
   }, []);
 
+  function formatSeconds(totalSeconds: number): string {
+    if (totalSeconds <= 0) return t('bus.arrivingSoon');
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    if (minutes === 0) return t('bus.seconds', { seconds });
+    return t('bus.minutesSeconds', { minutes, seconds });
+  }
+
+  function formatStationCount(stationCount: string): string {
+    const count = parseStationCount(stationCount);
+    return count === null ? stationCount : t('bus.stopsAway', { count });
+  }
+
   function handleFavoritePress(routeName: string) {
     if (!user) {
       showLoginRequiredModal();
@@ -91,7 +135,7 @@ export default function BusInfoSheet({ station, onClose }: Props) {
   if (isError || !data) {
     return (
       <View className="items-center py-8">
-        <Text className="text-grey-40 text-body05">버스 정보를 불러올 수 없습니다.</Text>
+        <Text className="text-grey-40 text-body05">{t('bus.loadError')}</Text>
       </View>
     );
   }
@@ -123,17 +167,21 @@ export default function BusInfoSheet({ station, onClose }: Props) {
                 <BusIcon size={24} className="text-blue-20" />
                 <View>
                   <Text className="text-black text-body02">{bus.routeName}</Text>
-                  <Text className="text-grey-30 text-caption04">막차 {bus.lastBusTime}</Text>
+                  <Text className="text-grey-30 text-caption04">
+                    {t('bus.lastBus', { time: bus.lastBusTime })}
+                  </Text>
                 </View>
 
                 <View className="ml-auto items-end gap-0.5">
                   {bus.arrivals.length === 0 ? (
-                    <Text className="text-grey-40 text-caption01">도착 예정 정보 없음</Text>
+                    <Text className="text-grey-40 text-caption01">{t('bus.noArrivals')}</Text>
                   ) : (
                     bus.arrivals.map((arrival, j) => {
                       const parsed = parseRemainingSeconds(arrival.remainingTime);
                       const displayTime =
-                        parsed === null ? '곧 도착' : formatSeconds(parsed - elapsedSeconds);
+                        parsed === null
+                          ? t('bus.arrivingSoon')
+                          : formatSeconds(parsed - elapsedSeconds);
                       const congestionStyle = arrival.congestion
                         ? CONGESTION_STYLE[arrival.congestion]
                         : null;
@@ -143,13 +191,13 @@ export default function BusInfoSheet({ station, onClose }: Props) {
                           <Text className="text-blue-35 text-caption01">{displayTime}</Text>
                           {arrival.stationCount && (
                             <Text className="text-grey-30 text-caption02">
-                              {arrival.stationCount} 전
+                              {formatStationCount(arrival.stationCount)}
                             </Text>
                           )}
                           {congestionStyle && (
                             <View className={`rounded px-1 ${congestionStyle.containerClassName}`}>
                               <Text className={`text-caption05 ${congestionStyle.textClassName}`}>
-                                {arrival.congestion}
+                                {t(congestionStyle.labelKey)}
                               </Text>
                             </View>
                           )}

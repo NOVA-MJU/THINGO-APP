@@ -8,11 +8,13 @@ import { parseUTCDate } from '@/lib/utils';
 import { format } from 'date-fns';
 import { router } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function MyPostsScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation('profile');
   const scrollRef = React.useRef<ScrollView>(null);
   const [posts, setPosts] = React.useState<MyPost[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -39,7 +41,7 @@ export default function MyPostsScreen() {
   return (
     <View className="flex-1">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="내가 작성한 게시물" />
+        <AppHeader title={t('myPosts.title')} />
       </View>
       <ScrollView
         ref={scrollRef}
@@ -48,8 +50,10 @@ export default function MyPostsScreen() {
       >
         <View className="flex-1">
           <View className="px-4 py-5">
-            <Text className="text-black text-title01">내가 작성한 게시물</Text>
-            <Text className="mt-1 text-grey-40 text-body05">총 {totalElements}개</Text>
+            <Text className="text-black text-title01">{t('myPosts.title')}</Text>
+            <Text className="mt-1 text-grey-40 text-body05">
+              {t('list.totalCount', { count: totalElements })}
+            </Text>
           </View>
 
           <View className="relative flex-1">
@@ -59,7 +63,7 @@ export default function MyPostsScreen() {
               </View>
             ) : posts.length === 0 ? (
               <View className="flex-1 items-center justify-center py-20">
-                <Text className="text-black text-body05">작성한 게시물이 없습니다.</Text>
+                <Text className="text-black text-body05">{t('myPosts.empty')}</Text>
               </View>
             ) : (
               <>

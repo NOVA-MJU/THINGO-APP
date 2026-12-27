@@ -1,5 +1,6 @@
 import { type UploadDomain, uploadFile, uploadImage } from '@/api/upload';
 import { compressImageToJpeg } from '@/lib/compress-image';
+import i18n from '@/lib/i18n';
 import * as ImagePicker from 'expo-image-picker';
 import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
@@ -84,7 +85,7 @@ export function useImageUpload(domain: UploadDomain) {
       return cdnUrl;
     } catch (err) {
       const message =
-        err instanceof Error ? getUploadErrorMessage(err) : '이미지 업로드에 실패했습니다.';
+        err instanceof Error ? getUploadErrorMessage(err) : i18n.t('profile:upload.imageFailed');
       setState({ isLoading: false, imageUrl: null, error: message });
       return null;
     } finally {
@@ -139,7 +140,7 @@ export function useMediaUpload(domain: UploadDomain) {
       return { url: cdnUrl, type: 'image', libraryPhotoId: asset.assetId };
     } catch (err) {
       const message =
-        err instanceof Error ? getUploadErrorMessage(err) : '사진/영상 업로드에 실패했습니다.';
+        err instanceof Error ? getUploadErrorMessage(err) : i18n.t('profile:upload.mediaFailed');
       setState({ isLoading: false, url: null, error: message });
       return null;
     } finally {
@@ -159,7 +160,7 @@ function validatePickedMedia(
   const fileSize = asset.fileSize ?? asset.file?.size;
   if (fileSize && fileSize > MAX_VIDEO_UPLOAD_BYTES) {
     throw new Error(
-      `영상 용량은 최대 ${formatFileSize(MAX_VIDEO_UPLOAD_BYTES)}까지 업로드할 수 있습니다. 더 짧거나 용량이 작은 영상으로 다시 시도해주세요.`
+      i18n.t('profile:upload.videoTooLarge', { maxSize: formatFileSize(MAX_VIDEO_UPLOAD_BYTES) })
     );
   }
 }
@@ -293,11 +294,11 @@ function isImagePickerFileWriteError(error: unknown) {
 
 function getUploadErrorMessage(error: Error) {
   if (isImagePickerFileWriteError(error)) {
-    return '파일을 불러오지 못했습니다. 다른 파일을 선택하거나 앱을 다시 실행한 뒤 다시 시도해주세요.';
+    return i18n.t('profile:upload.fileLoadFailed');
   }
 
   if (error.message === 'Failed to fetch') {
-    return '업로드 요청에 실패했습니다. 파일 용량을 줄이거나 네트워크 상태를 확인해주세요.';
+    return i18n.t('profile:upload.requestFailed');
   }
 
   return error.message;

@@ -42,6 +42,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BuildingDetailSheet from './_components/sheets/sheet-building-detail';
 import BuildingListSheet from './_components/sheets/sheet-building-list';
@@ -132,14 +133,17 @@ const MAP_CONTROL_SHADOW = {
 // 지도 라벨에만 쓰는 짧은 건물 이름. 방목학술정보관은 국제관과 50m 거리라 긴 이름 라벨이 늘 겹쳐 숨겨졌고,
 // 그 자리에 네이버 기본 글자("도서관 방목학술정보관")만 보였다. 학생들이 부르는 이름으로 줄여 라벨이 보이게 한다
 // (라벨이 덮는 네이버 기본 글자는 isHideCollidedSymbols로 숨는다). 시트·검색은 원래 이름을 쓴다
-const BUILDING_LABEL_SHORT_NAMES: Record<string, string> = { 방목학술정보관: '도서관' };
+// 키는 서버 건물 이름이고 값은 화면 언어로 바꿀 번역 키다
+const BUILDING_LABEL_SHORT_NAMES: Record<string, 'buildingLabel.library'> = {
+  방목학술정보관: 'buildingLabel.library', // i18n-ignore: 서버 건물 이름과 비교
+};
 
 // 웹 뒤로가기로 시트를 닫기 위해 쌓는 기록(history.state)의 표시
 const SHEET_HISTORY_GUARD = '__thingoMapSheet';
 const BASE_LAYER_KEY = '__base__';
-const PAGE_TITLE = '명지대 캠퍼스 명지도 | 띵고 Thingo';
+const PAGE_TITLE = '명지대 캠퍼스 명지도 | 띵고 Thingo'; // i18n-ignore: 웹 SEO
 const PAGE_DESCRIPTION =
-  '명지대 캠퍼스를 내 손 안에. 강의실 찾아 헤매는 건 끝, 건물과 층별 안내도를 명지도에서 찾아보세요!';
+  '명지대 캠퍼스를 내 손 안에. 강의실 찾아 헤매는 건 끝, 건물과 층별 안내도를 명지도에서 찾아보세요!'; // i18n-ignore: 웹 SEO
 
 // base(건물 목록) 시트 위에 쌓이는 스택 레이어. 마운트 상태를 유지한 채 index 0으로 접혔다가 복귀하므로
 // (places 목록의) 스크롤 위치·페이지네이션이 자동으로 보존된다.
@@ -219,6 +223,7 @@ function MapQuickTooltip({
 }
 
 function MapQuickTooltips({ opacity }: { opacity: Animated.Value }) {
+  const { t } = useTranslation(['maps', 'common']);
   return (
     <Animated.View
       needsOffscreenAlphaCompositing
@@ -229,10 +234,10 @@ function MapQuickTooltips({ opacity }: { opacity: Animated.Value }) {
     >
       <View style={{ position: 'relative', height: 45 }}>
         <MapQuickTooltip left={20} width={146} arrowLeft={125}>
-          뭐 먹을지 고민이라면?{'\n'}명월 Pick 맛집을 확인해보세요!
+          {t('quickTooltip.food')}
         </MapQuickTooltip>
         <MapQuickTooltip left={185} width={134} arrowLeft={115}>
-          공강 때 도서관 말고{'\n'}편하게 쉴 곳을 찾으시나요?
+          {t('quickTooltip.rest')}
         </MapQuickTooltip>
       </View>
     </Animated.View>
@@ -245,6 +250,7 @@ function roundCoordinate(value: number) {
 }
 
 export default function MapsScreen() {
+  const { t } = useTranslation(['maps', 'common']);
   const router = useRouter();
   const { exactMatch, expanded, placeId, buildingId, theme } = useLocalSearchParams<{
     exactMatch?: string;
@@ -988,9 +994,11 @@ export default function MapsScreen() {
         id: String(building.id),
         latitude: building.latitude,
         longitude: building.longitude,
-        name: BUILDING_LABEL_SHORT_NAMES[building.name] ?? building.name,
+        name: BUILDING_LABEL_SHORT_NAMES[building.name]
+          ? t(BUILDING_LABEL_SHORT_NAMES[building.name])
+          : building.name,
       })),
-    [buildings]
+    [buildings, t]
   );
 
   // 건물 시트 호실 검색이 다른 건물에서 찾았을 때 붙일 이름
@@ -1288,7 +1296,7 @@ export default function MapsScreen() {
       const geolocation = globalThis.navigator?.geolocation;
 
       if (!geolocation) {
-        showAlert('위치 오류', '이 브라우저에서는 현재 위치를 사용할 수 없습니다.');
+        showAlert(t('location.errorTitle'), t('location.browserUnsupported'));
         return;
       }
 
@@ -1316,7 +1324,7 @@ export default function MapsScreen() {
         });
         mapRef.current?.animateCameraTo(position.coords.latitude, position.coords.longitude, 16);
       } catch {
-        showAlert('위치 오류', '현재 위치를 가져올 수 없습니다.');
+        showAlert(t('location.errorTitle'), t('location.unavailable'));
       }
 
       return;
@@ -1327,7 +1335,7 @@ export default function MapsScreen() {
 
     const servicesEnabled = await Location.hasServicesEnabledAsync();
     if (!servicesEnabled) {
-      showAlert('위치 서비스 비활성화', '기기의 위치 서비스를 켜주세요.');
+      showAlert(t('location.servicesDisabledTitle'), t('location.servicesDisabledMessage'));
       return;
     }
 
@@ -1348,7 +1356,7 @@ export default function MapsScreen() {
       startWatchingUserHeading();
       mapRef.current?.animateCameraTo(location.coords.latitude, location.coords.longitude, 16);
     } catch {
-      showAlert('위치 오류', '현재 위치를 가져올 수 없습니다.');
+      showAlert(t('location.errorTitle'), t('location.unavailable'));
     }
   }
 
@@ -1448,8 +1456,8 @@ export default function MapsScreen() {
       return (
         <VisitGroupSheet
           visits={visitedPlaces.places}
-          title={`다녀온 곳 ${visitedPlaces.places.length}곳`}
-          description="아직 리뷰에 안 올린 내 사진을 건물별로 모았어요. 지도 가운데에서 가까운 순이고, 누르면 그 핀으로 지도를 옮겨요."
+          title={t('visitList.title', { count: visitedPlaces.places.length })}
+          description={t('visitList.description')}
           center={mapCamera}
           onSelect={focusVisitedPlace}
           onClose={hideVisitedPins}
@@ -1473,7 +1481,7 @@ export default function MapsScreen() {
       if (!visits.length) {
         return (
           <View className="items-center py-8">
-            <Text className="text-grey-40 text-body05">이 주변 사진은 모두 리뷰에 올렸어요</Text>
+            <Text className="text-grey-40 text-body05">{t('visitList.allReviewed')}</Text>
           </View>
         );
       }
@@ -1607,7 +1615,7 @@ export default function MapsScreen() {
                 <ThingoLogoSmall size={32} />
               </TouchableOpacity>
               <TouchableOpacity className="flex-1" onPress={onSearchButtonPress} hitSlop={4}>
-                <Text className="text-grey-20 text-body05">건물명, 강의실 코드를 검색해보세요</Text>
+                <Text className="text-grey-20 text-body05">{t('header.searchPlaceholder')}</Text>
               </TouchableOpacity>
               <SearchIcon size={24} className="text-grey-40" />
             </View>
@@ -1626,7 +1634,7 @@ export default function MapsScreen() {
               >
                 <StarIcon size={24} className="text-blue-05" />
                 <Text className="text-blue-05 text-caption05" style={{ fontSize: 9 }}>
-                  즐겨찾기
+                  {t('header.favorites')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -1667,7 +1675,7 @@ export default function MapsScreen() {
                     hitSlop={2}
                   >
                     <chip.Icon size={20} className={chip.iconClassName} />
-                    <Text className="text-black text-caption02">{chip.label}</Text>
+                    <Text className="text-black text-caption02">{t(chip.labelKey)}</Text>
                   </TouchableOpacity>
                 </View>
               );
@@ -1727,17 +1735,17 @@ export default function MapsScreen() {
       <View className="absolute right-4 items-center gap-2" style={{ bottom: insets.bottom + 64 }}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="학교로 돌아가기"
+          accessibilityLabel={t('controls.backToCampus')}
           onPress={onCampusPress}
           className="h-12 w-12 items-center justify-center rounded-full bg-white active:bg-grey-02 active:opacity-80"
           style={MAP_CONTROL_SHADOW}
         >
           <CampusIcon size={20} className="text-grey-80" />
-          <Text className="-mt-0.5 text-grey-80 text-caption05">학교</Text>
+          <Text className="-mt-0.5 text-grey-80 text-caption05">{t('controls.campus')}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="현재 위치로 이동"
+          accessibilityLabel={t('controls.currentLocation')}
           onPress={onCurrentLocationPress}
           className="h-12 w-12 items-center justify-center rounded-full bg-white active:bg-grey-02 active:opacity-80"
           style={MAP_CONTROL_SHADOW}
@@ -1792,14 +1800,14 @@ export default function MapsScreen() {
           <View className="gap-4">
             <View>
               <DialogTitle className="text-center leading-normal text-grey-80 text-body04">
-                현위치 이용 안내
+                {t('outOfCampus.title')}
               </DialogTitle>
               <Text className="text-center text-grey-80 text-caption02">
-                학교 밖이라면 명지도 서비스 이용이 어려울 수 있어요!
+                {t('outOfCampus.message')}
               </Text>
             </View>
             <Button className="h-9 py-0" onPress={() => setIsOutOfCampusRange(false)}>
-              <Text>확인</Text>
+              <Text>{t('common:actions.confirm')}</Text>
             </Button>
           </View>
         </DialogContent>

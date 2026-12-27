@@ -1,17 +1,30 @@
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import { Linking } from 'react-native';
 
-const CONTACT_MAIL = `mailto:mjsearch2025@gmail.com?subject=${encodeURIComponent('문의 내용을 작성해주세요')}&body=${encodeURIComponent('안녕하세요,\n\n문의사항을 아래에 작성해주세요.\n\n- 이름:\n- 연락처:\n- 문의 내용:')}`;
+const CONTACT_MAIL_ADDRESS = 'mjsearch2025@gmail.com';
+
+// 메일 제목·본문 틀은 사용자가 채워 쓰는 글이라 지금 화면 언어로 만든다
+function createContactMailUrl() {
+  const subject = encodeURIComponent(i18n.t('profile:contact.mailSubject'));
+  const body = encodeURIComponent(i18n.t('profile:contact.mailBody'));
+  return `mailto:${CONTACT_MAIL_ADDRESS}?subject=${subject}&body=${body}`;
+}
+
+function showMailAppMissingAlert() {
+  showAlert(i18n.t('labels.notification'), i18n.t('profile:contact.mailAppMissing'));
+}
 
 export async function openContactMail() {
-  const supported = await Linking.canOpenURL(CONTACT_MAIL);
+  const contactMailUrl = createContactMailUrl();
+  const supported = await Linking.canOpenURL(contactMailUrl);
   if (!supported) {
-    showAlert('알림', 'mail 앱이 설치되어있지 않습니다.');
+    showMailAppMissingAlert();
     return;
   }
   try {
-    await Linking.openURL(CONTACT_MAIL);
+    await Linking.openURL(contactMailUrl);
   } catch {
-    showAlert('알림', 'mail 앱이 설치되어있지 않습니다.');
+    showMailAppMissingAlert();
   }
 }

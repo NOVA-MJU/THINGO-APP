@@ -1,6 +1,7 @@
 import type { NotificationItem as NotificationItemType } from '@/api/notifications';
 import { Text } from '@/components/ui/text';
 import { cn, formatTimeAgo } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 type NotificationItemProps = {
@@ -9,10 +10,14 @@ type NotificationItemProps = {
 };
 
 export default function NotificationItem({ item, onPress }: NotificationItemProps) {
+  const { t } = useTranslation('notifications');
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${item.category} 알림, ${item.title}`}
+      accessibilityLabel={t('itemAccessibilityLabel', {
+        category: item.category,
+        title: item.title,
+      })}
       onPress={onPress}
       className={cn(
         'gap-1.5 border-t-[1.5px] border-grey-02 px-4 py-2.5',

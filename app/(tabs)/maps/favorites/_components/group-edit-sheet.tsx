@@ -18,6 +18,7 @@ import {
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import GROUP_COLORS, { type GroupColor } from '../_constants/group-colors';
@@ -41,6 +42,7 @@ type GroupEditSheetProps = {
 // BottomSheetModal은 @gorhom/portal로 앱 루트에 렌더링되어 (tabs) 하단 네비게이션 바까지 덮음
 const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProps>(
   function GroupEditSheet({ onSaved }, ref) {
+    const { t } = useTranslation(['favorites', 'common']);
     const insets = useSafeAreaInsets();
     const queryClient = useQueryClient();
     const sheetRef = React.useRef<BottomSheetModal>(null);
@@ -49,6 +51,7 @@ const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProp
     const [groupName, setGroupName] = React.useState('');
     const [selectedColor, setSelectedColor] = React.useState<GroupColor>(DEFAULT_GROUP_COLOR);
     const isEditMode = editingGroup !== null;
+    const pendingLabel = isEditMode ? t('groupEdit.updating') : t('saving');
 
     React.useImperativeHandle(
       ref,
@@ -86,8 +89,8 @@ const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProp
       },
       onError: (error) => {
         showAlert(
-          isEditMode ? '그룹 수정 실패' : '그룹 생성 실패',
-          getFavoriteGroupErrorMessage(error, '잠시 후 다시 시도해주세요.')
+          isEditMode ? t('groupEdit.updateFailed') : t('groupEdit.createFailed'),
+          getFavoriteGroupErrorMessage(error, t('common:errors.tryAgainLater'))
         );
       },
     });
@@ -115,12 +118,12 @@ const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProp
         <BottomSheetView className="px-4">
           <View className="flex-row items-center justify-center">
             <Text className="text-black text-title03">
-              {isEditMode ? '그룹명 수정' : '새 그룹 추가'}
+              {isEditMode ? t('groupEdit.editTitle') : t('addGroup')}
             </Text>
             <TouchableOpacity
               className="absolute right-0"
               accessibilityRole="button"
-              accessibilityLabel="닫기"
+              accessibilityLabel={t('common:actions.close')}
               hitSlop={8}
               onPress={() => sheetRef.current?.dismiss()}
             >
@@ -129,22 +132,22 @@ const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProp
           </View>
           <View className="-mx-4 mt-4 h-1 bg-grey-02" />
           <View className="mt-4 gap-2">
-            <Text className="text-grey-80 text-body02">그룹 명</Text>
+            <Text className="text-grey-80 text-body02">{t('groupEdit.nameLabel')}</Text>
             <Input
-              placeholder="설정하실 그룹명을 입력해 주세요."
+              placeholder={t('groupEdit.namePlaceholder')}
               value={groupName}
               onChangeText={setGroupName}
               maxLength={12}
             />
           </View>
           <View className="mt-4 gap-2">
-            <Text className="text-grey-80 text-body02">그룹 색상</Text>
+            <Text className="text-grey-80 text-body02">{t('groupEdit.colorLabel')}</Text>
             <View className="flex-row items-center justify-between">
               {GROUP_COLORS.map((color) => (
                 <TouchableOpacity
                   key={color.label}
                   accessibilityRole="button"
-                  accessibilityLabel="그룹 색상 선택"
+                  accessibilityLabel={t('groupEdit.colorAccessibilityLabel')}
                   hitSlop={4}
                   onPress={() => setSelectedColor(color)}
                 >
@@ -161,7 +164,7 @@ const GroupEditSheet = React.forwardRef<GroupEditSheetHandle, GroupEditSheetProp
           <View className="mt-7" style={{ paddingBottom: insets.bottom + 20 }}>
             <Button onPress={onSavePress} disabled={groupName.trim().length === 0 || isPending}>
               <Text className="text-white">
-                {isPending ? (isEditMode ? '수정 중...' : '저장 중...') : '저장'}
+                {isPending ? pendingLabel : t('common:actions.save')}
               </Text>
             </Button>
           </View>

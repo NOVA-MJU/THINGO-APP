@@ -12,6 +12,7 @@ import { getPendingGoogleSignup, setPendingGoogleSignup } from '@/lib/google-sig
 import { useMutation } from '@tanstack/react-query';
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MemberProfileFields, { type MemberProfile } from './_components/member-profile-fields';
@@ -19,10 +20,12 @@ import ProfileImageField from './_components/profile-image-field';
 import TermsAgreement from './_components/terms-agreement';
 
 // 이 화면에서 고칠 수 없는 오류. 가입표가 만료됐거나 다른 곳에서 이미 가입을 마쳤으면 구글 로그인부터 다시 해야 한다
-const RESTART_LOGIN_MESSAGES: Record<string, string> = {
-  GOOGLE_SIGNUP_EXPIRED: '가입 가능 시간(30분)이 지났어요. 구글 로그인을 다시 해주세요.',
-  DUPLICATE_EMAIL_EXCEPTION:
-    '이미 가입된 학교 계정이에요. 구글 로그인을 다시 하면 바로 들어갈 수 있어요.',
+const RESTART_LOGIN_MESSAGE_KEYS: Record<
+  string,
+  'googleSignup.signupExpired' | 'googleSignup.alreadyRegistered'
+> = {
+  GOOGLE_SIGNUP_EXPIRED: 'googleSignup.signupExpired',
+  DUPLICATE_EMAIL_EXCEPTION: 'googleSignup.alreadyRegistered',
 };
 
 // 처음 온 학교 구글 계정의 추가 정보 입력 화면. 이메일과 이름은 구글 계정에서 가져오므로 고칠 수 없다
@@ -30,6 +33,7 @@ export default function GoogleSignupScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setUser } = useAuth();
+  const { t } = useTranslation('auth');
   // 새로고침 등으로 로그인 화면을 거치지 않고 들어오면 가입 정보가 없으므로 로그인부터 다시 한다
   const [pending] = useState(getPendingGoogleSignup);
   const [profile, setProfile] = useState<MemberProfile | null>(null);
@@ -57,12 +61,15 @@ export default function GoogleSignupScreen() {
       }
     },
     onError: (error) => {
-      const restartMessage = RESTART_LOGIN_MESSAGES[getApiErrorCode(error) ?? ''];
-      if (!restartMessage) {
-        showAlert('회원가입 실패', getApiErrorMessage(error, '회원가입 중 오류가 발생했습니다.'));
+      const restartMessageKey = RESTART_LOGIN_MESSAGE_KEYS[getApiErrorCode(error) ?? ''];
+      if (!restartMessageKey) {
+        showAlert(
+          t('googleSignup.signupFailedTitle'),
+          getApiErrorMessage(error, t('alerts.signupError'))
+        );
         return;
       }
-      showAlert('다시 로그인해주세요', restartMessage);
+      showAlert(t('googleSignup.loginAgainTitle'), t(restartMessageKey));
       setPendingGoogleSignup(null);
       router.replace('/login');
     },
@@ -75,27 +82,27 @@ export default function GoogleSignupScreen() {
   return (
     <View className="flex-1">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="회원가입" />
+        <AppHeader title={t('signupTitle')} />
       </View>
       <ScrollView className="bg-grey-02" contentContainerClassName="flex-grow">
         <View className="flex-1 px-4">
           <View className="mt-5 flex-row gap-1">
-            <Text className="text-black text-title03">기본 정보</Text>
+            <Text className="text-black text-title03">{t('fields.basicInfo')}</Text>
             <Text className="text-error text-title03">*</Text>
           </View>
           <View className="mt-2 gap-4 rounded-xl bg-white p-4">
             <View>
-              <Text className="text-grey-80 text-body04">학교 계정</Text>
+              <Text className="text-grey-80 text-body04">{t('googleSignup.schoolAccount')}</Text>
               <Input className="mt-2" value={pending.email} editable={false} />
             </View>
             <View>
-              <Text className="text-grey-80 text-body04">이름</Text>
+              <Text className="text-grey-80 text-body04">{t('fields.name')}</Text>
               <Input className="mt-2" value={pending.name} editable={false} />
             </View>
 
             {pending.departmentName && (
               <Text className="text-grey-40 text-caption02">
-                학교 계정 정보로 단과대와 학과를 골라 두었어요. 다르면 바꿔주세요.
+                {t('googleSignup.prefilledDepartmentNotice')}
               </Text>
             )}
             <MemberProfileFields
@@ -115,7 +122,7 @@ export default function GoogleSignupScreen() {
             onPress={() => signupMutation.mutate()}
             disabled={signupMutation.isPending || !isFormComplete}
           >
-            <Text>{signupMutation.isPending ? '가입 중...' : 'Thingo 시작하기'}</Text>
+            <Text>{signupMutation.isPending ? t('signingUp') : t('startThingo')}</Text>
           </Button>
         </View>
         <Footer className="mt-16" />

@@ -1,0 +1,48 @@
+{
+  "title": "Yêu thích",
+  "sort": {
+    "latest": "Mới nhất",
+    "name": "Theo tên",
+    "placeAdded": "Mới thêm"
+  },
+  "groupMenu": {
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "accessibilityLabel": "Menu nhóm {{name}}"
+  },
+  "loadError": "Không thể tải danh sách",
+  "groupList": {
+    "empty": "Chưa có nhóm yêu thích"
+  },
+  "placeList": {
+    "empty": "Chưa có địa điểm nào được lưu"
+  },
+  "addGroup": "Thêm nhóm mới",
+  "saving": "Đang lưu...",
+  "busGroup": {
+    "title": "Xe buýt",
+    "comingSoon": "Tính năng này đang được chuẩn bị."
+  },
+  "deleteGroup": {
+    "title": "Xóa nhóm '{{name}}'?",
+    "description": "Tất cả địa điểm và ghi chú đã lưu trong nhóm sẽ bị xóa\nvà không thể khôi phục.",
+    "deleting": "Đang xóa...",
+    "failed": "Không thể xóa nhóm"
+  },
+  "removePlaceFailed": "Không thể bỏ yêu thích",
+  "groupEdit": {
+    "editTitle": "Đổi tên nhóm",
+    "nameLabel": "Tên nhóm",
+    "namePlaceholder": "Nhập tên nhóm.",
+    "colorLabel": "Màu nhóm",
+    "colorAccessibilityLabel": "Chọn màu nhóm",
+    "updating": "Đang lưu...",
+    "createFailed": "Không thể tạo nhóm",
+    "updateFailed": "Không thể cập nhật nhóm"
+  },
+  "saveSheet": {
+    "saveFailed": "Không thể lưu vào yêu thích",
+    "memoPlaceholder": "Thêm ghi chú về địa điểm này",
+    "groupsLoadError": "Không thể tải danh sách nhóm"
+  }
+}

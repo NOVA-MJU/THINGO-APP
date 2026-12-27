@@ -2,6 +2,7 @@ import { Text } from '@/components/ui/text';
 import { clsx } from 'clsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 const WINDOW_SIZE = 5;
@@ -20,6 +21,7 @@ interface PaginationProps {
 }
 
 export function Pagination({ currentPage, totalPages, onPageChange, className }: PaginationProps) {
+  const { t } = useTranslation('navigation');
   const pages = getPageWindow(currentPage, totalPages);
   const hasPrev = currentPage > 1;
   const hasNext = currentPage < totalPages;
@@ -33,7 +35,7 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
       >
         <ChevronLeft className={clsx(hasPrev ? 'text-grey-30' : 'text-grey-20')} />
         <Text className={clsx('text-caption02', hasPrev ? 'text-grey-30' : 'text-grey-20')}>
-          이전
+          {t('pagination.previous')}
         </Text>
       </Pressable>
 
@@ -61,7 +63,7 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
         disabled={!hasNext}
       >
         <Text className={clsx('text-caption02', hasNext ? 'text-grey-30' : 'text-grey-20')}>
-          다음
+          {t('pagination.next')}
         </Text>
         <ChevronRight className={clsx(hasNext ? 'text-grey-30' : 'text-grey-20')} />
       </Pressable>

@@ -1,6 +1,7 @@
 import { Text } from '@/components/ui/text';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native';
 import { ArrowDownIcon, ArrowRightIcon, XIcon } from '@/components/icons';
 import {
@@ -102,12 +103,12 @@ function resolveMapIcon(iconKey: string | null): MapIconComponent {
 }
 
 // 주차 요금 정보 - 서버가 건물별로 내려주지 않아 모든 건물에 동일하게 하드코딩
-const PARKING_FEE_INFO = [
-  '최초 30분 2,500원',
-  '추가 10분당 700원',
-  '일 최대 72,000원',
-  '학생인증 시 1일 3,000원 (주차 차단기에서 호출)',
-];
+const PARKING_FEE_INFO_KEYS = [
+  'buildingDetail.parkingFee.first30Minutes',
+  'buildingDetail.parkingFee.per10Minutes',
+  'buildingDetail.parkingFee.dailyMaximum',
+  'buildingDetail.parkingFee.studentDaily',
+] as const;
 
 // 명지대학교 캠퍼스 건물 전용 상세 보기 시트
 export default function BuildingDetailSheet({
@@ -120,6 +121,7 @@ export default function BuildingDetailSheet({
   buildingNames: Record<string, string>;
   onClose?: () => void;
 }) {
+  const { t } = useTranslation('maps');
   const router = useRouter();
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
@@ -155,7 +157,7 @@ export default function BuildingDetailSheet({
   }
 
   const HeaderIcon = resolveMapIcon(building.iconKey);
-  const statusLabel = building.operatingStatus ?? '운영 정보가 없습니다';
+  const statusLabel = building.operatingStatus ?? t('buildingDetail.noOperatingInfo');
   const statusColor = building.operatingStatus ? 'text-blue-35' : 'text-grey-40';
 
   return (
@@ -196,14 +198,16 @@ export default function BuildingDetailSheet({
               onPress={() => setIsParkingInfoOpen((prev) => !prev)}
             >
               <InfoIcon size={16} className="text-grey-20" />
-              <Text className="text-grey-40 text-caption02">주차 요금 안내</Text>
+              <Text className="text-grey-40 text-caption02">
+                {t('buildingDetail.parkingFee.title')}
+              </Text>
               <ArrowDownIcon size={16} className="text-grey-20" />
             </Pressable>
             {isParkingInfoOpen && (
               <View className="gap-0.5 pl-[22px]">
-                {PARKING_FEE_INFO.map((line) => (
-                  <Text key={line} className="text-grey-40 text-caption02">
-                    {line}
+                {PARKING_FEE_INFO_KEYS.map((lineKey) => (
+                  <Text key={lineKey} className="text-grey-40 text-caption02">
+                    {t(lineKey)}
                   </Text>
                 ))}
               </View>
@@ -310,7 +314,9 @@ export default function BuildingDetailSheet({
                 <TouchableOpacity
                   key={floor.floorId}
                   accessibilityRole="button"
-                  accessibilityLabel={`${formatMapFloorLabel(floor.floorLabel)} 층별 안내도 보기`}
+                  accessibilityLabel={t('buildingDetail.viewFloorPlan', {
+                    floor: formatMapFloorLabel(floor.floorLabel),
+                  })}
                   className="flex-row gap-2 rounded-xl bg-grey-02 px-4 py-5"
                   disabled={!hasFloorPlan}
                   onPress={() => onFloorPress(floor.floorLabel)}

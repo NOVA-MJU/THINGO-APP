@@ -1,0 +1,47 @@
+{
+  "appName": "Thingo",
+  "actions": {
+    "confirm": "OK",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "save": "Save",
+    "delete": "Delete",
+    "deleteAction": "Delete",
+    "edit": "Edit",
+    "editAction": "Edit",
+    "retry": "Try again",
+    "more": "More",
+    "login": "Log in",
+    "logout": "Log out",
+    "back": "Back",
+    "search": "Search"
+  },
+  "labels": {
+    "all": "All",
+    "error": "Error",
+    "notification": "Notice",
+    "sortLatest": "Newest"
+  },
+  "errors": {
+    "tryAgainLater": "Please try again in a moment.",
+    "checkConnection": "Check your internet connection and try again."
+  },
+  "timeAgo": {
+    "minutes_one": "{{count}} min ago",
+    "minutes_other": "{{count}} min ago",
+    "hours_one": "{{count}} hr ago",
+    "hours_other": "{{count}} hrs ago",
+    "yesterday": "Yesterday",
+    "days_one": "{{count}} day ago",
+    "days_other": "{{count}} days ago"
+  },
+  "count": {
+    "items_one": "{{count}}",
+    "items_other": "{{count}}"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose the language for the app. Content posted by the university, such as notice titles, may appear in its original language."
+  }
+}

@@ -8,9 +8,13 @@ import { groupPhotosByDay } from '@/lib/photo-location';
 import { cn } from '@/lib/utils';
 import { Lock } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, TouchableOpacity, View } from 'react-native';
 import { NativeViewGestureHandler } from 'react-native-gesture-handler';
 import LibraryPhotoViewer from './library-photo-viewer';
+
+// 서버 주소 앞의 "서울 OO구"는 다 같아서 떼고 보여준다
+const SEOUL_DISTRICT_PREFIX = /^서울\s+\S+구\s+/; // i18n-ignore: 서버 주소를 다듬는 정규식
 
 // 한 번에 보여줄 사진 최대 장수 (썸네일마다 원본 파일을 연다)
 const MAX_PHOTOS = 40;
@@ -33,6 +37,7 @@ export default function VisitPhotosHeader({
   onChangeSelection: (photoIds: string[]) => void;
   onClose: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const days = React.useMemo(() => groupPhotosByDay(visitPhotos(visits)), [visits]);
   const photoCount = days.reduce((sum, day) => sum + day.photos.length, 0);
   // 화면에 보이는 순서 (날짜 최근 순, 같은 날은 찍은 순)
@@ -55,18 +60,18 @@ export default function VisitPhotosHeader({
         <View className="flex-1 gap-1">
           <Text className="text-black text-title03">
             {visits.length === 1
-              ? `이 건물에서 찍은 내 사진 ${photoCount}장`
-              : `이 주변에서 찍은 내 사진 ${photoCount}장`}
+              ? t('visitPhotos.buildingTitle', { count: photoCount })
+              : t('visitArea.title', { count: photoCount })}
           </Text>
           {address && (
             <Text className="text-grey-40 text-caption02" numberOfLines={1}>
-              {address.replace(/^서울\s+\S+구\s+/, '')}
+              {address.replace(SEOUL_DISTRICT_PREFIX, '')}
             </Text>
           )}
         </View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('common:actions.close')}
           hitSlop={4}
           onPress={onClose}
           className="h-7 w-7 items-center justify-center rounded-full bg-grey-02"
@@ -109,11 +114,11 @@ export default function VisitPhotosHeader({
       <View className="mx-4 mt-2.5 flex-row items-center gap-1.5 rounded-lg bg-blue-02 px-3 py-2">
         <Text className="flex-1 text-grey-80 text-caption01">
           {selectedIds.length > 0
-            ? `사진 ${selectedIds.length}장 선택 · 아래에서 가게를 누르면 이 사진으로 리뷰를 써요`
-            : '올릴 사진을 고르고 아래에서 가게를 눌러주세요'}
+            ? t('visitPhotos.selectedGuide', { count: selectedIds.length })
+            : t('visitPhotos.selectGuide')}
         </Text>
         <Icon as={Lock} size={12} className="text-grey-40" />
-        <Text className="text-grey-40 text-caption02">나만 보여요</Text>
+        <Text className="text-grey-40 text-caption02">{t('myPhotos.onlyMe')}</Text>
       </View>
 
       <LibraryPhotoViewer
@@ -148,12 +153,13 @@ function PhotoTile({
   onOpen: () => void;
   onToggle: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const uri = useLibraryPhotoUri(id);
   const selected = order > 0;
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel="사진 크게 보기"
+      accessibilityLabel={t('photoViewer.viewLargeAccessibilityLabel')}
       activeOpacity={0.8}
       onPress={onOpen}
       className={cn(
@@ -165,7 +171,7 @@ function PhotoTile({
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked: selected }}
-        accessibilityLabel="리뷰에 올릴 사진으로 고르기"
+        accessibilityLabel={t('photoPicker.selectForReviewAccessibilityLabel')}
         hitSlop={8}
         onPress={onToggle}
         className={cn(

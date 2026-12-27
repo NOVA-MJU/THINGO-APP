@@ -7,6 +7,7 @@ import type { PhotoVisit } from '@/lib/photo-location';
 import { cn } from '@/lib/utils';
 import { Check, ChevronRight, ImagePlus, Lock, PencilLine, Plus } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, Pressable, ScrollView, View } from 'react-native';
 import { NativeViewGestureHandler } from 'react-native-gesture-handler';
 import DismissPhotosDialog from './dismiss-photos-dialog';
@@ -29,6 +30,7 @@ export function MyPlacePhotosCard({
   // X로 이 사진들을 숨긴다 (다른 가게 사진, 지금은 없어진 예전 가게 사진)
   onDismissPhotos: (photoIds: string[]) => void;
 }) {
+  const { t } = useTranslation('reviews');
   const photos = React.useMemo(() => visits.flatMap((visit) => visit.photos), [visits]);
   const [isDismissDialogOpen, setIsDismissDialogOpen] = React.useState(false);
   // 크게 보고 있는 사진 순번 (사진을 누르면 전체 화면으로 연다. 크게 본 채로도 고를 수 있다)
@@ -55,15 +57,17 @@ export function MyPlacePhotosCard({
       <View className="flex-row items-center px-4">
         <View className="flex-1 flex-row items-center gap-1">
           <LocationIcon size={16} className="text-mju-primary" />
-          <Text className="text-black text-body04">여기서 찍은 내 사진 {photoCount}장</Text>
+          <Text className="text-black text-body04">
+            {t('myPhotos.takenHereCount', { count: photoCount })}
+          </Text>
         </View>
         <View className="flex-row items-center gap-0.5">
           <Icon as={Lock} size={12} className="text-grey-40" />
-          <Text className="text-grey-40 text-caption02">나만 보여요</Text>
+          <Text className="text-grey-40 text-caption02">{t('myPhotos.onlyMe')}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="이 사진들 숨기기"
+          accessibilityLabel={t('myPhotos.hideAccessibilityLabel')}
           hitSlop={8}
           onPress={() => setIsDismissDialogOpen(true)}
           className="ml-2.5"
@@ -129,12 +133,12 @@ export function MyPlacePhotosCard({
           <Icon as={PencilLine} size={16} className="text-white" />
           <Text className="text-white text-body04">
             {orderedSelectedIds.length > 0
-              ? `사진 ${orderedSelectedIds.length}장으로 리뷰 쓰기`
-              : '리뷰 쓰기'}
+              ? t('myPhotos.writeWithPhotos', { count: orderedSelectedIds.length })
+              : t('writeReview')}
           </Text>
         </Pressable>
         <Text className="mt-2 text-center text-grey-40 text-caption02">
-          사진 위치로 찾았어요. 리뷰에 올린 사진만 다른 사람에게 보여요.
+          {t('myPhotos.foundByLocation')}
         </Text>
       </View>
     </View>
@@ -153,19 +157,20 @@ function MyPhotoTile({
   onOpen: () => void;
   onToggle: () => void;
 }) {
+  const { t } = useTranslation('reviews');
   const uri = useLibraryPhotoUri(id);
   return (
     <Pressable
       onPress={onOpen}
       accessibilityRole="button"
-      accessibilityLabel="내 사진 크게 보기"
+      accessibilityLabel={t('myPhotos.viewLargeAccessibilityLabel')}
       className="h-24 w-24 overflow-hidden rounded-xl bg-grey-10"
     >
       {uri && <Image source={{ uri }} className="h-full w-full" resizeMode="cover" />}
       <Pressable
         accessibilityRole="checkbox"
         accessibilityState={{ checked: selected }}
-        accessibilityLabel="리뷰에 올릴 사진으로 고르기"
+        accessibilityLabel={t('photoPicker.selectForReviewAccessibilityLabel')}
         hitSlop={8}
         onPress={onToggle}
         className={cn(
@@ -190,31 +195,28 @@ export function EmptyPlaceMedia({
   onAddPhoto: () => void;
   onFindMine?: () => void;
 }) {
+  const { t } = useTranslation('reviews');
   return (
     <View className="mx-4 mt-4">
       <View className="items-center rounded-2xl bg-grey-02 px-5 pb-6 pt-7">
         <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-white">
           <Icon as={ImagePlus} size={24} className="text-mju-primary" />
         </View>
-        <Text className="mt-3.5 text-grey-80 text-body04">아직 등록된 사진이 없어요</Text>
-        <Text className="mt-1 text-grey-40 text-caption02">
-          메뉴, 음식, 가게 분위기 무엇이든 좋아요
-        </Text>
+        <Text className="mt-3.5 text-grey-80 text-body04">{t('emptyMedia.title')}</Text>
+        <Text className="mt-1 text-grey-40 text-caption02">{t('emptyMedia.description')}</Text>
         <Pressable
           onPress={onAddPhoto}
           accessibilityRole="button"
           className="mt-4 flex-row items-center gap-1 rounded-full bg-mju-primary px-[18px] py-2.5"
         >
           <Icon as={Plus} size={16} className="text-white" />
-          <Text className="text-white text-body05">첫 사진 올리고 리뷰 쓰기</Text>
+          <Text className="text-white text-body05">{t('emptyMedia.addFirstPhoto')}</Text>
         </Pressable>
       </View>
       {searching ? (
         <View className="mt-3 flex-row items-center justify-center gap-1.5">
           <ActivityIndicator size="small" />
-          <Text className="text-grey-60 text-caption02">
-            내 사진첩에서 여기서 찍은 사진을 찾는 중
-          </Text>
+          <Text className="text-grey-60 text-caption02">{t('emptyMedia.searchingMine')}</Text>
         </View>
       ) : onFindMine ? (
         <Pressable
@@ -223,9 +225,7 @@ export function EmptyPlaceMedia({
           className="mt-3 flex-row items-center justify-center gap-1"
         >
           <LocationIcon size={14} className="text-grey-60" />
-          <Text className="text-grey-60 underline text-caption01">
-            내 사진첩에서 여기서 찍은 사진 찾기
-          </Text>
+          <Text className="text-grey-60 underline text-caption01">{t('emptyMedia.findMine')}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -242,6 +242,7 @@ export function MyPlacePhotosNudge({
   photoCount: number;
   onPress: () => void;
 }) {
+  const { t } = useTranslation('reviews');
   return (
     <Pressable
       onPress={onPress}
@@ -255,12 +256,12 @@ export function MyPlacePhotosNudge({
       </View>
       <View className="min-w-0 flex-1">
         <Text className="text-black text-caption01" numberOfLines={1}>
-          여기서 찍은 내 사진 {photoCount}장
+          {t('myPhotos.takenHereCount', { count: photoCount })}
         </Text>
-        <Text className="text-grey-60 text-caption02">나만 보여요</Text>
+        <Text className="text-grey-60 text-caption02">{t('myPhotos.onlyMe')}</Text>
       </View>
       <View className="flex-row items-center">
-        <Text className="text-mju-primary text-caption01">리뷰 쓰기</Text>
+        <Text className="text-mju-primary text-caption01">{t('writeReview')}</Text>
         <Icon as={ChevronRight} size={14} className="text-mju-primary" />
       </View>
     </Pressable>

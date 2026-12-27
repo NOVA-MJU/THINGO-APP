@@ -10,6 +10,7 @@ import { sortFloorLabels } from '@/lib/maps/floor-plan-search';
 import { formatFloorPlanLabel } from '@/lib/maps/format';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
@@ -51,6 +52,7 @@ export default function FloorPlanCarousel({
   header?: React.ReactNode;
   onOpenFloor: (floorLabel: string) => void;
 }) {
+  const { t } = useTranslation('maps');
   const floorLabels = React.useMemo(
     () => sortFloorLabels(getFloorPlanLabels(buildingId)),
     [buildingId]
@@ -123,7 +125,10 @@ export default function FloorPlanCarousel({
                     <Pressable
                       key={label}
                       accessibilityRole="button"
-                      accessibilityLabel={`${buildingName} ${formatFloorPlanLabel(label)} 층별 안내도 크게 보기`}
+                      accessibilityLabel={t('floorPlanCarousel.enlargeLabel', {
+                        building: buildingName,
+                        floor: formatFloorPlanLabel(label),
+                      })}
                       onPress={() => onOpenFloor(label)}
                       style={[{ width: pageWidth, height, padding: PAGE_PADDING }, WEB_SNAP_STOP]}
                     >
@@ -150,7 +155,7 @@ export default function FloorPlanCarousel({
           className="absolute right-3 top-3 flex-row items-center gap-0.5 rounded-full bg-white/90 py-1 pl-2.5 pr-1.5"
           pointerEvents="none"
         >
-          <Text className="text-grey-80 text-caption01">크게 보기</Text>
+          <Text className="text-grey-80 text-caption01">{t('floorPlanCarousel.enlarge')}</Text>
           <ArrowRightIcon size={14} className="text-grey-60" />
         </View>
         {floorLabels.length > 1 && (

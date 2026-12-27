@@ -1,6 +1,11 @@
 import { HeartIcon } from '@/components/icons';
 import { Text } from '@/components/ui/text';
-import { getPlaceReviewKeyword, type PlaceReview } from '@/lib/maps/place-reviews';
+import { getShortWeekdayNames } from '@/lib/i18n/date-locale';
+import {
+  getPlaceReviewKeyword,
+  getPlaceReviewKeywordLabel,
+  type PlaceReview,
+} from '@/lib/maps/place-reviews';
 import { format, parseISO } from 'date-fns';
 import * as React from 'react';
 import {
@@ -13,8 +18,6 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-const KOREAN_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 type ReviewContentBottomSheetProps = {
   review: PlaceReview;
@@ -113,7 +116,7 @@ export function ReviewContentBottomSheet({
                 >
                   <Text className="text-grey-60 text-caption02">
                     {keyword.emoji ? `${keyword.emoji} ` : ''}
-                    {keyword.label}
+                    {getPlaceReviewKeywordLabel(keyword.id)}
                   </Text>
                 </View>
               );
@@ -149,7 +152,7 @@ function ReviewContentAvatar({ profileImageUrl }: { profileImageUrl: string | nu
 function formatReviewDate(value: string) {
   try {
     const date = parseISO(value);
-    return `${format(date, 'yyyy.MM.dd')} (${KOREAN_WEEKDAYS[date.getDay()]})`;
+    return `${format(date, 'yyyy.MM.dd')} (${getShortWeekdayNames()[date.getDay()]})`;
   } catch {
     return '';
   }

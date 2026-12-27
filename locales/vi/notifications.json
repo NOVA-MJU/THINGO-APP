@@ -1,0 +1,14 @@
+{
+  "title": "Thông báo",
+  "settings": "Cài đặt thông báo",
+  "markAllRead": "Đánh dấu đã đọc tất cả",
+  "empty": "Không có thông báo mới",
+  "addKeyword": "Thêm từ khóa",
+  "errors": {
+    "markReadFailed": "Không thể đánh dấu đã đọc. Vui lòng thử lại sau giây lát.",
+    "markAllReadFailed": "Không thể đánh dấu đã đọc tất cả. Vui lòng thử lại sau giây lát.",
+    "openLinkFailed": "Không thể mở trang được liên kết."
+  },
+  "itemAccessibilityLabel": "Thông báo {{category}}, {{title}}",
+  "androidChannelName": "Thông báo chung"
+}

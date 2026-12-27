@@ -1,6 +1,7 @@
 import BottomSheet, { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { XThinIcon } from '@/components/icons';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { NativeScrollEvent, NativeSyntheticEvent, Pressable } from 'react-native';
 import SheetHandle from './sheets/sheet-handle';
 
@@ -37,6 +38,7 @@ export default function SheetStackLayer({
   stickyHeader,
   children,
 }: SheetStackLayerProps) {
+  const { t } = useTranslation();
   const [isHeaderHidden, setIsHeaderHidden] = React.useState(false);
 
   function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
@@ -66,7 +68,7 @@ export default function SheetStackLayer({
       {onDismiss && isHeaderHidden && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('actions.close')}
           hitSlop={8}
           onPress={onDismiss}
           className="absolute right-4 top-1 h-8 w-8 items-center justify-center rounded-full bg-white/90 active:opacity-70"

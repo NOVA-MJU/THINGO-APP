@@ -4,6 +4,7 @@ import {
   markNotificationAsRead,
   registerDeviceToken,
 } from '@/api/notifications';
+import i18n from '@/lib/i18n';
 import { openLinkOrNavigate } from '@/lib/open-link';
 import type { QueryClient } from '@tanstack/react-query';
 import {
@@ -43,7 +44,8 @@ export async function registerCurrentDeviceForPush({
 
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
-      name: '기본 알림',
+      // 안드로이드 설정 앱의 알림 채널 이름. 다시 등록할 때마다 지금 언어로 바뀐다
+      name: i18n.t('notifications:androidChannelName'),
       importance: Notifications.AndroidImportance.HIGH,
     });
   }

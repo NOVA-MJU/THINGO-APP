@@ -13,6 +13,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "build:web": "expo export --platform web"
   },
   "dependencies": {
@@ -51,6 +52,7 @@
     "expo-image-manipulator": "~55.0.21",
     "expo-image-picker": "~55.0.24",
     "expo-linking": "~55.0.17",
+    "expo-localization": "~55.0.19",
     "expo-location": "~55.1.14",
     "expo-media-library": "~55.0.21",
     "expo-notifications": "~55.0.27",
@@ -62,10 +64,12 @@
     "expo-video": "~55.0.21",
     "expo-video-thumbnails": "~55.0.19",
     "expo-web-browser": "~55.0.20",
+    "i18next": "^27.2.15",
     "lucide-react-native": "^0.545.0",
     "nativewind": "^4.2.3",
     "react": "19.2.0",
     "react-dom": "19.2.0",
+    "react-i18next": "^18.0.3",
     "react-native": "0.83.10",
     "react-native-gesture-handler": "~2.30.0",
     "react-native-ios-context-menu": "^3.2.1",

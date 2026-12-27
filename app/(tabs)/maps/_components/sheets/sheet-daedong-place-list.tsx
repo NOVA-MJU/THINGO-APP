@@ -6,6 +6,7 @@ import { Text } from '@/components/ui/text';
 import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import { Fragment, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import FavoriteSaveSheet, { type FavoriteSaveSheetHandle } from './favorite-save-sheet';
 
@@ -25,6 +26,7 @@ export default function DaedongPlaceListSheet({
   isLoading,
   onClose,
 }: DaedongPlaceListSheetProps) {
+  const { t } = useTranslation('maps');
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
   const favoriteSaveSheetRef = useRef<FavoriteSaveSheetHandle>(null);
@@ -42,8 +44,8 @@ export default function DaedongPlaceListSheet({
     <>
       <ScrollView>
         <View className="flex-row items-center px-4">
-          <Text className="text-black text-title03">대동명지도</Text>
-          <Text className="me-1 ms-3 text-grey-80 text-body05">by 명월</Text>
+          <Text className="text-black text-title03">{t('categories.chips.daedong')}</Text>
+          <Text className="me-1 ms-3 text-grey-80 text-body05">{t('daedong.byMyeongwol')}</Text>
           <MyeongwolIcon size={24} />
           <TouchableOpacity
             hitSlop={4}
@@ -76,7 +78,7 @@ export default function DaedongPlaceListSheet({
           ))
         ) : places.length === 0 ? (
           <View className="items-center px-4 py-10">
-            <Text className="text-grey-40 text-body04">표시할 장소가 없습니다.</Text>
+            <Text className="text-grey-40 text-body04">{t('placeList.empty')}</Text>
           </View>
         ) : (
           places.map((place, index) => (
@@ -99,7 +101,9 @@ export default function DaedongPlaceListSheet({
                     ) : place.location ? (
                       <View className="flex-row items-center gap-1">
                         <View className="rounded bg-grey-02 px-1">
-                          <Text className="text-grey-60 text-caption02">도로명</Text>
+                          <Text className="text-grey-60 text-caption02">
+                            {t('place.roadAddress')}
+                          </Text>
                         </View>
                         <Text className="text-grey-80 text-caption02" numberOfLines={1}>
                           {place.location}
@@ -113,7 +117,7 @@ export default function DaedongPlaceListSheet({
                 </View>
                 <View className="mt-2.5 flex-row items-center">
                   <Text className="text-grey-40 text-body04">
-                    {place.operatingStatus || '운영 정보 없음'}
+                    {place.operatingStatus || t('place.noOperatingInfo')}
                   </Text>
                   {place.distanceMeters != null && (
                     <>

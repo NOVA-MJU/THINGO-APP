@@ -6,6 +6,7 @@ import { Text } from '@/components/ui/text';
 import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import { ComponentType, Fragment, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import FavoriteSaveSheet, { type FavoriteSaveSheetHandle } from './favorite-save-sheet';
 import CATEGORIES from '../../_constants/category-data';
@@ -39,6 +40,7 @@ function SheetHeader({
   subtitle,
   onClose,
 }: Pick<PlaceListSheetProps, 'title' | 'subtitle' | 'onClose'>) {
+  const { t } = useTranslation(['maps', 'common']);
   return (
     <View className="flex-row items-start justify-between gap-3 px-4 pb-1">
       {title ? (
@@ -49,7 +51,7 @@ function SheetHeader({
       ) : null}
       <TouchableOpacity
         accessibilityRole="button"
-        accessibilityLabel="닫기"
+        accessibilityLabel={t('common:actions.close')}
         hitSlop={4}
         onPress={onClose}
         className="ms-auto h-7 w-7 items-center justify-center rounded-full bg-grey-02"
@@ -70,6 +72,7 @@ export default function PlaceListSheet({
   isLoading,
   onClose,
 }: PlaceListSheetProps) {
+  const { t } = useTranslation(['maps', 'common']);
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
   const favoriteSaveSheetRef = useRef<FavoriteSaveSheetHandle>(null);
@@ -112,7 +115,7 @@ export default function PlaceListSheet({
       <View>
         <SheetHeader title={title} subtitle={subtitle} onClose={onClose} />
         <View className="items-center px-4 py-10">
-          <Text className="text-grey-40 text-body04">표시할 장소가 없습니다.</Text>
+          <Text className="text-grey-40 text-body04">{t('placeList.empty')}</Text>
         </View>
       </View>
     );
@@ -145,7 +148,9 @@ export default function PlaceListSheet({
                     ) : place.location ? (
                       <View className="flex-row items-center gap-1">
                         <View className="rounded bg-grey-02 px-1">
-                          <Text className="text-grey-60 text-caption02">도로명</Text>
+                          <Text className="text-grey-60 text-caption02">
+                            {t('place.roadAddress')}
+                          </Text>
                         </View>
                         <Text className="text-grey-80 text-caption02" numberOfLines={1}>
                           {place.location}
@@ -159,7 +164,7 @@ export default function PlaceListSheet({
                 </View>
                 <View className="mt-2.5 flex-row items-center">
                   <Text className="text-grey-40 text-body04">
-                    {place.operatingStatus || '운영 정보 없음'}
+                    {place.operatingStatus || t('place.noOperatingInfo')}
                   </Text>
                   {place.distanceMeters != null && (
                     <>

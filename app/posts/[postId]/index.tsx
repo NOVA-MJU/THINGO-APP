@@ -51,6 +51,7 @@ import {
 import { format } from 'date-fns';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Keyboard, Platform, ScrollView, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
@@ -58,7 +59,11 @@ import Svg, { Circle, Line, Path } from 'react-native-svg';
 const COMMENT_MAX_LENGTH = 300;
 const REPORT_ETC_MAX_LENGTH = 400;
 
+// loadBoard가 언어에 따라 다시 만들어지지 않게 오류는 번역 키로 들고 있다가 그릴 때 번역한다
+type BoardErrorKey = 'detail.invalidAddress' | 'detail.loadError';
+
 export default function BoardDetailScreen() {
+  const { t } = useTranslation(['posts', 'common']);
   const insets = useSafeAreaInsets();
   const { postId, boardCategory } = useLocalSearchParams<{
     postId?: string | string[];
@@ -71,7 +76,7 @@ export default function BoardDetailScreen() {
   const [board, setBoard] = React.useState<Board | null>(null);
   const [comments, setComments] = React.useState<Comment[]>([]);
   const [commentText, setCommentText] = React.useState('');
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const [errorMessageKey, setErrorMessageKey] = React.useState<BoardErrorKey | null>(null);
   const [isBoardLoading, setIsBoardLoading] = React.useState(true);
   const [isCommentsLoading, setIsCommentsLoading] = React.useState(true);
   const [isLikePending, setIsLikePending] = React.useState(false);
@@ -95,19 +100,19 @@ export default function BoardDetailScreen() {
   );
   const loadBoard = React.useCallback(async () => {
     if (!boardUUID) {
-      setErrorMessage('잘못된 게시글 주소입니다.');
+      setErrorMessageKey('detail.invalidAddress');
       setIsBoardLoading(false);
       return;
     }
 
     setIsBoardLoading(true);
-    setErrorMessage(null);
+    setErrorMessageKey(null);
 
     try {
       const nextBoard = await getBoardDetail(boardUUID);
       setBoard(nextBoard);
     } catch {
-      setErrorMessage('게시글을 불러오지 못했습니다.');
+      setErrorMessageKey('detail.loadError');
       setBoard(null);
     } finally {
       setIsBoardLoading(false);
@@ -159,11 +164,11 @@ export default function BoardDetailScreen() {
       await toggleBoardLike(boardUUID);
     } catch {
       setBoard(previousBoard);
-      showAlert('좋아요 처리 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.likeFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsLikePending(false);
     }
-  }, [board, boardUUID, isLikePending, user]);
+  }, [board, boardUUID, isLikePending, t, user]);
 
   const handleCommentSubmitClick = React.useCallback(async () => {
     if (!boardUUID) return;
@@ -175,7 +180,7 @@ export default function BoardDetailScreen() {
 
     const nextComment = commentText.trim();
     if (!nextComment) {
-      showAlert('댓글을 입력해주세요.');
+      showAlert(t('alerts.commentEmpty'));
       return;
     }
 
@@ -196,11 +201,11 @@ export default function BoardDetailScreen() {
       );
       Keyboard.dismiss();
     } catch {
-      showAlert('댓글 작성 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.commentFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsCommentSubmitting(false);
     }
-  }, [boardUUID, commentText, user]);
+  }, [boardUUID, commentText, t, user]);
 
   // 페이지 뒤로가기 버튼 동작
   // 새로고침, 직접 URL 접근 등으로 히스토리 스택이 없는 경우 GO_BACK 경고가 발생하므로
@@ -239,11 +244,11 @@ export default function BoardDetailScreen() {
   function handleReportPress() {
     if (!user) {
       showConfirm(
-        '로그인이 필요한 서비스입니다.',
+        t('detail.loginRequiredService'),
         undefined,
         () => router.push('/login'),
         undefined,
-        { confirmText: '로그인' }
+        { confirmText: t('common:actions.login') }
       );
       return;
     }
@@ -271,23 +276,23 @@ export default function BoardDetailScreen() {
     try {
       await reportBoard(boardUUID, selectedReportReasonId, reportEtcText.trim());
       reportBottomSheetRef.current?.dismiss();
-      showAlert('신고가 접수되었습니다.');
+      showAlert(t('alerts.reportSubmitted'));
     } catch {
-      showAlert('신고 접수 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.reportFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsReportSubmitting(false);
     }
-  }, [boardUUID, isReportSubmitting, reportEtcText, selectedReportReasonId]);
+  }, [boardUUID, isReportSubmitting, reportEtcText, selectedReportReasonId, t]);
 
   // 사용자 차단 버튼 클릭
   function handleBlockPress() {
     if (!user) {
       showConfirm(
-        '로그인이 필요한 서비스입니다.',
+        t('detail.loginRequiredService'),
         undefined,
         () => router.push('/login'),
         undefined,
-        { confirmText: '로그인' }
+        { confirmText: t('common:actions.login') }
       );
       return;
     }
@@ -324,11 +329,11 @@ export default function BoardDetailScreen() {
         });
       }
     } catch {
-      showAlert('사용자 차단 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.blockFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsBoardBlocking(false);
     }
-  }, [board?.authorUuid, isBoardBlocking, previousBoardCategory]);
+  }, [board?.authorUuid, isBoardBlocking, previousBoardCategory, t]);
 
   // 게시글 삭제 버튼 클릭
   const handleBoardDeleteConfirm = React.useCallback(async () => {
@@ -361,7 +366,7 @@ export default function BoardDetailScreen() {
         });
       }
     } catch {
-      showAlert('게시글 삭제 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.deleteFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsBoardDeleting(false);
     }
@@ -371,6 +376,7 @@ export default function BoardDetailScreen() {
     boardUUID,
     isBoardDeleting,
     previousBoardCategory,
+    t,
   ]);
 
   // 댓글 좋아요 버튼 클릭
@@ -404,14 +410,14 @@ export default function BoardDetailScreen() {
         await toggleCommentLike(boardUUID, commentUUID);
       } catch {
         setComments(previousComments);
-        showAlert('댓글 좋아요 처리 실패', '잠시 후 다시 시도해주세요.');
+        showAlert(t('alerts.commentLikeFailed'), t('common:errors.tryAgainLater'));
       } finally {
         setPendingCommentLikeUUIDs((previousUUIDs) =>
           previousUUIDs.filter((uuid) => uuid !== commentUUID)
         );
       }
     },
-    [boardUUID, comments, pendingCommentLikeUUIDs, user]
+    [boardUUID, comments, pendingCommentLikeUUIDs, t, user]
   );
 
   const handleReplyToggleClick = React.useCallback(
@@ -439,7 +445,7 @@ export default function BoardDetailScreen() {
 
     const nextReply = replyText.trim();
     if (!nextReply) {
-      showAlert('대댓글을 입력해주세요.');
+      showAlert(t('alerts.replyEmpty'));
       return;
     }
 
@@ -459,11 +465,11 @@ export default function BoardDetailScreen() {
       setActiveReplyParentUUID(null);
       Keyboard.dismiss();
     } catch {
-      showAlert('대댓글 작성 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.replyFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setReplySubmittingParentUUID(null);
     }
-  }, [activeReplyParentUUID, boardUUID, replySubmittingParentUUID, replyText, user]);
+  }, [activeReplyParentUUID, boardUUID, replySubmittingParentUUID, replyText, t, user]);
 
   const handleCommentDeleteClick = React.useCallback(
     async (commentUUID: string) => {
@@ -482,12 +488,12 @@ export default function BoardDetailScreen() {
         setBoard(nextBoard);
         setComments(nextComments);
       } catch {
-        showAlert('댓글 삭제 실패', '잠시 후 다시 시도해주세요.');
+        showAlert(t('alerts.commentDeleteFailed'), t('common:errors.tryAgainLater'));
       } finally {
         setDeletingCommentUUID(null);
       }
     },
-    [boardUUID, deletingCommentUUID, user]
+    [boardUUID, deletingCommentUUID, t, user]
   );
 
   if (!board && !isBoardLoading) {
@@ -495,7 +501,7 @@ export default function BoardDetailScreen() {
       <ErrorState
         topInset={insets.top}
         bottomInset={insets.bottom}
-        message={errorMessage ?? '게시글을 불러오지 못했습니다.'}
+        message={t(errorMessageKey ?? 'detail.loadError')}
         onRetry={() => {
           void loadBoard();
           void loadComments();
@@ -520,7 +526,7 @@ export default function BoardDetailScreen() {
                 hitSlop={4}
               >
                 <ArrowLeftIcon className="text-black" size={20} />
-                <Text className="text-black text-body03">이전</Text>
+                <Text className="text-black text-body03">{t('detail.back')}</Text>
               </TouchableOpacity>
 
               {/* 신고, 차단 더보기 버튼 (내가 작성한 게시글은 표시하지 않음) */}
@@ -533,10 +539,14 @@ export default function BoardDetailScreen() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onPress={handleReportPress}>
-                      <Text className="px-2 py-1 text-grey-30 text-caption02">신고</Text>
+                      <Text className="px-2 py-1 text-grey-30 text-caption02">
+                        {t('detail.report')}
+                      </Text>
                     </DropdownMenuItem>
                     <DropdownMenuItem onPress={handleBlockPress}>
-                      <Text className="px-2 py-1 text-grey-30 text-caption02">차단</Text>
+                      <Text className="px-2 py-1 text-grey-30 text-caption02">
+                        {t('detail.block')}
+                      </Text>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -601,7 +611,7 @@ export default function BoardDetailScreen() {
                     disabled={isLikePending}
                   >
                     <Text className="text-grey-40 text-body04">
-                      {isLikePending ? '처리 중...' : '좋아요'}
+                      {isLikePending ? t('detail.processing') : t('detail.like')}
                     </Text>
                     <HeartIcon
                       filled={board.liked}
@@ -615,12 +625,16 @@ export default function BoardDetailScreen() {
                     <View className="flex-row items-center gap-5">
                       {board.canEdit ? (
                         <TouchableOpacity onPress={handleEditPress}>
-                          <Text className="text-grey-40 text-body05">수정</Text>
+                          <Text className="text-grey-40 text-body05">
+                            {t('common:actions.edit')}
+                          </Text>
                         </TouchableOpacity>
                       ) : null}
                       {board.canDelete ? (
                         <TouchableOpacity onPress={() => setDeleteDialogOpen(true)}>
-                          <Text className="text-grey-40 text-body05">삭제</Text>
+                          <Text className="text-grey-40 text-body05">
+                            {t('common:actions.delete')}
+                          </Text>
                         </TouchableOpacity>
                       ) : null}
                     </View>
@@ -633,7 +647,7 @@ export default function BoardDetailScreen() {
 
             {/* 댓글 */}
             <View className="px-4 pt-5">
-              <Text className="mb-2 text-black text-body02">댓글</Text>
+              <Text className="mb-2 text-black text-body02">{t('detail.comments')}</Text>
 
               {isCommentsLoading ? (
                 <View className="mt-2 gap-5">
@@ -686,14 +700,14 @@ export default function BoardDetailScreen() {
                 <View className="gap-[14px]">
                   <View className="h-[129px] items-center justify-center rounded-[4px] border border-grey-10 bg-white px-4">
                     <Text className="text-center text-grey-30 text-body05">
-                      로그인 후 이용 가능합니다.
+                      {t('loginRequired.message')}
                     </Text>
                   </View>
                   <Button
                     onPress={() => router.push('/login')}
                     className="h-[48px] rounded-[8px] bg-blue-35"
                   >
-                    <Text className="text-white">Thingo 로그인하기</Text>
+                    <Text className="text-white">{t('loginRequired.button')}</Text>
                   </Button>
                 </View>
               )}
@@ -708,10 +722,10 @@ export default function BoardDetailScreen() {
           <DialogContent className="mx-6 w-[320px] max-w-[320px] gap-4 rounded-xl border-none py-[24px]">
             <DialogHeader className="gap-1">
               <DialogTitle className="text-center text-black text-body03">
-                게시글을 삭제하시겠습니까?
+                {t('deleteDialog.title')}
               </DialogTitle>
               <DialogDescription className="text-center text-grey-80 text-body06">
-                삭제한 게시글과 댓글은 복구할 수 없습니다.
+                {t('deleteDialog.description')}
               </DialogDescription>
             </DialogHeader>
 
@@ -721,7 +735,7 @@ export default function BoardDetailScreen() {
                 className="h-[36px] flex-1 items-center justify-center rounded-xl bg-grey-10"
                 disabled={isBoardDeleting}
               >
-                <Text className="text-black text-body06">취소</Text>
+                <Text className="text-black text-body06">{t('common:actions.cancel')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -730,7 +744,7 @@ export default function BoardDetailScreen() {
                 disabled={isBoardDeleting}
               >
                 <Text className="text-white text-body06">
-                  {isBoardDeleting ? '삭제 중...' : '삭제'}
+                  {isBoardDeleting ? t('deleteDialog.deleting') : t('common:actions.delete')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -743,15 +757,13 @@ export default function BoardDetailScreen() {
             <View className="gap-4">
               <View>
                 <DialogTitle className="text-center leading-normal text-grey-80 text-body04">
-                  {`'${board?.author}' 차단하시겠어요?`}
+                  {t('blockDialog.title', { name: board?.author })}
                 </DialogTitle>
                 <Text className="text-center text-grey-80 text-caption02">
-                  {
-                    '차단하면 이 사용자가 작성한 모든 게시판 글과\n댓글, 명지도 리뷰가 즉시 숨겨집니다.'
-                  }
+                  {t('blockDialog.description')}
                 </Text>
                 <Text className="text-center text-grey-40 text-caption04">
-                  (상대방에게는 차단 사실을 알리지 않아요.)
+                  {t('blockDialog.notice')}
                 </Text>
               </View>
               <View className="flex-row gap-2">
@@ -761,14 +773,14 @@ export default function BoardDetailScreen() {
                   onPress={() => setBlockDialogOpen(false)}
                   disabled={isBoardBlocking}
                 >
-                  <Text>취소</Text>
+                  <Text>{t('common:actions.cancel')}</Text>
                 </Button>
                 <Button
                   className="h-9 flex-1 py-0"
                   onPress={handleBlockConfirm}
                   disabled={isBoardBlocking}
                 >
-                  <Text>{isBoardBlocking ? '차단 중...' : '차단'}</Text>
+                  <Text>{isBoardBlocking ? t('blockDialog.blocking') : t('detail.block')}</Text>
                 </Button>
               </View>
             </View>
@@ -791,7 +803,7 @@ export default function BoardDetailScreen() {
             </TouchableOpacity>
           </View>
           <View className="mt-[18px] flex-row items-center gap-1 px-4">
-            <Text className="text-grey-80 text-body02">신고 사유를 알려주세요.</Text>
+            <Text className="text-grey-80 text-body02">{t('report.title')}</Text>
             <Text className="text-error text-body02">*</Text>
           </View>
 
@@ -801,9 +813,11 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'COMMERCIAL_AD'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">상업적 광고 및 홍보성</Text>
+              <Text className="text-grey-60 text-body05">
+                {t('report.reasons.commercialAd.title')}
+              </Text>
               <Text className="text-grey-40 text-caption02">
-                영리 목적의 홍보·판매, 타 서비스나 사이트 가입 유도
+                {t('report.reasons.commercialAd.description')}
               </Text>
             </View>
           </TouchableOpacity>
@@ -814,9 +828,11 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'INAPPROPRIATE'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">주제 및 서비스 성격에 부적절함</Text>
+              <Text className="text-grey-60 text-body05">
+                {t('report.reasons.inappropriate.title')}
+              </Text>
               <Text className="text-grey-40 text-caption02">
-                게시판 주제나 장소와 무관한 내용, 무의미한 초성·도배·낚시
+                {t('report.reasons.inappropriate.description')}
               </Text>
             </View>
           </TouchableOpacity>
@@ -827,9 +843,9 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'ABUSE'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">욕설/비하/인신공격</Text>
+              <Text className="text-grey-60 text-body05">{t('report.reasons.abuse.title')}</Text>
               <Text className="text-grey-40 text-caption02">
-                특정인이나 단체에 대한 비방, 명예훼손, 학우 간 분란 조장
+                {t('report.reasons.abuse.description')}
               </Text>
             </View>
           </TouchableOpacity>
@@ -840,9 +856,9 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'OBSCENE'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">음란성/불건전한 내용</Text>
+              <Text className="text-grey-60 text-body05">{t('report.reasons.obscene.title')}</Text>
               <Text className="text-grey-40 text-caption02">
-                선정적인 내용, 불건전한 만남 유도, 불법촬영물 등 유통
+                {t('report.reasons.obscene.description')}
               </Text>
             </View>
           </TouchableOpacity>
@@ -853,9 +869,11 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'PRIVACY_SCAM'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">개인정보 노출 및 사칭/사기</Text>
+              <Text className="text-grey-60 text-body05">
+                {t('report.reasons.privacyScam.title')}
+              </Text>
               <Text className="text-grey-40 text-caption02">
-                개인 실명·연락처·SNS ID 노출, 관리자 사칭, 사기 의심
+                {t('report.reasons.privacyScam.description')}
               </Text>
             </View>
           </TouchableOpacity>
@@ -866,7 +884,7 @@ export default function BoardDetailScreen() {
           >
             <RadioIcon size={20} checked={selectedReportReasonId === 'ETC'} />
             <View className="flex-1 gap-1">
-              <Text className="text-grey-60 text-body05">기타</Text>
+              <Text className="text-grey-60 text-body05">{t('report.reasons.etc.title')}</Text>
             </View>
           </TouchableOpacity>
 
@@ -878,7 +896,7 @@ export default function BoardDetailScreen() {
                 className="h-[96px] py-0 font-pretendard text-black text-body05"
                 value={reportEtcText}
                 onChangeText={setReportEtcText}
-                placeholder="신고 사유를 입력해주세요."
+                placeholder={t('report.etcPlaceholder')}
                 placeholderTextColor="#909499"
                 maxLength={REPORT_ETC_MAX_LENGTH}
               />
@@ -899,7 +917,9 @@ export default function BoardDetailScreen() {
                 : selectedReportReasonId === null)
             }
           >
-            <Text className="text-white">{isReportSubmitting ? '신고 중...' : '신고하기'}</Text>
+            <Text className="text-white">
+              {isReportSubmitting ? t('report.submitting') : t('report.submit')}
+            </Text>
           </Button>
         </View>
       </BottomSheetModal>
@@ -929,12 +949,13 @@ function ErrorState({
   message: string;
   onRetry: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <View className="flex-1 bg-white" style={{ paddingTop: topInset }}>
       <View className="flex-1 items-center justify-center gap-4 px-4">
         <Text className="text-center text-black text-body04">{message}</Text>
         <Button onPress={onRetry} className="rounded-xl px-5">
-          <Text>다시 시도</Text>
+          <Text>{t('actions.retry')}</Text>
         </Button>
       </View>
     </View>
@@ -946,7 +967,7 @@ function CommentComposer({
   isSubmitting,
   onChange,
   onSubmit,
-  placeholder = '댓글을 작성해주세요.',
+  placeholder,
 }: {
   value: string;
   isSubmitting: boolean;
@@ -954,6 +975,7 @@ function CommentComposer({
   onSubmit: () => void;
   placeholder?: string;
 }) {
+  const { t } = useTranslation('posts');
   const trimmedValue = value.trim();
 
   return (
@@ -965,7 +987,7 @@ function CommentComposer({
           className="max-h-[84px] min-h-[21px] py-0 pe-10 font-pretendard text-black text-body05"
           value={value}
           onChangeText={onChange}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t('comment.placeholder')}
           placeholderTextColor="#909499"
           maxLength={COMMENT_MAX_LENGTH}
         />
@@ -1028,6 +1050,7 @@ function CommentThread({
   onReplyTextChange: (nextValue: string) => void;
   onReplySubmit: () => void;
 }) {
+  const { t } = useTranslation('posts');
   const hasReplies = comment.replies.length > 0;
   const canDelete = currentUserNickname === comment.nickname;
   const isDeleting = deletingCommentUUID === comment.commentUUID;
@@ -1117,7 +1140,7 @@ function CommentThread({
           isSubmitting={isReplySubmitting}
           onChange={onReplyTextChange}
           onSubmit={onReplySubmit}
-          placeholder="답글을 작성해주세요."
+          placeholder={t('comment.replyPlaceholder')}
         />
       ) : null}
 
@@ -1152,7 +1175,7 @@ function CommentThread({
                 isSubmitting={isReplySubmitting}
                 onChange={onReplyTextChange}
                 onSubmit={onReplySubmit}
-                placeholder="답글을 작성해주세요."
+                placeholder={t('comment.replyPlaceholder')}
               />
             ) : null}
           </View>
@@ -1163,8 +1186,12 @@ function CommentThread({
 }
 
 function CommentAvatar({ nickname }: { nickname: string }) {
+  const { t } = useTranslation('posts');
   return (
-    <View className="h-10 w-10 rounded-full bg-grey-20" accessibilityLabel={`${nickname} 프로필`} />
+    <View
+      className="h-10 w-10 rounded-full bg-grey-20"
+      accessibilityLabel={t('comment.avatarLabel', { nickname })}
+    />
   );
 }
 

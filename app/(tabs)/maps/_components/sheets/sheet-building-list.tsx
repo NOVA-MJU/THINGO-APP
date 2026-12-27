@@ -5,6 +5,7 @@ import { Text } from '@/components/ui/text';
 import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import { Fragment, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import FavoriteSaveSheet, { type FavoriteSaveSheetHandle } from './favorite-save-sheet';
 
@@ -24,6 +25,7 @@ export default function BuildingListSheet({
   isFetchingNextPage,
   isLoading,
 }: BuildingListSheetProps) {
+  const { t } = useTranslation('maps');
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
   const favoriteSaveSheetRef = useRef<FavoriteSaveSheetHandle>(null);
@@ -65,7 +67,7 @@ export default function BuildingListSheet({
   if (buildings.length === 0) {
     return (
       <View className="items-center px-4 py-10">
-        <Text className="text-grey-40 text-body04">표시할 건물이 없습니다.</Text>
+        <Text className="text-grey-40 text-body04">{t('buildingList.empty')}</Text>
       </View>
     );
   }
@@ -93,7 +95,9 @@ export default function BuildingListSheet({
                   ) : building.location ? (
                     <View className="flex-row items-center gap-1">
                       <View className="rounded bg-grey-02 px-1">
-                        <Text className="text-grey-60 text-caption02">도로명</Text>
+                        <Text className="text-grey-60 text-caption02">
+                          {t('place.roadAddress')}
+                        </Text>
                       </View>
                       <Text className="text-grey-80 text-caption02" numberOfLines={1}>
                         {building.location}
@@ -107,7 +111,7 @@ export default function BuildingListSheet({
               </View>
               <View className="mt-2.5 flex-row items-center">
                 <Text className="text-grey-40 text-body04">
-                  {building.operatingStatus || '운영 정보 없음'}
+                  {building.operatingStatus || t('place.noOperatingInfo')}
                 </Text>
                 {building.distanceMeters != null && (
                   <>

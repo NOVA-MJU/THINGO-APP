@@ -1,3 +1,4 @@
+import type koMaps from '@/locales/ko/maps.json';
 import { ComponentType } from 'react';
 import {
   BankIcon,
@@ -29,9 +30,13 @@ import {
   TruckIcon,
 } from '@/components/icons/map';
 
+// 칩·분류 이름은 화면 언어로 보여주므로 번역 키(locales/<언어>/maps.json categories)를 두고 렌더할 때 t로 바꾼다
+type ChipLabelKey = `categories.chips.${keyof (typeof koMaps)['categories']['chips']}`;
+type CategoryLabelKey = `categories.groups.${keyof (typeof koMaps)['categories']['groups']}`;
+
 export interface Chip {
   id: string;
-  label: string;
+  labelKey: ChipLabelKey;
   Icon: ComponentType<{ size?: number; className?: string }>;
   // assets/map-markers의 CATEGORY_MARKER_IMAGES / lib/maps/icons.ts의 ICONS_BY_KEY와 동일한 키.
   iconKey: string;
@@ -39,7 +44,7 @@ export interface Chip {
 
 export interface Category {
   id: string;
-  label: string;
+  labelKey: CategoryLabelKey;
   iconClassName: string;
   chips: Chip[];
 }
@@ -47,17 +52,32 @@ export interface Category {
 const CATEGORIES: Category[] = [
   {
     id: 'food',
-    label: '식사 (F&B)',
+    labelKey: 'categories.groups.food',
     iconClassName: 'text-[#F57F36]',
     chips: [
-      { id: 'daedong', label: '대동명지도', Icon: MyeongwolIcon, iconKey: 'MyeongwolIcon' },
-      { id: 'cafeteria', label: '학생식당', Icon: CafeteriaIcon, iconKey: 'CafeteriaIcon' },
-      { id: 'restaurant', label: '음식점', Icon: RestaurantIcon, iconKey: 'RestaurantIcon' },
-      { id: 'cafe', label: '카페', Icon: CafeIcon, iconKey: 'CafeIcon' },
-      { id: 'truck', label: '야식트럭', Icon: TruckIcon, iconKey: 'TruckIcon' },
+      {
+        id: 'daedong',
+        labelKey: 'categories.chips.daedong',
+        Icon: MyeongwolIcon,
+        iconKey: 'MyeongwolIcon',
+      },
+      {
+        id: 'cafeteria',
+        labelKey: 'categories.chips.cafeteria',
+        Icon: CafeteriaIcon,
+        iconKey: 'CafeteriaIcon',
+      },
+      {
+        id: 'restaurant',
+        labelKey: 'categories.chips.restaurant',
+        Icon: RestaurantIcon,
+        iconKey: 'RestaurantIcon',
+      },
+      { id: 'cafe', labelKey: 'categories.chips.cafe', Icon: CafeIcon, iconKey: 'CafeIcon' },
+      { id: 'truck', labelKey: 'categories.chips.truck', Icon: TruckIcon, iconKey: 'TruckIcon' },
       {
         id: 'convenience-store',
-        label: '편의점',
+        labelKey: 'categories.chips.convenienceStore',
         Icon: ConvenienceStoreIcon,
         iconKey: 'ConvenienceStoreIcon',
       },
@@ -65,59 +85,129 @@ const CATEGORIES: Category[] = [
   },
   {
     id: 'study',
-    label: '학습 및 휴식 (Study/Rest)',
+    labelKey: 'categories.groups.study',
     iconClassName: 'text-[#EDAE26]',
     chips: [
-      { id: 'lounge', label: '라운지', Icon: LoungeIcon, iconKey: 'LoungeIcon' },
-      { id: 'reading-room', label: '열람실', Icon: ReadingRoomIcon, iconKey: 'ReadingRoomIcon' },
-      { id: 'study-room', label: '스터디룸', Icon: StudyRoomIcon, iconKey: 'StudyRoomIcon' },
-      { id: 'gym', label: '운동 시설', Icon: GymIcon, iconKey: 'GymIcon' },
-      { id: 'break-room', label: '휴게실', Icon: BreakRoomIcon, iconKey: 'BreakRoomIcon' },
-      { id: 'terrace', label: '테라스', Icon: TerraceIcon, iconKey: 'TerraceIcon' },
-      { id: 'club-room', label: '동아리방', Icon: ClubRoomIcon, iconKey: 'ClubRoomIcon' },
+      {
+        id: 'lounge',
+        labelKey: 'categories.chips.lounge',
+        Icon: LoungeIcon,
+        iconKey: 'LoungeIcon',
+      },
+      {
+        id: 'reading-room',
+        labelKey: 'categories.chips.readingRoom',
+        Icon: ReadingRoomIcon,
+        iconKey: 'ReadingRoomIcon',
+      },
+      {
+        id: 'study-room',
+        labelKey: 'categories.chips.studyRoom',
+        Icon: StudyRoomIcon,
+        iconKey: 'StudyRoomIcon',
+      },
+      { id: 'gym', labelKey: 'categories.chips.gym', Icon: GymIcon, iconKey: 'GymIcon' },
+      {
+        id: 'break-room',
+        labelKey: 'categories.chips.breakRoom',
+        Icon: BreakRoomIcon,
+        iconKey: 'BreakRoomIcon',
+      },
+      {
+        id: 'terrace',
+        labelKey: 'categories.chips.terrace',
+        Icon: TerraceIcon,
+        iconKey: 'TerraceIcon',
+      },
+      {
+        id: 'club-room',
+        labelKey: 'categories.chips.clubRoom',
+        Icon: ClubRoomIcon,
+        iconKey: 'ClubRoomIcon',
+      },
     ],
   },
   {
     id: 'convenience',
-    label: '편의 (Convenience)',
+    labelKey: 'categories.groups.convenience',
     iconClassName: 'text-blue-20',
     chips: [
-      { id: 'printer', label: '프린터', Icon: PrinterIcon, iconKey: 'PrinterIcon' },
+      {
+        id: 'printer',
+        labelKey: 'categories.chips.printer',
+        Icon: PrinterIcon,
+        iconKey: 'PrinterIcon',
+      },
       {
         id: 'certificate-kiosk',
-        label: '자동증명발급기',
+        labelKey: 'categories.chips.certificateKiosk',
         Icon: CertificateKioskIcon,
         iconKey: 'CertificateKioskIcon',
       },
-      { id: 'bank', label: '은행·ATM', Icon: BankIcon, iconKey: 'BankIcon' },
-      { id: 'mail', label: '우편', Icon: MailIcon, iconKey: 'MailIcon' },
-      { id: 'smoking', label: '흡연 부스', Icon: SmokingIcon, iconKey: 'SmokingIcon' },
-      { id: 'power-bank', label: '보조배터리', Icon: PowerBankIcon, iconKey: 'PowerBankIcon' },
-      { id: 'restroom', label: '화장실', Icon: RestroomIcon, iconKey: 'RestroomIcon' },
+      { id: 'bank', labelKey: 'categories.chips.bank', Icon: BankIcon, iconKey: 'BankIcon' },
+      { id: 'mail', labelKey: 'categories.chips.mail', Icon: MailIcon, iconKey: 'MailIcon' },
+      {
+        id: 'smoking',
+        labelKey: 'categories.chips.smoking',
+        Icon: SmokingIcon,
+        iconKey: 'SmokingIcon',
+      },
+      {
+        id: 'power-bank',
+        labelKey: 'categories.chips.powerBank',
+        Icon: PowerBankIcon,
+        iconKey: 'PowerBankIcon',
+      },
+      {
+        id: 'restroom',
+        labelKey: 'categories.chips.restroom',
+        Icon: RestroomIcon,
+        iconKey: 'RestroomIcon',
+      },
     ],
   },
   {
     id: 'map-guide',
-    label: '건물·이동 (Map Guide)',
+    labelKey: 'categories.groups.mapGuide',
     iconClassName: 'text-[#34AA6F]',
     chips: [
-      { id: 'building', label: '건물', Icon: BuildingIcon, iconKey: 'BuildingIcon' },
-      { id: 'parking', label: '주차장', Icon: ParkingIcon, iconKey: 'ParkingIcon' },
+      {
+        id: 'building',
+        labelKey: 'categories.chips.building',
+        Icon: BuildingIcon,
+        iconKey: 'BuildingIcon',
+      },
+      {
+        id: 'parking',
+        labelKey: 'categories.chips.parking',
+        Icon: ParkingIcon,
+        iconKey: 'ParkingIcon',
+      },
       {
         id: 'campus-entrance',
-        label: '캠퍼스 출입구',
+        labelKey: 'categories.chips.campusEntrance',
         Icon: CampusEntranceIcon,
         iconKey: 'CampusEntranceIcon',
       },
       {
         id: 'building-entrance',
-        label: '건물 출입구',
+        labelKey: 'categories.chips.buildingEntrance',
         Icon: BuildingEntranceIcon,
         iconKey: 'BuildingEntranceIcon',
       },
-      { id: 'corridor', label: '건물 통로', Icon: CorridorIcon, iconKey: 'CorridorIcon' },
-      { id: 'shortcut', label: '지름길', Icon: ShortcutIcon, iconKey: 'ShortcutIcon' },
-      { id: 'bus', label: '버스', Icon: BusIcon, iconKey: 'BusIcon' },
+      {
+        id: 'corridor',
+        labelKey: 'categories.chips.corridor',
+        Icon: CorridorIcon,
+        iconKey: 'CorridorIcon',
+      },
+      {
+        id: 'shortcut',
+        labelKey: 'categories.chips.shortcut',
+        Icon: ShortcutIcon,
+        iconKey: 'ShortcutIcon',
+      },
+      { id: 'bus', labelKey: 'categories.chips.bus', Icon: BusIcon, iconKey: 'BusIcon' },
     ],
   },
 ];

@@ -1,83 +1,113 @@
-export const DEPARTMENT_OPTIONS = [
+import i18n from '@/lib/i18n';
+
+// 서버에 보내는 단과대·학과 값(영문 enum). 화면 이름은 locales/<언어>/departments.json에서 값으로 찾는다
+const COLLEGE_DEPARTMENT_VALUES = [
   {
-    college: { value: 'HUMANITIES', label: '인문대학' },
+    college: 'HUMANITIES',
     departments: [
-      { label: '아시아·중동어문학부', value: 'ASIA_MIDDLE_EAST_LANGUAGES' },
-      { label: '중어중문학전공', value: 'CHINESE_LITERATURE' },
-      { label: '일어일문학전공', value: 'JAPANESE_LITERATURE' },
-      { label: '아랍지역학전공', value: 'ARABIC_STUDIES' },
-      { label: '글로벌한국어학전공', value: 'KOREAN_STUDIES' },
-      { label: '인문콘텐츠학부', value: 'CULTURAL_CONTENT_STUDIES' },
-      { label: '국어국문학전공', value: 'KOREAN_LITERATURE' },
-      { label: '영어영문학전공', value: 'ENGLISH_LITERATURE' },
-      { label: '미술사·역사학전공', value: 'ART_HISTORY' },
-      { label: '미술사학과', value: 'ART_HISTORY_DEPARTMENT' },
-      { label: '사학과', value: 'HISTORY_DEPARTMENT' },
-      { label: '문헌정보학전공', value: 'LIBRARY_SCIENCE' },
-      { label: '글로벌문화콘텐츠학전공', value: 'GLOBAL_CULTURAL_CONTENT_STUDIES' },
-      { label: '문예창작학과', value: 'CREATIVE_WRITING' },
-      { label: '철학과', value: 'PHILOSOPHY' },
+      'ASIA_MIDDLE_EAST_LANGUAGES',
+      'CHINESE_LITERATURE',
+      'JAPANESE_LITERATURE',
+      'ARABIC_STUDIES',
+      'KOREAN_STUDIES',
+      'CULTURAL_CONTENT_STUDIES',
+      'KOREAN_LITERATURE',
+      'ENGLISH_LITERATURE',
+      'ART_HISTORY',
+      'ART_HISTORY_DEPARTMENT',
+      'HISTORY_DEPARTMENT',
+      'LIBRARY_SCIENCE',
+      'GLOBAL_CULTURAL_CONTENT_STUDIES',
+      'CREATIVE_WRITING',
+      'PHILOSOPHY',
     ],
   },
   {
-    college: { value: 'SOCIAL_SCIENCES', label: '사회과학대학' },
+    college: 'SOCIAL_SCIENCES',
     departments: [
-      { label: '공공인재학부', value: 'SCHOOL_OF_PUBLIC_SERVICE' },
-      { label: '행정학전공', value: 'PUBLIC_ADMINISTRATION' },
-      { label: '정치외교학전공', value: 'POLITICAL_DIPLOMACY' },
-      { label: '경상·통계학부', value: 'ECONOMICS_STATISTICS' },
-      { label: '경제학전공', value: 'ECONOMICS' },
-      { label: '국제통상학전공', value: 'INTERNATIONAL_TRADE' },
-      { label: '응용통계학전공', value: 'APPLIED_STATISTICS' },
-      { label: '법학과', value: 'LAW' },
+      'SCHOOL_OF_PUBLIC_SERVICE',
+      'PUBLIC_ADMINISTRATION',
+      'POLITICAL_DIPLOMACY',
+      'ECONOMICS_STATISTICS',
+      'ECONOMICS',
+      'INTERNATIONAL_TRADE',
+      'APPLIED_STATISTICS',
+      'LAW',
     ],
   },
   {
-    college: { value: 'BUSINESS', label: '경영대학' },
+    college: 'BUSINESS',
     departments: [
-      { label: '경영학부', value: 'BUSINESS_DEPARTMENT' },
-      { label: '경영학전공', value: 'BUSINESS_ADMINISTRATION' },
-      { label: '글로벌비즈니스학전공', value: 'GLOBAL_BUSINESS_STUDIES' },
-      { label: '경영정보학과', value: 'MANAGEMENT_INFORMATION_SYSTEMS' },
+      'BUSINESS_DEPARTMENT',
+      'BUSINESS_ADMINISTRATION',
+      'GLOBAL_BUSINESS_STUDIES',
+      'MANAGEMENT_INFORMATION_SYSTEMS',
     ],
   },
   {
-    college: { value: 'MEDIA_HUMANLIFE', label: '미디어·휴먼라이프대학' },
+    college: 'MEDIA_HUMANLIFE',
     departments: [
-      { label: '디지털미디어학부', value: 'DIGITAL_MEDIA_STUDIES' },
-      { label: '청소년지도·아동학부', value: 'YOUTH_GUIDANCE_CHILD_STUDIES' },
-      { label: '청소년지도학전공', value: 'YOUTH_GUIDANCE_STUDIES' },
-      { label: '아동학전공', value: 'CHILD_STUDIES' },
+      'DIGITAL_MEDIA_STUDIES',
+      'YOUTH_GUIDANCE_CHILD_STUDIES',
+      'YOUTH_GUIDANCE_STUDIES',
+      'CHILD_STUDIES',
     ],
   },
   {
-    college: { value: 'AI_SOFTWARE', label: '인공지능·소프트웨어융합대학' },
+    college: 'AI_SOFTWARE',
     departments: [
-      { label: '융합소프트웨어학부', value: 'CONVERGENT_SOFTWARE_STUDIES' },
-      { label: '응용소프트웨어전공', value: 'APPLICATION_SOFTWARE' },
-      { label: '데이터사이언스전공', value: 'DATA_SCIENCE' },
-      { label: '인공지능전공', value: 'AI' },
-      { label: '디지털콘텐츠디자인학과', value: 'DIGITAL_CONTENT_DESIGN_STUDIES' },
+      'CONVERGENT_SOFTWARE_STUDIES',
+      'APPLICATION_SOFTWARE',
+      'DATA_SCIENCE',
+      'AI',
+      'DIGITAL_CONTENT_DESIGN_STUDIES',
     ],
   },
   {
-    college: { value: 'FUTURE_CONVERGENCE', label: '미래융합대학' },
+    college: 'FUTURE_CONVERGENCE',
     departments: [
-      { label: '창의융합인재학부', value: 'CREATIVE_CONVERGENCE_TALENT_DEPARTMENT' },
-      { label: '사회복지학과', value: 'SOCIAL_WELFARE' },
-      { label: '부동산학과', value: 'REAL_ESTATE' },
-      { label: '법무행정학과', value: 'LAW_ADMINISTRATION' },
-      { label: '심리치료학과', value: 'PSYCHOLOGY_THERAPY' },
-      { label: '미래융합경영학과', value: 'FUTURE_CONVERGENCE_BUSINESS' },
-      { label: '멀티디자인학과', value: 'MULTI_DESIGN' },
-      { label: '회계세무학과', value: 'ACCOUNTING_TAXATION' },
-      { label: '계약학과', value: 'CONTRACT' },
+      'CREATIVE_CONVERGENCE_TALENT_DEPARTMENT',
+      'SOCIAL_WELFARE',
+      'REAL_ESTATE',
+      'LAW_ADMINISTRATION',
+      'PSYCHOLOGY_THERAPY',
+      'FUTURE_CONVERGENCE_BUSINESS',
+      'MULTI_DESIGN',
+      'ACCOUNTING_TAXATION',
+      'CONTRACT',
     ],
   },
   {
-    college: { value: 'HONOR', label: '아너칼리지(전공자유대학)' },
-    departments: [{ label: '자율전공학부(인문)', value: 'FREE_MAJOR' }],
+    college: 'HONOR',
+    departments: ['FREE_MAJOR'],
   },
-];
+] as const;
+
+type CollegeValue = (typeof COLLEGE_DEPARTMENT_VALUES)[number]['college'];
+type DepartmentValue = (typeof COLLEGE_DEPARTMENT_VALUES)[number]['departments'][number];
+
+export function getCollegeLabel(college: CollegeValue): string {
+  return i18n.t(`departments:colleges.${college}`);
+}
+
+export function getDepartmentLabel(department: DepartmentValue): string {
+  return i18n.t(`departments:departments.${department}`);
+}
+
+// label은 읽을 때마다 지금 언어로 번역한다. 화면은 렌더 중에 읽으므로 언어를 바꾸면 새 이름이 나온다
+export const DEPARTMENT_OPTIONS = COLLEGE_DEPARTMENT_VALUES.map(({ college, departments }) => ({
+  college: {
+    value: college,
+    get label() {
+      return getCollegeLabel(college);
+    },
+  },
+  departments: departments.map((department) => ({
+    value: department,
+    get label() {
+      return getDepartmentLabel(department);
+    },
+  })),
+}));
 
 export const COLLEGE_OPTIONS = DEPARTMENT_OPTIONS.map((d) => d.college);

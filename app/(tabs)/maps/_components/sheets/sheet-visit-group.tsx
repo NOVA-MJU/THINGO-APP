@@ -3,10 +3,12 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useLibraryPhotoUri } from '@/hooks/use-place-photos';
 import type { VisitedPlace } from '@/hooks/use-visited-places';
+import i18n from '@/lib/i18n';
 import { formatMapDistance, formatVisitDate } from '@/lib/maps/format';
 import { distanceMeters, type GeoPoint } from '@/lib/photo-location';
 import { ChevronRight } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { NativeViewGestureHandler } from 'react-native-gesture-handler';
 
@@ -34,6 +36,7 @@ export default function VisitGroupSheet({
   onSelect: (visit: VisitedPlace) => void;
   onClose: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const sortedVisits = [...visits].sort(
     (first, second) => distanceMeters(first, center) - distanceMeters(second, center)
   );
@@ -52,7 +55,7 @@ export default function VisitGroupSheet({
         </View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('common:actions.close')}
           hitSlop={4}
           onPress={onClose}
           className="h-7 w-7 items-center justify-center rounded-full bg-grey-02"
@@ -74,7 +77,7 @@ export default function VisitGroupSheet({
             <TouchableOpacity
               key={photo.id}
               accessibilityRole="button"
-              accessibilityLabel="이 사진을 찍은 곳으로 지도 옮기기"
+              accessibilityLabel={t('visitGroup.moveToPhotoAccessibilityLabel')}
               activeOpacity={0.8}
               onPress={() => onSelect(photo.visit)}
             >
@@ -104,7 +107,7 @@ export default function VisitGroupSheet({
               </Text>
               <Text className="text-grey-40 text-caption02" numberOfLines={1}>
                 {[
-                  `사진 ${visit.photos.length}장`,
+                  t('photoCount', { count: visit.photos.length }),
                   formatVisitDate(visit.lastVisitAt),
                   formatMapDistance(distanceMeters(visit, center)),
                 ]
@@ -125,9 +128,12 @@ export default function VisitGroupSheet({
 function expectedPlaceTitle(visit: VisitedPlace) {
   const buildingPlaces = visit.candidates.filter((candidate) => candidate.inBuilding);
   const [expected] = buildingPlaces;
-  if (!expected) return `사진 ${visit.photos.length}장`;
+  if (!expected) return i18n.t('reviews:photoCount', { count: visit.photos.length });
   return buildingPlaces.length > 1
-    ? `${expected.name} 외 ${buildingPlaces.length - 1}곳`
+    ? i18n.t('reviews:visitGroup.placeAndOthers', {
+        placeName: expected.name,
+        count: buildingPlaces.length - 1,
+      })
     : expected.name;
 }
 

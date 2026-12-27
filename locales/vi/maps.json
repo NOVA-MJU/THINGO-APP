@@ -1,0 +1,182 @@
+{
+  "categories": {
+    "groups": {
+      "food": "Ăn uống",
+      "study": "Học tập & nghỉ ngơi",
+      "convenience": "Tiện ích",
+      "mapGuide": "Tòa nhà & di chuyển"
+    },
+    "chips": {
+      "daedong": "Bản đồ Daedong",
+      "cafeteria": "Căng tin",
+      "restaurant": "Nhà hàng",
+      "cafe": "Quán cà phê",
+      "truck": "Xe đồ ăn đêm",
+      "convenienceStore": "Cửa hàng tiện lợi",
+      "lounge": "Phòng chờ",
+      "readingRoom": "Phòng đọc",
+      "studyRoom": "Phòng học nhóm",
+      "gym": "Phòng tập",
+      "breakRoom": "Phòng nghỉ",
+      "terrace": "Sân thượng",
+      "clubRoom": "Phòng câu lạc bộ",
+      "printer": "Máy in",
+      "certificateKiosk": "Máy cấp giấy chứng nhận",
+      "bank": "Ngân hàng & ATM",
+      "mail": "Bưu điện",
+      "smoking": "Khu hút thuốc",
+      "powerBank": "Sạc dự phòng",
+      "restroom": "Nhà vệ sinh",
+      "building": "Tòa nhà",
+      "parking": "Bãi đỗ xe",
+      "campusEntrance": "Cổng trường",
+      "buildingEntrance": "Lối vào tòa nhà",
+      "corridor": "Lối đi giữa tòa nhà",
+      "shortcut": "Đường tắt",
+      "bus": "Xe buýt"
+    }
+  },
+  "daedongCategories": {
+    "korean": "Món Hàn",
+    "cafeDessert": "Cà phê & tráng miệng",
+    "bar": "Quán nhậu",
+    "meat": "Thịt nướng",
+    "snack": "Đồ ăn nhanh",
+    "japanese": "Món Nhật",
+    "chinese": "Món Trung",
+    "westernAsian": "Món Âu & Á"
+  },
+  "buildingLabel": {
+    "library": "Thư viện"
+  },
+  "quickTooltip": {
+    "food": "Chưa biết ăn gì?\nXem quán Myeongwol chọn!",
+    "rest": "Giờ trống? Tìm chỗ nghỉ\nthoải mái ngoài thư viện"
+  },
+  "location": {
+    "errorTitle": "Lỗi vị trí",
+    "browserUnsupported": "Trình duyệt này không hỗ trợ vị trí hiện tại.",
+    "unavailable": "Không thể lấy vị trí hiện tại.",
+    "servicesDisabledTitle": "Dịch vụ vị trí đang tắt",
+    "servicesDisabledMessage": "Vui lòng bật dịch vụ vị trí trên thiết bị.",
+    "floor": "Tầng {{floor}}",
+    "basementFloor": "Tầng hầm {{floor}}"
+  },
+  "visitList": {
+    "title_one": "{{count}} nơi đã đến",
+    "title_other": "{{count}} nơi đã đến",
+    "description": "Ảnh của bạn chưa đăng trong đánh giá, được gom theo tòa nhà. Xếp theo khoảng cách từ giữa bản đồ, chạm vào để di chuyển bản đồ đến ghim đó.",
+    "allReviewed": "Bạn đã đăng tất cả ảnh quanh đây trong đánh giá"
+  },
+  "header": {
+    "searchPlaceholder": "Tìm tên tòa nhà, mã phòng học",
+    "favorites": "Yêu thích"
+  },
+  "controls": {
+    "backToCampus": "Về trường",
+    "campus": "Trường",
+    "currentLocation": "Đến vị trí hiện tại"
+  },
+  "outOfCampus": {
+    "title": "Lưu ý về vị trí hiện tại",
+    "message": "Bản đồ Myongji có thể không hoạt động tốt khi bạn ở ngoài trường!"
+  },
+  "bus": {
+    "arrivingSoon": "Sắp đến",
+    "seconds": "{{seconds}} giây",
+    "minutesSeconds": "{{minutes}} phút {{seconds}} giây",
+    "stopsAway_one": "Còn {{count}} trạm",
+    "stopsAway_other": "Còn {{count}} trạm",
+    "loadError": "Không thể tải thông tin xe buýt.",
+    "lastBus": "Chuyến cuối {{time}}",
+    "noArrivals": "Chưa có thông tin xe đến",
+    "congestion": {
+      "relaxed": "Vắng",
+      "normal": "Bình thường",
+      "crowded": "Đông",
+      "veryCrowded": "Rất đông"
+    }
+  },
+  "roomSearch": {
+    "placeholder": "Tìm phòng, tiện ích (vd: 1353)",
+    "noResults": "Không có kết quả",
+    "clear": "Xóa từ khóa",
+    "openInFloorPlan": "Xem {{place}} trên sơ đồ tầng",
+    "inOtherBuilding": "Không có ở tòa này, có ở tòa khác",
+    "otherBuilding": "Tòa nhà khác"
+  },
+  "floorPlanCarousel": {
+    "enlargeLabel": "Phóng to sơ đồ tầng {{floor}} của {{building}}",
+    "enlarge": "Phóng to"
+  },
+  "kind": {
+    "building": "Tòa nhà",
+    "place": "Địa điểm"
+  },
+  "detail": {
+    "location": "Vị trí"
+  },
+  "buildingDetail": {
+    "noOperatingInfo": "Chưa có thông tin giờ hoạt động",
+    "parkingFee": {
+      "title": "Phí đỗ xe",
+      "first30Minutes": "30 phút đầu: 2.500 won",
+      "per10Minutes": "Mỗi 10 phút thêm: 700 won",
+      "dailyMaximum": "Tối đa mỗi ngày: 72.000 won",
+      "studentDaily": "Sinh viên xác minh: 3.000 won/ngày (gọi tại barie bãi đỗ xe)"
+    },
+    "viewFloorPlan": "Xem sơ đồ tầng {{floor}}"
+  },
+  "place": {
+    "roadAddress": "Địa chỉ",
+    "noOperatingInfo": "Chưa có giờ hoạt động"
+  },
+  "buildingList": {
+    "empty": "Không có tòa nhà nào để hiển thị."
+  },
+  "placeList": {
+    "empty": "Không có địa điểm nào để hiển thị."
+  },
+  "daedong": {
+    "byMyeongwol": "by Myeongwol"
+  },
+  "unknownPlace": {
+    "reviewErrorTitle": "Không thể viết đánh giá",
+    "whatKind": "Đây là loại quán gì?",
+    "writeReview": "Viết đánh giá",
+    "chooseKind": "Hãy chọn loại quán",
+    "openNaverMap": "Xem trên Naver Map"
+  },
+  "dateFormat": {
+    "visitDateThisYear": "d 'thg' M",
+    "visitDateOtherYear": "d 'thg' M, yyyy",
+    "photoDayThisYear": "EEEEEE, d 'thg' M",
+    "photoDayOtherYear": "EEEEEE, d 'thg' M, yyyy"
+  },
+  "reviewPin": {
+    "placePhotos_one": "{{name}}  {{count}} ảnh",
+    "placePhotos_other": "{{name}}  {{count}} ảnh",
+    "myPhotos_one": "{{count}} ảnh bạn chụp",
+    "myPhotos_other": "{{count}} ảnh bạn chụp"
+  },
+  "search": {
+    "placeholder": "Tìm trên Bản đồ Myongji",
+    "recentSearches": "Tìm kiếm gần đây",
+    "clearAll": "Xóa tất cả",
+    "suggestionsError": "Không thể tải gợi ý tìm kiếm.",
+    "noSuggestions": "Không có gợi ý cho '{{query}}'.",
+    "noSuggestionsHint": "Nhấn nút tìm kiếm trên bàn phím để xem tất cả kết quả.",
+    "resultsError": "Không thể tải kết quả tìm kiếm.",
+    "noResults": "Không tìm thấy '{{query}}'.",
+    "noResultsHint": "Hãy thử tìm lại theo tên địa điểm, tên tòa nhà hoặc danh mục.",
+    "themeMaps": "Bản đồ chủ đề"
+  },
+  "floorPlan": {
+    "viewFloor": "Xem sơ đồ tầng {{floor}}",
+    "title": "Sơ đồ tầng",
+    "notReady": "Sơ đồ này đang được chuẩn bị",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "showOnMap": "Xem trên bản đồ"
+  }
+}

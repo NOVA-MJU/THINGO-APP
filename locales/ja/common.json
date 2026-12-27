@@ -1,0 +1,47 @@
+{
+  "appName": "Thingo",
+  "actions": {
+    "confirm": "OK",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "done": "完了",
+    "save": "保存",
+    "delete": "削除",
+    "deleteAction": "削除する",
+    "edit": "編集",
+    "editAction": "編集する",
+    "retry": "再試行",
+    "more": "もっと見る",
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "back": "戻る",
+    "search": "検索"
+  },
+  "labels": {
+    "all": "すべて",
+    "error": "エラー",
+    "notification": "お知らせ",
+    "sortLatest": "新着順"
+  },
+  "errors": {
+    "tryAgainLater": "しばらくしてからもう一度お試しください。",
+    "checkConnection": "インターネット接続を確認してから、もう一度お試しください。"
+  },
+  "timeAgo": {
+    "minutes_one": "{{count}}分前",
+    "minutes_other": "{{count}}分前",
+    "hours_one": "{{count}}時間前",
+    "hours_other": "{{count}}時間前",
+    "yesterday": "昨日",
+    "days_one": "{{count}}日前",
+    "days_other": "{{count}}日前"
+  },
+  "count": {
+    "items_one": "{{count}}件",
+    "items_other": "{{count}}件"
+  },
+  "language": {
+    "title": "言語",
+    "description": "アプリの表示言語を選択してください。お知らせのタイトルなど大学が投稿した内容は、原文のまま表示される場合があります。"
+  }
+}

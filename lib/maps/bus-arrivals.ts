@@ -4,7 +4,7 @@ import type { BusStopStation } from './bus-stops';
 export interface BusArrival {
   remainingTime: string;
   stationCount: string | null;
-  congestion: '여유' | '보통' | '혼잡' | '매우혼잡' | null;
+  congestion: '여유' | '보통' | '혼잡' | '매우혼잡' | null; // i18n-ignore: 서버 혼잡도 값
 }
 
 export interface Bus {

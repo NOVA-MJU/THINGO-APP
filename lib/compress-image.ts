@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import * as FileSystem from 'expo-file-system/legacy';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { Platform } from 'react-native';
@@ -58,5 +59,5 @@ export async function compressImageToJpeg(
     }
   }
 
-  throw new Error('이미지 크기를 1MB 이하로 줄일 수 없습니다. 다른 이미지를 선택해주세요.');
+  throw new Error(i18n.t('profile:upload.compressFailed'));
 }

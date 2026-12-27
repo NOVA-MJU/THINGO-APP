@@ -1,0 +1,182 @@
+{
+  "myPage": {
+    "title": "我的",
+    "profileSection": "个人资料",
+    "noImage": "无图片",
+    "editProfile": "编辑资料",
+    "activitySection": "我的动态",
+    "mapFavorites": "明知地图收藏",
+    "myPosts": "我发布的帖子",
+    "myComments": "我发表的评论",
+    "likedPosts": "收藏的帖子",
+    "keywordAlarms": "关键词提醒设置",
+    "blockedUsers": "已屏蔽的用户",
+    "infoSection": "信息",
+    "termsOfService": "Thingo 服务条款",
+    "locationTerms": "位置服务条款",
+    "privacyPolicy": "隐私政策",
+    "contact": "联系我们",
+    "logoutConfirm": "确定要退出登录吗？",
+    "deleteAccount": "注销账号"
+  },
+  "guest": {
+    "loginRequired": "请先登录",
+    "subtitle": "在一个地方查看你的动态和提醒",
+    "checkingGoogleAccount": "正在确认 Google 账号...",
+    "mjuGoogleOnly": "仅限明知大学 Google 账号(@mju.ac.kr)使用",
+    "emailLogin": "使用邮箱账号登录"
+  },
+  "list": {
+    "totalCount_one": "共 {{count}} 个",
+    "totalCount_other": "共 {{count}} 个"
+  },
+  "myPosts": {
+    "title": "我发布的帖子",
+    "empty": "你还没有发布帖子。"
+  },
+  "myComments": {
+    "title": "我发表的评论",
+    "empty": "你还没有发表评论。"
+  },
+  "likedPosts": {
+    "title": "收藏的帖子",
+    "empty": "你还没有收藏帖子。"
+  },
+  "blockedUsers": {
+    "title": "已屏蔽的用户",
+    "empty": "没有已屏蔽的用户。",
+    "blockedAt": "屏蔽时间 {{date}}",
+    "unblock": "取消屏蔽",
+    "unblocking": "正在取消...",
+    "unblockFailed": "取消屏蔽失败",
+    "unblockConfirmTitle": "要取消屏蔽“{{nickname}}”吗？",
+    "unblockConfirmDescription": "取消屏蔽后，该用户发布的论坛帖子、\n评论和明知地图评价将重新显示。"
+  },
+  "deleteAccount": {
+    "title": "注销账号",
+    "passwordCheck": "确认密码",
+    "confirmTitle": "确认注销",
+    "warning": "注销后所有会员信息都将被删除且无法恢复。确定要注销吗？",
+    "passwordPlaceholder": "请输入密码",
+    "processing": "处理中...",
+    "submit": "注销账号",
+    "failedTitle": "注销失败",
+    "failedMessage": "请确认密码。"
+  },
+  "edit": {
+    "title": "编辑资料",
+    "accountInfo": "账号信息",
+    "email": "邮箱",
+    "emailReadonly": "※ 邮箱无法修改。",
+    "googleAccountNotice": "※ 你是用学校 Google 账号注册的。如果也想用邮箱登录，可以在登录页面的“找回密码”中设置密码。",
+    "currentPassword": "当前密码",
+    "currentPasswordPlaceholder": "请输入当前密码",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "请输入新密码",
+    "passwordRule": "8位以上，包含英文字母、数字和特殊字符",
+    "confirmPassword": "确认新密码",
+    "confirmPasswordPlaceholder": "请再次输入密码",
+    "changePassword": "修改密码",
+    "basicInfo": "基本信息",
+    "profileImage": "头像",
+    "uploading": "上传中...",
+    "uploadImage": "上传图片",
+    "deleteProfileImage": "删除头像",
+    "nickname": "昵称",
+    "nicknamePlaceholder": "请输入昵称",
+    "nicknameChecked": "已确认",
+    "checkNickname": "检查重复",
+    "college": "学院",
+    "collegePlaceholder": "请选择学院",
+    "department": "院系",
+    "departmentPlaceholder": "请选择院系",
+    "studentNumber": "学号",
+    "studentNumberReadonly": "※ 学号无法修改。",
+    "studentType": "身份",
+    "studentTypes": {
+      "STUDENT": "本科生",
+      "GRADUATE_STUDENT": "研究生"
+    },
+    "studentTypeNotice": "※ 首页校历只显示所选身份的日程。",
+    "save": "保存",
+    "nicknameCheckTitle": "昵称检查",
+    "passwordMismatch": "两次输入的新密码不一致。",
+    "passwordChanged": "密码已修改。",
+    "passwordChangeFailed": "密码修改失败。",
+    "nicknameAvailable": "该昵称可以使用。",
+    "nicknameTaken": "该昵称已被使用。",
+    "nicknameCheckRequired": "请检查昵称是否重复。",
+    "departmentRequired": "请选择院系。",
+    "updateFailed": "信息修改失败。"
+  },
+  "keywordAlarms": {
+    "title": "关键词提醒设置",
+    "inputPlaceholder": "请输入要接收提醒的关键词",
+    "register": "添加",
+    "registering": "添加中",
+    "registerAccessibility": "添加关键词",
+    "invalidFormat": "请输入格式正确的关键词。",
+    "minLengthGuide": "请输入至少2个字符(不含空格)。",
+    "categoryRequired": "请至少选择1个要接收提醒的类别。",
+    "maxKeywords": "最多可添加{{max}}个关键词。",
+    "recommended": "推荐关键词",
+    "selectRecommendedAccessibility": "选择关键词 {{keyword}}",
+    "loadFailed": "无法加载关键词列表。",
+    "emptyTitle": "添加关键词",
+    "emptyDescription": "第一时间查看你想要的消息",
+    "total_one": "共 {{count}}",
+    "total_other": "共 {{count}}",
+    "broadKeywordTitle": "该关键词可能会产生大量提醒。",
+    "broadKeywordDescription": "为了更准确地匹配，请输入更具体的关键词。",
+    "reenter": "重新输入",
+    "deleteConfirm": "确定要删除关键词“{{keyword}}”吗？",
+    "deleting": "删除中",
+    "createFailed": "关键词添加失败",
+    "updateFailed": "关键词修改失败",
+    "deleteFailed": "关键词删除失败",
+    "toggleFailed": "提醒设置失败",
+    "category": {
+      "label": "类别",
+      "selectAtLeastOne": "至少选择1个",
+      "selectAtLeastOneParenthesized": "(至少选择1个)",
+      "resetAccessibility": "重置类别选择",
+      "options": {
+        "NOTICE": "通知公告",
+        "MJU_CALENDAR": "校历",
+        "COMMUNITY": "论坛",
+        "CAFETERIA": "食堂菜单"
+      }
+    },
+    "editModal": {
+      "title": "修改关键词",
+      "closeAccessibility": "关闭关键词修改",
+      "dragToCloseAccessibility": "向下拖动以关闭关键词修改",
+      "deleteAccessibility": "删除关键词 {{keyword}}",
+      "keywordLabel": "关键词",
+      "keywordPlaceholder": "当前关键词",
+      "saving": "保存中"
+    },
+    "item": {
+      "turnOnAccessibility": "开启 {{keyword}} 提醒",
+      "turnOffAccessibility": "关闭 {{keyword}} 提醒",
+      "editAccessibility": "修改关键词 {{keyword}}"
+    }
+  },
+  "upload": {
+    "imageFailed": "图片上传失败。",
+    "mediaFailed": "照片/视频上传失败。",
+    "videoTooLarge": "视频最大可上传{{maxSize}}。请换一个更短或更小的视频重试。",
+    "fileLoadFailed": "无法加载文件。请选择其他文件，或重新启动应用后重试。",
+    "requestFailed": "上传请求失败。请减小文件大小或检查网络状态。",
+    "genericFailed": "上传失败。请稍后再试。",
+    "timeout": "上传超时。请换一个更短或更小的文件重试。",
+    "invalidResponse": "无法确认上传结果。",
+    "fileTooLarge": "文件过大。请换一个更短或更小的视频重试。",
+    "compressFailed": "无法将图片压缩到1MB以下。请选择其他图片。"
+  },
+  "contact": {
+    "mailSubject": "请填写咨询内容",
+    "mailBody": "你好，\n\n请在下方填写咨询内容。\n\n- 姓名:\n- 联系方式:\n- 咨询内容:",
+    "mailAppMissing": "未安装邮件应用。"
+  }
+}

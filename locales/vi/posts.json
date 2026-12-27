@@ -1,0 +1,111 @@
+{
+  "detail": {
+    "invalidAddress": "Địa chỉ bài viết không hợp lệ.",
+    "loadError": "Không thể tải bài viết.",
+    "back": "Quay lại",
+    "report": "Báo cáo",
+    "block": "Chặn",
+    "like": "Thích",
+    "processing": "Đang xử lý...",
+    "comments": "Bình luận",
+    "loginRequiredService": "Bạn cần đăng nhập để dùng tính năng này."
+  },
+  "alerts": {
+    "likeFailed": "Không thể thích bài viết",
+    "commentEmpty": "Vui lòng nhập bình luận.",
+    "commentFailed": "Không thể đăng bình luận",
+    "reportSubmitted": "Đã gửi báo cáo.",
+    "reportFailed": "Không thể gửi báo cáo",
+    "blockFailed": "Không thể chặn người dùng",
+    "deleteFailed": "Không thể xóa bài viết",
+    "commentLikeFailed": "Không thể thích bình luận",
+    "replyEmpty": "Vui lòng nhập câu trả lời.",
+    "replyFailed": "Không thể đăng câu trả lời",
+    "commentDeleteFailed": "Không thể xóa bình luận"
+  },
+  "loginRequired": {
+    "message": "Hãy đăng nhập để sử dụng.",
+    "button": "Đăng nhập Thingo"
+  },
+  "deleteDialog": {
+    "title": "Xóa bài viết này?",
+    "description": "Bài viết và bình luận đã xóa không thể khôi phục.",
+    "deleting": "Đang xóa..."
+  },
+  "blockDialog": {
+    "title": "Chặn '{{name}}'?",
+    "description": "Khi chặn, tất cả bài viết trên diễn đàn, bình luận\nvà đánh giá trên Bản đồ Myongji của người này sẽ bị ẩn ngay.",
+    "notice": "(Người này sẽ không được thông báo rằng bạn đã chặn.)",
+    "blocking": "Đang chặn..."
+  },
+  "report": {
+    "title": "Hãy cho chúng tôi biết lý do báo cáo.",
+    "reasons": {
+      "commercialAd": {
+        "title": "Quảng cáo thương mại, quảng bá",
+        "description": "Quảng bá, bán hàng vì mục đích lợi nhuận, lôi kéo đăng ký dịch vụ hoặc trang web khác"
+      },
+      "inappropriate": {
+        "title": "Không phù hợp với chủ đề hoặc dịch vụ",
+        "description": "Nội dung không liên quan đến diễn đàn hoặc địa điểm, ký tự vô nghĩa, spam, câu view"
+      },
+      "abuse": {
+        "title": "Chửi bới, miệt thị, công kích cá nhân",
+        "description": "Phỉ báng cá nhân hoặc tổ chức, bôi nhọ danh dự, gây mâu thuẫn giữa sinh viên"
+      },
+      "obscene": {
+        "title": "Nội dung khiêu dâm, không lành mạnh",
+        "description": "Nội dung khiêu gợi, rủ rê gặp gỡ không lành mạnh, phát tán ảnh quay lén"
+      },
+      "privacyScam": {
+        "title": "Lộ thông tin cá nhân, mạo danh, lừa đảo",
+        "description": "Lộ họ tên thật, liên hệ, ID mạng xã hội, mạo danh quản trị viên, nghi lừa đảo"
+      },
+      "etc": {
+        "title": "Khác"
+      }
+    },
+    "etcPlaceholder": "Nhập lý do báo cáo.",
+    "submitting": "Đang báo cáo...",
+    "submit": "Báo cáo"
+  },
+  "comment": {
+    "placeholder": "Viết bình luận.",
+    "replyPlaceholder": "Viết câu trả lời.",
+    "avatarLabel": "Hồ sơ của {{nickname}}"
+  },
+  "editor": {
+    "defaultPlaceholder": "Hãy chia sẻ bất cứ điều gì bạn muốn."
+  },
+  "write": {
+    "boardOptions": {
+      "info": "Diễn đàn thông tin",
+      "free": "Diễn đàn tự do"
+    },
+    "selectBoard": "Chọn diễn đàn",
+    "noEditPermission": "Bạn không có quyền sửa bài viết này.",
+    "titleRequired": "Vui lòng nhập tiêu đề.",
+    "contentRequired": "Vui lòng nhập nội dung.",
+    "updateFailed": "Không thể sửa bài viết",
+    "createFailed": "Không thể đăng bài viết",
+    "loadingPost": "Đang tải bài viết.",
+    "checkingUser": "Đang kiểm tra thông tin người dùng.",
+    "exitDialog": {
+      "editTitle": "Dừng chỉnh sửa bài viết?",
+      "createTitle": "Dừng viết bài?",
+      "editDescription": "Nội dung đã thay đổi sẽ không được lưu.",
+      "createDescription": "Toàn bộ nội dung đã nhập sẽ bị xóa.",
+      "discard": "Dừng lại"
+    },
+    "updating": "Đang lưu...",
+    "creating": "Đang đăng...",
+    "titlePlaceholder": "Tiêu đề",
+    "contentPlaceholder": "Nhập nội dung.",
+    "image": {
+      "uploading": "Đang tải lên...",
+      "upload": "Tải ảnh lên",
+      "remove": "Xóa ảnh đã tải lên",
+      "preview": "Xem trước"
+    }
+  }
+}

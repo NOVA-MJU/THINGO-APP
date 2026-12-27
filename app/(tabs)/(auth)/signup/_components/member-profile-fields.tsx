@@ -7,6 +7,7 @@ import { showAlert } from '@/lib/alert';
 import { COLLEGE_OPTIONS, DEPARTMENT_OPTIONS } from '@/lib/departments';
 import { isAxiosError } from 'axios';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import * as DropdownMenu from 'zeego/dropdown-menu';
 
@@ -31,6 +32,7 @@ export default function MemberProfileFields({
   initialCollege = null,
   initialDepartment = null,
 }: MemberProfileFieldsProps) {
+  const { t } = useTranslation('auth');
   const [nickname, setNickname] = useState('');
   const [nicknameVerified, setNicknameVerified] = useState(false);
   const [nicknameLoading, setNicknameLoading] = useState(false);
@@ -69,6 +71,12 @@ export default function MemberProfileFields({
     onChange,
   ]);
 
+  // 중복 확인 버튼 글자 (확인 중 -> 확인 완료, 아직이면 중복 확인)
+  function duplicateCheckLabel(isChecking: boolean, isVerified: boolean) {
+    if (isChecking) return t('fields.checking');
+    return isVerified ? t('profileFields.checkDone') : t('profileFields.checkDuplicate');
+  }
+
   // 학번 중복 확인
   const handleStudentNumberCheck = async () => {
     if (!studentNumber.trim()) return;
@@ -76,13 +84,13 @@ export default function MemberProfileFields({
     try {
       await validateStudentNumber(studentNumber);
       setStudentNumberVerified(true);
-      showAlert('사용 가능한 학번입니다.');
+      showAlert(t('profileFields.studentNumberAvailable'));
     } catch (e) {
       setStudentNumberVerified(false);
       if (isAxiosError(e) && e.response?.data?.message) {
         showAlert(e.response.data.message);
       } else {
-        showAlert('학번 확인 중 오류가 발생했습니다.');
+        showAlert(t('profileFields.studentNumberCheckError'));
       }
     } finally {
       setStudentNumberLoading(false);
@@ -96,13 +104,13 @@ export default function MemberProfileFields({
     try {
       await validateNickname(nickname);
       setNicknameVerified(true);
-      showAlert('사용 가능한 닉네임입니다.');
+      showAlert(t('profileFields.nicknameAvailable'));
     } catch (e) {
       setNicknameVerified(false);
       if (isAxiosError(e) && e.response?.data?.message) {
         showAlert(e.response.data.message);
       } else {
-        showAlert('닉네임 확인 중 오류가 발생했습니다.');
+        showAlert(t('profileFields.nicknameCheckError'));
       }
     } finally {
       setNicknameLoading(false);
@@ -113,10 +121,10 @@ export default function MemberProfileFields({
     <>
       <View>
         {/* 닉네임 */}
-        <Text className="text-grey-80 text-body04">닉네임</Text>
+        <Text className="text-grey-80 text-body04">{t('profileFields.nickname')}</Text>
         <View className="mt-2 flex-row items-center gap-2">
           <Input
-            placeholder="닉네임을 입력하세요"
+            placeholder={t('profileFields.nicknamePlaceholder')}
             className="flex-1"
             value={nickname}
             onChangeText={(text) => {
@@ -130,16 +138,14 @@ export default function MemberProfileFields({
             onPress={handleNicknameCheck}
             disabled={nicknameLoading || nicknameVerified}
           >
-            <Text>
-              {nicknameLoading ? '확인 중...' : nicknameVerified ? '확인 완료' : '중복 확인'}
-            </Text>
+            <Text>{duplicateCheckLabel(nicknameLoading, nicknameVerified)}</Text>
           </Button>
         </View>
       </View>
 
       <View>
         {/* 단과대 */}
-        <Text className="text-grey-80 text-body04">단과대</Text>
+        <Text className="text-grey-80 text-body04">{t('profileFields.college')}</Text>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger>
             <View className="mt-2 flex-row items-center rounded-md border border-grey-10 px-3 py-[9.5px]">
@@ -147,7 +153,7 @@ export default function MemberProfileFields({
                 className={`flex-1 text-body06 ${collegeLabel ? 'text-grey-80' : 'text-grey-20'}`}
                 numberOfLines={1}
               >
-                {collegeLabel ?? '단과대학을 선택해주세요'}
+                {collegeLabel ?? t('profileFields.collegePlaceholder')}
               </Text>
               <ArrowDownIcon size={24} className="text-grey-30" />
             </View>
@@ -170,7 +176,7 @@ export default function MemberProfileFields({
 
       <View>
         {/* 학과 */}
-        <Text className="text-grey-80 text-body04">학과</Text>
+        <Text className="text-grey-80 text-body04">{t('profileFields.department')}</Text>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger disabled={!selectedCollege}>
             <View
@@ -180,7 +186,7 @@ export default function MemberProfileFields({
                 className={`flex-1 text-body06 ${departmentLabel ? 'text-grey-80' : 'text-grey-20'}`}
                 numberOfLines={1}
               >
-                {departmentLabel ?? '학과를 선택해주세요'}
+                {departmentLabel ?? t('profileFields.departmentPlaceholder')}
               </Text>
               <ArrowDownIcon size={24} className="text-grey-30" />
             </View>
@@ -200,7 +206,7 @@ export default function MemberProfileFields({
 
       <View>
         {/* 학번 */}
-        <Text className="text-grey-80 text-body04">학번</Text>
+        <Text className="text-grey-80 text-body04">{t('profileFields.studentNumber')}</Text>
         <View className="mt-2 flex-row items-center gap-2">
           <Input
             placeholder="ex. 60000000"
@@ -218,13 +224,7 @@ export default function MemberProfileFields({
             onPress={handleStudentNumberCheck}
             disabled={studentNumberLoading || studentNumberVerified}
           >
-            <Text>
-              {studentNumberLoading
-                ? '확인 중...'
-                : studentNumberVerified
-                  ? '확인 완료'
-                  : '중복 확인'}
-            </Text>
+            <Text>{duplicateCheckLabel(studentNumberLoading, studentNumberVerified)}</Text>
           </Button>
         </View>
       </View>

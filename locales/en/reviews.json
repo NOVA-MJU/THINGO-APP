@@ -1,0 +1,241 @@
+{
+  "writeReview": "Write a review",
+  "community": {
+    "title": "Community",
+    "comingSoon": "Coming soon!",
+    "mediaTitle": "Photos & videos",
+    "addPhoto": "Add photo",
+    "reviewsTitle": "Reviews",
+    "sort": {
+      "accessibilityLabel": "Sort reviews",
+      "latest": "Newest",
+      "likes": "Most liked"
+    },
+    "emptyTitle": "No reviews yet",
+    "emptyDescription": "Been here? Be the first to write a review"
+  },
+  "alerts": {
+    "deleteFailed": "Couldn't delete review",
+    "notDeletable": "You can't delete this review.",
+    "reportSubmitted": "Your report has been submitted.",
+    "reportFailed": "Couldn't submit report",
+    "blockFailed": "Couldn't block user",
+    "blockTargetMissing": "Couldn't find the user to block.",
+    "likeFailed": "Couldn't update like",
+    "hidePhotosFailed": "Couldn't hide the photos"
+  },
+  "deleteDialog": {
+    "title": "Delete this review?",
+    "description": "Deleted reviews can't be restored.",
+    "cancelAccessibilityLabel": "Cancel deleting review",
+    "confirmAccessibilityLabel": "Confirm deleting review",
+    "deleting": "Deleting"
+  },
+  "blockDialog": {
+    "title": "Block '{{nickname}}'?",
+    "description": "All of this user's board posts, comments\nand Myongji Map reviews will be hidden right away.",
+    "notice": "(They won't be notified that you blocked them.)",
+    "blocking": "Blocking...",
+    "block": "Block"
+  },
+  "report": {
+    "title": "Why are you reporting this?",
+    "etcPlaceholder": "Enter the reason for reporting.",
+    "submitting": "Reporting...",
+    "submit": "Report",
+    "reasons": {
+      "commercialAd": {
+        "title": "Commercial ads or promotion",
+        "description": "Promotion or sales for profit, or urging sign-ups to other services or sites"
+      },
+      "inappropriate": {
+        "title": "Off-topic or inappropriate for the service",
+        "description": "Content unrelated to the board or place, meaningless text, spam or clickbait"
+      },
+      "abuse": {
+        "title": "Abuse, insults or personal attacks",
+        "description": "Slander or defamation of a person or group, or stirring up conflict between students"
+      },
+      "obscene": {
+        "title": "Obscene or indecent content",
+        "description": "Sexual content, soliciting indecent meetings, or sharing illegally filmed material"
+      },
+      "privacyScam": {
+        "title": "Personal info exposure, impersonation or scam",
+        "description": "Exposing real names, contacts or SNS IDs, impersonating admins, or suspected scams"
+      },
+      "etc": {
+        "title": "Other"
+      }
+    }
+  },
+  "prompt": {
+    "question": "How was it?",
+    "description": "Share your honest review with fellow Myongji students!"
+  },
+  "review": {
+    "mine": "My review",
+    "options": "Review options",
+    "report": "Report",
+    "blockAuthor": "Block this user",
+    "expandAccessibilityLabel": "Show full review",
+    "moreEllipsis": "... more",
+    "collapseAccessibilityLabel": "Collapse review",
+    "collapse": "Show less",
+    "viewCount_one": "{{count}} view",
+    "viewCount_other": "{{count}} views",
+    "nicknameFallback": "Nickname"
+  },
+  "keywords": {
+    "tasty": "Tasty",
+    "again": "Would go again",
+    "value": "Good value",
+    "generous": "Generous portions",
+    "fresh": "Fresh ingredients",
+    "not-bad": "Not bad",
+    "neat": "Neat",
+    "cozy": "Cozy",
+    "open": "Good vibes",
+    "premium": "Upscale",
+    "focus": "Good for focus",
+    "solo": "Good for solo dining",
+    "kind": "Friendly staff",
+    "clean": "Clean",
+    "toilet-clean": "Clean restroom",
+    "takeout": "Good for groups",
+    "adult": "Good for treating elders",
+    "none": "No matching keyword"
+  },
+  "write": {
+    "keywordGroups": {
+      "food": "Food & price",
+      "mood": "Atmosphere",
+      "etc": "Other"
+    },
+    "editFailed": "Couldn't update review",
+    "submitFailed": "Couldn't post review",
+    "placeNameFallback": "Place name",
+    "keywordTitle": "What was it like?",
+    "keywordDescription": "Pick the keywords that fit best. (1-5)",
+    "mediaTitle": "Add photos/videos",
+    "optional": "(Optional)",
+    "mediaGuide": "Please avoid photos showing other people's faces or unrelated to the place.",
+    "removeMediaGuide": "Tap X on the photos you want to remove, then tap 'Update review' below to remove just those.",
+    "removeMediaAccessibilityLabel": "Remove photo {{position}}",
+    "contentTitle": "Write your review",
+    "contentDescription": "Share tips and impressions based on your actual visit.",
+    "contentPlaceholder": "Reviews with profanity, slander, ads or content that damages\nothers' reputations may lead to restrictions on your account",
+    "submit": "Post review",
+    "submitting": "Posting...",
+    "edit": "Update review",
+    "editing": "Updating...",
+    "exitDialogTitle": "Discard this review?"
+  },
+  "media": {
+    "deleteConfirmTitle": "Delete this review?",
+    "deleteConfirmDescription": "Deleted reviews and photos can't be restored.",
+    "noImage": "No image",
+    "ownReviewActionsAccessibilityLabel": "Edit or delete my review",
+    "placePhotoCaption": "Photo of {{placeName}}.",
+    "openContentAccessibilityLabel": "View full review",
+    "video": "Video"
+  },
+  "dismissPhotos": {
+    "placeGone": "This place has closed",
+    "notThisPlace": "Not a photo of this place",
+    "title": "Hide these photos?",
+    "description": "We won't suggest them again. The photos stay in your photo library."
+  },
+  "visitedButton": {
+    "findAccessibilityLabel": "Find places I've been from my photos",
+    "find": "Find places I've been",
+    "finding": "Searching",
+    "hidePinsAccessibilityLabel": "Hide places I've been pins",
+    "showPinsAccessibilityLabel_one": "Show {{count}} place I've been on the map",
+    "showPinsAccessibilityLabel_other": "Show {{count}} places I've been on the map",
+    "label_one": "Been here {{count}}",
+    "label_other": "Been here {{count}}"
+  },
+  "myPhotos": {
+    "takenHereCount_one": "{{count}} photo I took here",
+    "takenHereCount_other": "{{count}} photos I took here",
+    "onlyMe": "Only visible to you",
+    "hideAccessibilityLabel": "Hide these photos",
+    "writeWithPhotos_one": "Write a review with {{count}} photo",
+    "writeWithPhotos_other": "Write a review with {{count}} photos",
+    "foundByLocation": "Found by photo location. Only photos you post in reviews are visible to others.",
+    "viewLargeAccessibilityLabel": "View my photo full size"
+  },
+  "photoPicker": {
+    "selectForReviewAccessibilityLabel": "Select photo for review"
+  },
+  "emptyMedia": {
+    "title": "No photos yet",
+    "description": "Menus, food, the vibe: anything works",
+    "addFirstPhoto": "Add the first photo and write a review",
+    "searchingMine": "Looking for photos you took here in your photo library",
+    "findMine": "Find photos you took here in your photo library"
+  },
+  "photoViewer": {
+    "doneAccessibilityLabel_one": "Done, {{count}} photo selected",
+    "doneAccessibilityLabel_other": "Done, {{count}} photos selected",
+    "showPhotoAccessibilityLabel": "View photo {{position}}",
+    "viewLargeAccessibilityLabel": "View photo full size"
+  },
+  "gallery": {
+    "photoAccessibilityLabel": "Place photo {{position}} of {{total}}"
+  },
+  "photoCount_one": "{{count}} photo",
+  "photoCount_other": "{{count}} photos",
+  "visitArea": {
+    "title_one": "{{count}} photo I took around here",
+    "title_other": "{{count}} photos I took around here",
+    "description_one": "Taken at {{count}} building. Pick a building to write a review for a place in it.",
+    "description_other": "Taken at {{count}} buildings. Pick a building to write a review for a place in it.",
+    "choosePlace": "Choose a place"
+  },
+  "visitCandidates": {
+    "notNearbyPhotos": "The selected photos aren't from places around here",
+    "question": "Which place was it?",
+    "sameVisitSection": "Places where you posted photos from the same visit",
+    "buildingSection_one": "Places in this building",
+    "buildingSection_other": "Places in these buildings",
+    "nearbySection": "Nearby places",
+    "moreNearby": "See more nearby places",
+    "searchPlaceholder": "Not listed? Search by place name",
+    "clearSearch": "Clear search",
+    "noSearchResults": "No places found. It may not be on Thingo yet"
+  },
+  "visitGroup": {
+    "moveToPhotoAccessibilityLabel": "Move the map to where this photo was taken",
+    "placeAndOthers_one": "{{placeName}} and {{count}} other",
+    "placeAndOthers_other": "{{placeName}} and {{count}} others"
+  },
+  "visitPhotos": {
+    "buildingTitle_one": "{{count}} photo I took in this building",
+    "buildingTitle_other": "{{count}} photos I took in this building",
+    "selectedGuide_one": "{{count}} photo selected · Tap a place below to write a review with it",
+    "selectedGuide_other": "{{count}} photos selected · Tap a place below to write a review with them",
+    "selectGuide": "Select photos to post, then tap a place below"
+  },
+  "photoSuggestions": {
+    "uploadFailed": "Couldn't upload the photo",
+    "maxCountReached_one": "You can upload up to {{count}} photo",
+    "maxCountReached_other": "You can upload up to {{count}} photos",
+    "permissionDenied": "Photo access is off, so we couldn't find photos of this place.",
+    "openSettings": "Turn on in Settings",
+    "title": "Photos taken here",
+    "selectMorePhotos": "Select more photos",
+    "tapToAdd": "Tap to add",
+    "searching": "Looking for photos of {{placeName}} in your photo library",
+    "readFailed": "Couldn't read your photo library.",
+    "emptyTitle": "No photos taken at this place",
+    "emptyDescription": "Indoor photos may not have a location.\nUse the + button above to pick them.",
+    "inviteTitle": "Want us to find photos you took here?",
+    "inviteDescription": "We'll pick only photos of {{placeName}} by their location.\nLocation data never leaves your phone.",
+    "inviteButton": "Find photos",
+    "selectedPhotoAccessibilityLabel": "Selected photo {{position}}",
+    "selectPhotoAccessibilityLabel": "Select photo",
+    "originalLoadFailed": "Couldn't load the original photo. If it's an iCloud photo, try again in a moment."
+  }
+}

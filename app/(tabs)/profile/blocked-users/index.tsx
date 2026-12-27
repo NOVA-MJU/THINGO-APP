@@ -5,14 +5,17 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Text } from '@/components/ui/text';
 import { showAlert } from '@/lib/alert';
+import { getDateFnsLocale } from '@/lib/i18n/date-locale';
 import { parseUTCDate } from '@/lib/utils';
 import { format } from 'date-fns';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Image, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function BlockedUsersScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation(['profile', 'common']);
   const [members, setMembers] = React.useState<BlockedMember[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [unblockTarget, setUnblockTarget] = React.useState<BlockedMember | null>(null);
@@ -42,7 +45,7 @@ export default function BlockedUsersScreen() {
       setUnblockTarget(null);
       await loadBlockedMembers();
     } catch {
-      showAlert('차단 해제 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('blockedUsers.unblockFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsUnblocking(false);
     }
@@ -51,13 +54,15 @@ export default function BlockedUsersScreen() {
   return (
     <View className="flex-1">
       <View style={{ paddingTop: insets.top }} className="bg-white">
-        <AppHeader title="차단한 사용자" />
+        <AppHeader title={t('blockedUsers.title')} />
       </View>
       <ScrollView className="flex-1 bg-grey-02" contentContainerClassName="flex-grow">
         <View className="flex-1">
           <View className="px-4 py-5">
-            <Text className="text-black text-title01">차단한 사용자</Text>
-            <Text className="mt-1 text-grey-40 text-body05">총 {members.length}개</Text>
+            <Text className="text-black text-title01">{t('blockedUsers.title')}</Text>
+            <Text className="mt-1 text-grey-40 text-body05">
+              {t('list.totalCount', { count: members.length })}
+            </Text>
           </View>
 
           <View className="flex-1">
@@ -67,7 +72,7 @@ export default function BlockedUsersScreen() {
               </View>
             ) : members.length === 0 ? (
               <View className="flex-1 items-center justify-center py-20">
-                <Text className="text-black text-body05">차단한 사용자가 없습니다.</Text>
+                <Text className="text-black text-body05">{t('blockedUsers.empty')}</Text>
               </View>
             ) : (
               <View className="gap-2 px-4">
@@ -86,7 +91,11 @@ export default function BlockedUsersScreen() {
                       <View className="flex-1">
                         <Text className="text-black text-body04">{member.nickname}</Text>
                         <Text className="mt-0.5 text-grey-40 text-body05">
-                          차단일 {format(parseUTCDate(member.blockedAt), 'yyyy.MM.dd HH:mm')}
+                          {t('blockedUsers.blockedAt', {
+                            date: format(parseUTCDate(member.blockedAt), 'yyyy.MM.dd HH:mm', {
+                              locale: getDateFnsLocale(),
+                            }),
+                          })}
                         </Text>
                       </View>
                     </View>
@@ -97,7 +106,7 @@ export default function BlockedUsersScreen() {
                         className="px-3 py-1.5"
                         onPress={() => setUnblockTarget(member)}
                       >
-                        <Text className="text-caption02">차단 해제</Text>
+                        <Text className="text-caption02">{t('blockedUsers.unblock')}</Text>
                       </Button>
                     </View>
                   </View>
@@ -118,12 +127,10 @@ export default function BlockedUsersScreen() {
           <View className="gap-4">
             <View>
               <DialogTitle className="text-center leading-normal text-grey-80 text-body04">
-                {`'${unblockTarget?.nickname}' 차단을 해제하시겠어요?`}
+                {t('blockedUsers.unblockConfirmTitle', { nickname: unblockTarget?.nickname })}
               </DialogTitle>
               <Text className="text-center text-grey-80 text-caption02">
-                {
-                  '차단을 해제하면 이 사용자가 작성한 게시판 글과\n댓글, 명지도 리뷰가 다시 노출됩니다.'
-                }
+                {t('blockedUsers.unblockConfirmDescription')}
               </Text>
             </View>
             <View className="flex-row gap-2">
@@ -133,14 +140,16 @@ export default function BlockedUsersScreen() {
                 onPress={() => setUnblockTarget(null)}
                 disabled={isUnblocking}
               >
-                <Text>취소</Text>
+                <Text>{t('common:actions.cancel')}</Text>
               </Button>
               <Button
                 className="h-9 flex-1 py-0"
                 onPress={() => void handleUnblockConfirm()}
                 disabled={isUnblocking}
               >
-                <Text>{isUnblocking ? '해제 중...' : '차단 해제'}</Text>
+                <Text>
+                  {isUnblocking ? t('blockedUsers.unblocking') : t('blockedUsers.unblock')}
+                </Text>
               </Button>
             </View>
           </View>

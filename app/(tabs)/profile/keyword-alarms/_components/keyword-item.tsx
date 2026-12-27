@@ -3,6 +3,7 @@ import { AlertOffIcon, AlertOnIcon } from '@/components/icons';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { SquarePen } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 type KeywordItemProps = {
@@ -18,11 +19,16 @@ export default function KeywordItem({
   onEdit,
   onToggleEnabled,
 }: KeywordItemProps) {
+  const { t } = useTranslation('profile');
+  const toggleAccessibilityLabel = alarm.enabled
+    ? t('keywordAlarms.item.turnOffAccessibility', { keyword: alarm.keyword })
+    : t('keywordAlarms.item.turnOnAccessibility', { keyword: alarm.keyword });
+
   return (
     <View className="h-[58px] flex-row items-center border-b border-grey-02 bg-white">
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${alarm.keyword} 알림 ${alarm.enabled ? '끄기' : '켜기'}`}
+        accessibilityLabel={toggleAccessibilityLabel}
         accessibilityState={{ checked: alarm.enabled, disabled }}
         onPress={onToggleEnabled}
         disabled={disabled}
@@ -40,7 +46,7 @@ export default function KeywordItem({
       </Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${alarm.keyword} 키워드 수정`}
+        accessibilityLabel={t('keywordAlarms.item.editAccessibility', { keyword: alarm.keyword })}
         onPress={onEdit}
         hitSlop={8}
         className="h-[58px] w-8 items-center justify-center active:opacity-70"

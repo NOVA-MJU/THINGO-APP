@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
@@ -66,11 +67,11 @@ export function formatTimeAgo(dateStr: string): string {
   const date = parseUTCDate(dateStr);
   const diffMs = Date.now() - date.getTime();
   const diffMin = Math.floor(diffMs / 60000);
-  if (diffMin < 60) return `${diffMin}분 전`;
+  if (diffMin < 60) return i18n.t('timeAgo.minutes', { count: diffMin });
   const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) return `${diffHour}시간 전`;
+  if (diffHour < 24) return i18n.t('timeAgo.hours', { count: diffHour });
   const diffDay = Math.floor(diffHour / 24);
-  if (diffDay === 1) return '어제';
-  if (diffDay < 7) return `${diffDay}일 전`;
+  if (diffDay === 1) return i18n.t('timeAgo.yesterday');
+  if (diffDay < 7) return i18n.t('timeAgo.days', { count: diffDay });
   return `${date.getMonth() + 1}.${date.getDate()}`;
 }

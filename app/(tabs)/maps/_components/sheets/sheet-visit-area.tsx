@@ -6,9 +6,13 @@ import type { VisitedPlace } from '@/hooks/use-visited-places';
 import { formatVisitDate } from '@/lib/maps/format';
 import { ChevronRight } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { NativeViewGestureHandler } from 'react-native-gesture-handler';
 import LibraryPhotoViewer from './library-photo-viewer';
+
+// 서버 주소 앞의 "서울 OO구"는 다 같아서 떼고 보여준다
+const SEOUL_DISTRICT_PREFIX = /^서울\s+\S+구\s+/; // i18n-ignore: 서버 주소를 다듬는 정규식
 
 // 건물마다 미리 보여줄 사진 수 (썸네일마다 원본 파일을 연다)
 const MAX_PREVIEW_PHOTOS = 10;
@@ -26,6 +30,7 @@ export default function VisitAreaSheet({
   onSelectBuilding: (visitKey: string) => void;
   onClose: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const photoCount = visits.reduce((sum, visit) => sum + visit.photos.length, 0);
   // 크게 보고 있는 건물과 사진 순번
   const [viewer, setViewer] = React.useState<{ visitKey: string; index: number } | null>(null);
@@ -39,14 +44,16 @@ export default function VisitAreaSheet({
     <ScrollView>
       <View className="flex-row items-start px-4">
         <View className="flex-1 gap-1">
-          <Text className="text-black text-title03">이 주변에서 찍은 내 사진 {photoCount}장</Text>
+          <Text className="text-black text-title03">
+            {t('visitArea.title', { count: photoCount })}
+          </Text>
           <Text className="text-grey-60 text-caption02">
-            {`건물 ${visits.length}곳에서 찍었어요. 건물을 고르면 그 건물 가게와 함께 리뷰를 쓸 수 있어요.`}
+            {t('visitArea.description', { count: visits.length })}
           </Text>
         </View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="닫기"
+          accessibilityLabel={t('common:actions.close')}
           hitSlop={4}
           onPress={onClose}
           className="h-7 w-7 items-center justify-center rounded-full bg-grey-02"
@@ -65,13 +72,13 @@ export default function VisitAreaSheet({
           >
             <View className="flex-1">
               <Text className="text-black text-body04" numberOfLines={1}>
-                {visit.address?.replace(/^서울\s+\S+구\s+/, '') ?? visit.candidates[0]?.name}
+                {visit.address?.replace(SEOUL_DISTRICT_PREFIX, '') ?? visit.candidates[0]?.name}
               </Text>
               <Text className="text-grey-40 text-caption02">
-                {`사진 ${visit.photos.length}장 · ${formatVisitDate(visit.lastVisitAt)}`}
+                {`${t('photoCount', { count: visit.photos.length })} · ${formatVisitDate(visit.lastVisitAt)}`}
               </Text>
             </View>
-            <Text className="text-mju-primary text-caption01">가게 고르기</Text>
+            <Text className="text-mju-primary text-caption01">{t('visitArea.choosePlace')}</Text>
             <Icon as={ChevronRight} size={16} className="text-mju-primary" />
           </TouchableOpacity>
           <NativeViewGestureHandler disallowInterruption>
@@ -105,11 +112,12 @@ export default function VisitAreaSheet({
 }
 
 function PreviewTile({ id, onPress }: { id: string; onPress: () => void }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const uri = useLibraryPhotoUri(id);
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel="사진 크게 보기"
+      accessibilityLabel={t('photoViewer.viewLargeAccessibilityLabel')}
       activeOpacity={0.8}
       onPress={onPress}
       className="h-20 w-20 overflow-hidden rounded-lg bg-grey-10"

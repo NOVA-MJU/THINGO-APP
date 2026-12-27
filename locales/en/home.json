@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "all": "ALL",
+    "meal": "Cafeteria",
+    "board": "Board",
+    "notices": "Notices",
+    "academicCalendar": "Academic calendar"
+  },
+  "header": {
+    "goToAllTab": "Go to the ALL tab",
+    "searchPlaceholder": "Search",
+    "notifications": "Notifications"
+  },
+  "loginRequiredDialog": {
+    "message": "Please log in to use this feature."
+  },
+  "noticeCategories": {
+    "all": "All",
+    "general": "General",
+    "academic": "Academic",
+    "scholarship": "Scholarships",
+    "career": "Careers",
+    "activity": "Student life",
+    "rule": "Rule changes"
+  },
+  "boardCategories": {
+    "free": "Free board",
+    "notice": "Notice board"
+  },
+  "meal": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "noMenu": "No menu available.",
+    "today": "Today",
+    "location": "Student Union Building 3F cafeteria, Seoul Campus",
+    "prices": "Breakfast ₩1,000 | Lunch & dinner ₩6,500",
+    "weekdaysOnly": "*Open on weekdays only."
+  },
+  "mealRating": {
+    "score_one": "{{count}} star",
+    "score_other": "{{count}} stars",
+    "rateFailedTitle": "Couldn't save rating",
+    "rateFailedMessage": "We couldn't save your rating.",
+    "beFirst": "Be the first to rate it",
+    "noRatings": "No ratings yet",
+    "myRating": "My rating",
+    "howWasMenu": "How was today's menu?"
+  },
+  "allScreen": {
+    "mondayBreakfast": "Monday breakfast",
+    "viewMealMenu": "View {{meal}} menu",
+    "viewAcademicCalendar": "View academic calendar",
+    "noUpcomingEvents": "No upcoming events.",
+    "hotNotices": "HOT notices",
+    "hotNoticesDescription": "Most viewed in the past week",
+    "moreNotices": "More notices",
+    "moreAcademicCalendar": "More of the academic calendar",
+    "noEventsToday": "No events today.",
+    "hotBoard": "HOT posts",
+    "hotBoardDescription": "The posts everyone wants to read",
+    "moreBoard": "More posts"
+  },
+  "academicCalendar": {
+    "tabs": {
+      "calendar": "Calendar",
+      "notice": "Academic notices"
+    },
+    "filters": {
+      "all": "All",
+      "undergrad": "Undergraduate",
+      "graduate": "Graduate school",
+      "holiday": "Holidays"
+    },
+    "legend": {
+      "all": "All (undergrad & grad)"
+    },
+    "monthTitleFormat": "MMMM yyyy",
+    "selectDate": "Select a date",
+    "noEvents": "No events."
+  },
+  "news": {
+    "sources": {
+      "all": "All",
+      "official": "Myongji University",
+      "broadcast": "MJU Broadcasting"
+    }
+  },
+  "newspaper": {
+    "categories": {
+      "all": "All",
+      "report": "News",
+      "society": "Society"
+    },
+    "empty": "No articles yet."
+  },
+  "board": {
+    "tabs": {
+      "info": "Info board",
+      "free": "Free board"
+    },
+    "noPreview": "No preview available.",
+    "write": "Write",
+    "empty": "No posts yet.",
+    "writeFirstPost": "Be the first to write a post.",
+    "loadFailed": "Couldn't load posts.",
+    "totalCount_one": "{{count}} post",
+    "totalCount_other": "{{count}} posts"
+  }
+}

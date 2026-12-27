@@ -35,6 +35,8 @@ import {
   type CalendarEvent,
 } from '@/api/calendar';
 import { formatTimeAgo } from '@/lib/utils';
+import { getShortWeekdayNames } from '@/lib/i18n/date-locale';
+import { useTranslation } from 'react-i18next';
 import { FireIcon, StarIcon } from '@/components/icons/home';
 import {
   ArrowRightIcon,
@@ -45,28 +47,33 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
-const NOTICE_CATEGORIES: { label: string; value: NoticeCategory }[] = [
-  { label: '전체', value: 'all' },
-  { label: '일반', value: 'general' },
-  { label: '학사', value: 'academic' },
-  { label: '장학', value: 'scholarship' },
-  { label: '진로', value: 'career' },
-  { label: '학생활동', value: 'activity' },
-  { label: '학칙개정', value: 'rule' },
-];
-
-const CATEGORY_MAP: Record<string, NoticeCategory> = Object.fromEntries(
-  NOTICE_CATEGORIES.map((c) => [c.label, c.value])
-);
+const NOTICE_CATEGORIES = [
+  { labelKey: 'noticeCategories.all', value: 'all' },
+  { labelKey: 'noticeCategories.general', value: 'general' },
+  { labelKey: 'noticeCategories.academic', value: 'academic' },
+  { labelKey: 'noticeCategories.scholarship', value: 'scholarship' },
+  { labelKey: 'noticeCategories.career', value: 'career' },
+  { labelKey: 'noticeCategories.activity', value: 'activity' },
+  { labelKey: 'noticeCategories.rule', value: 'rule' },
+] as const satisfies readonly { labelKey: string; value: NoticeCategory }[];
 
 type Props = {
   onNavigate: (tabIndex: number) => void;
 };
 
-const BOARD_CATEGORY_LABELS: Record<string, string> = {
-  FREE: '자유게시판',
-  NOTICE: '공지게시판',
-};
+const BOARD_CATEGORY_LABEL_KEYS: Record<string, 'boardCategories.free' | 'boardCategories.notice'> =
+  {
+    FREE: 'boardCategories.free',
+    NOTICE: 'boardCategories.notice',
+  };
+
+// 학식 카드 제목. 주말엔 다음 주 월요일 조식을 미리 보여준다
+const MEAL_LABEL_KEYS = {
+  BREAKFAST: 'meal.breakfast',
+  LUNCH: 'meal.lunch',
+  DINNER: 'meal.dinner',
+  MONDAY_BREAKFAST: 'allScreen.mondayBreakfast',
+} as const;
 
 const CAROUSEL_PEEK = 12;
 const CAROUSEL_GAP = 10;
@@ -88,6 +95,7 @@ function formatDdayValue(value: number): string {
 }
 
 export default function AllScreen({ onNavigate }: Props) {
+  const { t, i18n } = useTranslation('home');
   const { onScroll: onTabBarScroll, bottomSpace: tabBarSpace } = useTabBarScroll();
   const { width: screenWidth } = useWindowDimensions();
   const [containerWidth, setContainerWidth] = React.useState(screenWidth);
@@ -103,7 +111,7 @@ export default function AllScreen({ onNavigate }: Props) {
   const [bannersLoading, setBannersLoading] = React.useState(false);
   const [currentBannerIndex, setCurrentBannerIndex] = React.useState(0);
   const isBannerDraggingRef = React.useRef(false);
-  const [selectedNoticeCategory, setSelectedNoticeCategory] = React.useState('전체');
+  const [selectedNoticeCategory, setSelectedNoticeCategory] = React.useState<NoticeCategory>('all');
   const [notices, setNotices] = React.useState<Notice[]>([]);
   const [noticesLoading, setNoticesLoading] = React.useState(false);
   const [hotNotices, setHotNotices] = React.useState<HotNotice[]>([]);
@@ -129,11 +137,12 @@ export default function AllScreen({ onNavigate }: Props) {
 
   React.useEffect(() => {
     setNoticesLoading(true);
-    getNotices({ category: CATEGORY_MAP[selectedNoticeCategory], size: 5 })
+    getNotices({ category: selectedNoticeCategory, size: 5 })
       .then((res) => setNotices(res.content))
       .catch(() => setNotices([]))
       .finally(() => setNoticesLoading(false));
-  }, [selectedNoticeCategory]);
+    // 공지 제목은 고른 언어로 번역돼 오므로 언어를 바꾸면 다시 불러온다
+  }, [selectedNoticeCategory, i18n.language]);
 
   React.useEffect(() => {
     getMenus()
@@ -158,7 +167,7 @@ export default function AllScreen({ onNavigate }: Props) {
       .then((data) => setHotNotices(data))
       .catch(() => setHotNotices([]))
       .finally(() => setHotNoticesLoading(false));
-  }, []);
+  }, [i18n.language]);
 
   React.useEffect(() => {
     setBoardsLoading(true);
@@ -202,47 +211,55 @@ export default function AllScreen({ onNavigate }: Props) {
 
   // 현재 시각 기준으로 조식(~09:00) / 중식(~14:00) / 석식(14:00~) 결정 및 오늘 날짜 레이블 생성
   // 주말엔 학식이 없으니 다음 주 월요일 조식(다음 끼니)을 보여준다. 학교가 주말 사이 다음 주 식단을 올린다
-  const { currentMealLabel, currentMealTimeRange, currentMealCategory } = React.useMemo(() => {
+  const { currentMealLabelKey, currentMealTimeRange, currentMealCategory } = React.useMemo(() => {
     const now = new Date();
     if (WEEKEND_DAYS_TO_MONDAY[now.getDay()]) {
       return {
-        currentMealLabel: '월요일 조식',
+        currentMealLabelKey: MEAL_LABEL_KEYS.MONDAY_BREAKFAST,
         // 카드 폭에 '월요일'과 시간이 한 줄에 다 안 들어가서 주말엔 시간을 뺀다
         currentMealTimeRange: '',
         currentMealCategory: 'BREAKFAST' as const,
       };
     }
     const hour = now.getHours() * 60 + now.getMinutes();
-    let label: string;
     let timeRange: string;
     let category: 'BREAKFAST' | 'LUNCH' | 'DINNER';
     if (hour < 9 * 60) {
-      label = '조식';
       timeRange = '(08:00 - 09:00)';
       category = 'BREAKFAST';
     } else if (hour < 14 * 60) {
-      label = '중식';
       timeRange = '(11:30 - 14:00)';
       category = 'LUNCH';
     } else {
-      label = '석식';
       timeRange = '(17:00 - 18:30)';
       category = 'DINNER';
     }
     return {
-      currentMealLabel: label,
+      currentMealLabelKey: MEAL_LABEL_KEYS[category],
       currentMealTimeRange: timeRange,
       currentMealCategory: category,
     };
   }, []);
 
-  const todayLabel = React.useMemo(() => {
-    const now = new Date();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    const day = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+  const currentMealLabel = t(currentMealLabelKey);
+
+  // 요일 이름이 화면 언어를 따르므로 렌더마다 만든다 (언어를 바꾸면 useTranslation이 다시 그린다)
+  const todayLabel = (() => {
+    const today = new Date();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    const day = getShortWeekdayNames()[today.getDay()];
     return `${mm}.${dd} (${day})`;
-  }, []);
+  })();
+
+  const noticeCategoryLabel = (category: string) => {
+    const matched = NOTICE_CATEGORIES.find((option) => option.value === category);
+    return matched ? t(matched.labelKey) : category;
+  };
+  const boardCategoryLabel = (category: string | null | undefined) => {
+    const labelKey = BOARD_CATEGORY_LABEL_KEYS[category ?? ''];
+    return labelKey ? t(labelKey) : category;
+  };
 
   // menus 배열에서 오늘 날짜 + 현재 식사 카테고리에 해당하는 메뉴 항목 추출
   const todayMeals = React.useMemo(() => {
@@ -414,7 +431,7 @@ export default function AllScreen({ onNavigate }: Props) {
               onPress={() => onNavigate(1)}
               className="flex-[4] gap-2.5 rounded-xl bg-blue-02 px-3.5 py-4"
               accessibilityRole="button"
-              accessibilityLabel={`${currentMealLabel} 식단 보기`}
+              accessibilityLabel={t('allScreen.viewMealMenu', { meal: currentMealLabel })}
             >
               <View className="flex-row items-center gap-1.5">
                 <Text className="text-black text-body04">{currentMealLabel}</Text>
@@ -444,7 +461,7 @@ export default function AllScreen({ onNavigate }: Props) {
                   ))}
                 </View>
               ) : (
-                <Text className="text-grey-40 text-caption02">식단 정보가 없습니다.</Text>
+                <Text className="text-grey-40 text-caption02">{t('meal.noMenu')}</Text>
               )}
             </TouchableOpacity>
 
@@ -455,7 +472,7 @@ export default function AllScreen({ onNavigate }: Props) {
               onPress={() => onNavigate(4)}
               className="flex-[3] justify-center gap-3 rounded-xl bg-blue-02 px-3.5 py-4"
               accessibilityRole="button"
-              accessibilityLabel="학사일정 보기"
+              accessibilityLabel={t('allScreen.viewAcademicCalendar')}
             >
               {calendarDdaysLoading ? (
                 Array.from({ length: DDAYS_LIMIT }).map((_, index) => (
@@ -472,7 +489,9 @@ export default function AllScreen({ onNavigate }: Props) {
                 ))
               ) : (
                 <View className="flex-1 justify-center">
-                  <Text className="text-grey-40 text-caption02">예정된 학사일정이 없습니다.</Text>
+                  <Text className="text-grey-40 text-caption02">
+                    {t('allScreen.noUpcomingEvents')}
+                  </Text>
                 </View>
               )}
             </TouchableOpacity>
@@ -482,9 +501,11 @@ export default function AllScreen({ onNavigate }: Props) {
         {/* HOT 공지사항 */}
         <View className="mt-6 flex-row items-center gap-1 px-4">
           <FireIcon />
-          <Text className="text-black text-title03">HOT 공지사항</Text>
+          <Text className="text-black text-title03">{t('allScreen.hotNotices')}</Text>
         </View>
-        <Text className="px-4 text-grey-60 text-caption02">최근 일주일간 가장 많은 조회 수</Text>
+        <Text className="px-4 text-grey-60 text-caption02">
+          {t('allScreen.hotNoticesDescription')}
+        </Text>
         <View className="mx-4 mt-3 rounded-xl bg-white py-1">
           {hotNoticesLoading
             ? Array.from({ length: HOT_NOTICES_LIMIT }).map((_, i) => (
@@ -504,8 +525,7 @@ export default function AllScreen({ onNavigate }: Props) {
                     onPress={() => openLink(item.link)}
                   >
                     <Text className="text-black text-body04" numberOfLines={1}>
-                      {NOTICE_CATEGORIES.find((c) => c.value === item.category)?.label ??
-                        item.category}
+                      {noticeCategoryLabel(item.category)}
                     </Text>
                     <Text className="flex-1 text-black text-body05" numberOfLines={1}>
                       {moveNoticeTitleTagsToEnd(item.title)}
@@ -519,21 +539,25 @@ export default function AllScreen({ onNavigate }: Props) {
         {/* 공지사항 */}
         <View className="mt-8">
           <View className="flex-row items-center justify-between">
-            <Text className="ms-4 text-black text-title03">공지사항</Text>
+            <Text className="ms-4 text-black text-title03">{t('tabs.notices')}</Text>
             <TouchableOpacity
               onPress={() => onNavigate(3)}
               className="me-3.5"
               accessibilityRole="button"
-              accessibilityLabel="공지사항 더보기"
+              accessibilityLabel={t('allScreen.moreNotices')}
             >
               <ArrowRightIcon size={20} className="text-grey-60" />
             </TouchableOpacity>
           </View>
           <View className="mt-3">
             <CategoryFilter
-              categories={Object.keys(CATEGORY_MAP)}
-              selected={selectedNoticeCategory}
-              onSelect={setSelectedNoticeCategory}
+              categories={NOTICE_CATEGORIES.map((option) => t(option.labelKey))}
+              selected={noticeCategoryLabel(selectedNoticeCategory)}
+              onSelect={(label) =>
+                setSelectedNoticeCategory(
+                  NOTICE_CATEGORIES.find((option) => t(option.labelKey) === label)?.value ?? 'all'
+                )
+              }
               paddingHorizontal={16}
               nestedScrollEnabled
             />
@@ -546,7 +570,7 @@ export default function AllScreen({ onNavigate }: Props) {
                 onPress={() => openLink(item.link)}
               >
                 <Text className="text-black text-body04" numberOfLines={1}>
-                  {NOTICE_CATEGORIES.find((c) => c.value === item.category)?.label ?? item.category}
+                  {noticeCategoryLabel(item.category)}
                 </Text>
                 <Text className="flex-1 text-black text-body05" numberOfLines={1}>
                   {moveNoticeTitleTagsToEnd(item.title)}
@@ -590,12 +614,12 @@ export default function AllScreen({ onNavigate }: Props) {
         {/* 학사일정 */}
         <View className="mt-8">
           <View className="flex-row items-center justify-between">
-            <Text className="ms-4 text-black text-title03">학사일정</Text>
+            <Text className="ms-4 text-black text-title03">{t('tabs.academicCalendar')}</Text>
             <TouchableOpacity
               onPress={() => onNavigate(4)}
               className="me-3.5"
               accessibilityRole="button"
-              accessibilityLabel="학사일정 더보기"
+              accessibilityLabel={t('allScreen.moreAcademicCalendar')}
             >
               <ArrowRightIcon size={20} className="text-grey-60" />
             </TouchableOpacity>
@@ -606,7 +630,9 @@ export default function AllScreen({ onNavigate }: Props) {
             </Text>
             <View>
               {todayEvents.length === 0 ? (
-                <Text className="px-5 py-2 text-grey-30 text-caption02">오늘 일정이 없습니다.</Text>
+                <Text className="px-5 py-2 text-grey-30 text-caption02">
+                  {t('allScreen.noEventsToday')}
+                </Text>
               ) : (
                 todayEvents.map((item, index) => (
                   <View key={index} className="flex-row items-start gap-2 px-4 py-3">
@@ -624,9 +650,11 @@ export default function AllScreen({ onNavigate }: Props) {
         {/* HOT 게시판 */}
         <View className="mt-8 flex-row items-center gap-1 px-4">
           <StarIcon />
-          <Text className="text-black text-title03">HOT 게시판</Text>
+          <Text className="text-black text-title03">{t('allScreen.hotBoard')}</Text>
         </View>
-        <Text className="px-4 text-grey-60 text-caption02">모두가 가장 보고 싶은 글</Text>
+        <Text className="px-4 text-grey-60 text-caption02">
+          {t('allScreen.hotBoardDescription')}
+        </Text>
         <View className="mx-4 mt-3 rounded-xl bg-white py-1">
           {hotBoardsLoading
             ? Array.from({ length: 2 }).map((_, i) => (
@@ -650,8 +678,7 @@ export default function AllScreen({ onNavigate }: Props) {
                     <TouchableOpacity className="gap-2 px-4 pb-2 pt-3">
                       <View className="flex-row gap-1">
                         <Text className="text-black text-body04" numberOfLines={1}>
-                          {BOARD_CATEGORY_LABELS[item.communityCategory ?? ''] ??
-                            item.communityCategory}
+                          {boardCategoryLabel(item.communityCategory)}
                         </Text>
                         <Text className="flex-1 text-black text-body05" numberOfLines={1}>
                           {item.title}
@@ -675,12 +702,12 @@ export default function AllScreen({ onNavigate }: Props) {
         {/* 게시판 */}
         <View className="mb-9 mt-8">
           <View className="flex-row items-center justify-between">
-            <Text className="ms-4 text-black text-title03">게시판</Text>
+            <Text className="ms-4 text-black text-title03">{t('tabs.board')}</Text>
             <TouchableOpacity
               onPress={() => onNavigate(2)}
               className="me-3.5"
               accessibilityRole="button"
-              accessibilityLabel="게시판 더보기"
+              accessibilityLabel={t('allScreen.moreBoard')}
             >
               <ArrowRightIcon size={20} className="text-grey-60" />
             </TouchableOpacity>
@@ -708,8 +735,7 @@ export default function AllScreen({ onNavigate }: Props) {
                       <TouchableOpacity className="gap-2 px-4 pb-2 pt-3">
                         <View className="flex-row gap-1">
                           <Text className="text-black text-body04">
-                            {BOARD_CATEGORY_LABELS[item.communityCategory ?? ''] ??
-                              item.communityCategory}
+                            {boardCategoryLabel(item.communityCategory)}
                           </Text>
                           <Text className="flex-1 text-black text-body05" numberOfLines={1}>
                             {item.title}

@@ -1,0 +1,14 @@
+{
+  "title": "알림",
+  "settings": "알림 설정",
+  "markAllRead": "모두 읽음",
+  "empty": "새로운 알림이 없어요",
+  "addKeyword": "키워드 추가하기",
+  "errors": {
+    "markReadFailed": "읽음 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "markAllReadFailed": "모두 읽음 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "openLinkFailed": "연결된 페이지를 열 수 없습니다."
+  },
+  "itemAccessibilityLabel": "{{category}} 알림, {{title}}",
+  "androidChannelName": "기본 알림"
+}

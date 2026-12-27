@@ -33,6 +33,7 @@ import { useAuth } from '@/context/auth-context';
 import { useLoginRequiredModal } from '@/context/login-required-modal-context';
 import {
   getPlaceReviewKeyword,
+  getPlaceReviewKeywordLabel,
   deletePlaceReview,
   getPlaceReviewMediaItems,
   togglePlaceReviewLike,
@@ -46,6 +47,7 @@ import { refreshMyPhotoSuggestions } from '@/hooks/use-visited-places';
 import { markReviewsViewed } from '@/lib/maps/review-views';
 import { useQueryClient } from '@tanstack/react-query';
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
 import {
@@ -55,6 +57,7 @@ import {
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Image,
   Pressable,
@@ -96,46 +99,46 @@ type PlaceCommunitySectionProps = {
 
 const COMING_SOON_CATEGORY_CODES = new Set(['club-room', 'smoking']);
 
-const REVIEW_SORT_OPTIONS: { value: PlaceReviewSort; label: string }[] = [
-  { value: 'latest', label: '최신순' },
-  { value: 'likes', label: '좋아요순' },
-];
+const REVIEW_SORT_OPTIONS = [
+  { value: 'latest', labelKey: 'community.sort.latest' },
+  { value: 'likes', labelKey: 'community.sort.likes' },
+] as const satisfies readonly { value: PlaceReviewSort; labelKey: string }[];
 const COLLAPSED_REVIEW_LINE_COUNT = 4;
 const COLLAPSED_REVIEW_FALLBACK_LENGTH = 120;
 const REPORT_ETC_MAX_LENGTH = 400;
 
-const REPORT_REASON_OPTIONS: {
-  id: ReportReason;
-  title: string;
-  description?: string;
-}[] = [
+const REPORT_REASON_OPTIONS = [
   {
     id: 'COMMERCIAL_AD',
-    title: '상업적 광고 및 홍보성',
-    description: '영리 목적의 홍보·판매, 타 서비스나 사이트 가입 유도',
+    titleKey: 'report.reasons.commercialAd.title',
+    descriptionKey: 'report.reasons.commercialAd.description',
   },
   {
     id: 'INAPPROPRIATE',
-    title: '주제 및 서비스 성격에 부적절함',
-    description: '게시판 주제나 장소와 무관한 내용, 무의미한 초성·도배·낚시',
+    titleKey: 'report.reasons.inappropriate.title',
+    descriptionKey: 'report.reasons.inappropriate.description',
   },
   {
     id: 'ABUSE',
-    title: '욕설/비하/인신공격',
-    description: '특정인이나 단체에 대한 비방, 명예훼손, 학우 간 분란 조장',
+    titleKey: 'report.reasons.abuse.title',
+    descriptionKey: 'report.reasons.abuse.description',
   },
   {
     id: 'OBSCENE',
-    title: '음란성/불건전한 내용',
-    description: '선정적인 내용, 불건전한 만남 유도, 불법촬영물 등 유통',
+    titleKey: 'report.reasons.obscene.title',
+    descriptionKey: 'report.reasons.obscene.description',
   },
   {
     id: 'PRIVACY_SCAM',
-    title: '개인정보 노출 및 사칭/사기',
-    description: '개인 실명·연락처·SNS ID 노출, 관리자 사칭, 사기 의심',
+    titleKey: 'report.reasons.privacyScam.title',
+    descriptionKey: 'report.reasons.privacyScam.description',
   },
-  { id: 'ETC', title: '기타' },
-];
+  { id: 'ETC', titleKey: 'report.reasons.etc.title' },
+] as const satisfies readonly {
+  id: ReportReason;
+  titleKey: string;
+  descriptionKey?: string;
+}[];
 
 export default function PlaceCommunitySection({
   categoryCode,
@@ -153,6 +156,7 @@ export default function PlaceCommunitySection({
   onEditReview,
   onReviewSectionTopChange,
 }: PlaceCommunitySectionProps) {
+  const { t } = useTranslation(['reviews', 'common']);
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
@@ -169,9 +173,10 @@ export default function PlaceCommunitySection({
     null
   );
   const [reportEtcText, setReportEtcText] = React.useState('');
-  const selectedSortLabel =
-    REVIEW_SORT_OPTIONS.find((option) => option.value === reviewSort)?.label ??
-    REVIEW_SORT_OPTIONS[0].label;
+  const selectedSortLabel = t(
+    REVIEW_SORT_OPTIONS.find((option) => option.value === reviewSort)?.labelKey ??
+      REVIEW_SORT_OPTIONS[0].labelKey
+  );
   const sortedReviews = React.useMemo(
     () => sortReviews(reviews, reviewSort),
     [reviews, reviewSort]
@@ -192,13 +197,13 @@ export default function PlaceCommunitySection({
         !review.id ||
         (!review.canDelete && !isCurrentUserReview(review, user.uuid, user.nickname))
       ) {
-        showAlert('리뷰 삭제 실패', '삭제할 수 있는 리뷰가 아닙니다.');
+        showAlert(t('alerts.deleteFailed'), t('alerts.notDeletable'));
         return;
       }
 
       setDeleteTargetReview(review);
     },
-    [showLoginRequiredModal, user]
+    [showLoginRequiredModal, t, user]
   );
 
   const handleConfirmDeleteReview = React.useCallback(() => {
@@ -220,7 +225,7 @@ export default function PlaceCommunitySection({
           showLoginRequiredModal();
           return;
         }
-        showAlert('리뷰 삭제 실패', '잠시 후 다시 시도해주세요.');
+        showAlert(t('alerts.deleteFailed'), t('common:errors.tryAgainLater'));
       })
       .finally(() => {
         setIsDeletingReview(false);
@@ -233,6 +238,7 @@ export default function PlaceCommunitySection({
     queryClient,
     reviews,
     showLoginRequiredModal,
+    t,
   ]);
 
   const handleDeleteDialogOpenChange = React.useCallback(
@@ -277,9 +283,9 @@ export default function PlaceCommunitySection({
     try {
       await reportReview(reportTargetReview.id, selectedReportReasonId, reportEtcText.trim());
       closeReportReviewSheet();
-      showAlert('신고가 접수되었습니다.');
+      showAlert(t('alerts.reportSubmitted'));
     } catch {
-      showAlert('신고 접수 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.reportFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsReportSubmitting(false);
     }
@@ -289,6 +295,7 @@ export default function PlaceCommunitySection({
     reportEtcText,
     reportTargetReview,
     selectedReportReasonId,
+    t,
   ]);
 
   const openBlockReviewAuthorDialog = React.useCallback(
@@ -299,13 +306,13 @@ export default function PlaceCommunitySection({
       }
 
       if (!review.authorUuid) {
-        showAlert('사용자 차단 실패', '차단할 사용자 정보를 찾을 수 없습니다.');
+        showAlert(t('alerts.blockFailed'), t('alerts.blockTargetMissing'));
         return;
       }
 
       setBlockTargetReview(review);
     },
-    [showLoginRequiredModal, user]
+    [showLoginRequiredModal, t, user]
   );
 
   const handleConfirmBlockReviewAuthor = React.useCallback(async () => {
@@ -318,18 +325,18 @@ export default function PlaceCommunitySection({
       setBlockTargetReview(null);
       onReviewsChange(reviews.filter((item) => item.authorUuid !== blockTargetReview.authorUuid));
     } catch {
-      showAlert('사용자 차단 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(t('alerts.blockFailed'), t('common:errors.tryAgainLater'));
     } finally {
       setIsBlockingReviewAuthor(false);
     }
-  }, [blockTargetReview, isBlockingReviewAuthor, onReviewsChange, reviews]);
+  }, [blockTargetReview, isBlockingReviewAuthor, onReviewsChange, reviews, t]);
 
   if (COMING_SOON_CATEGORY_CODES.has(categoryCode)) {
     return (
       <View className="mt-4 px-4 py-5">
-        <Text className="text-black text-title03">커뮤니티</Text>
+        <Text className="text-black text-title03">{t('community.title')}</Text>
         <View className="mt-3 h-[88px] items-center justify-center rounded-[4px] border border-grey-10 bg-white">
-          <Text className="text-grey-30 text-body05">곧 만나볼 수 있어요!</Text>
+          <Text className="text-grey-30 text-body05">{t('community.comingSoon')}</Text>
         </View>
       </View>
     );
@@ -340,7 +347,7 @@ export default function PlaceCommunitySection({
       {reviewMediaItems.length > 0 ? (
         <>
           <View className="flex-row items-center gap-1.5 px-4">
-            <Text className="text-black text-title03">사진·영상</Text>
+            <Text className="text-black text-title03">{t('community.mediaTitle')}</Text>
             <Text className="text-grey-40 text-body04">{reviewMediaItems.length}</Text>
           </View>
 
@@ -357,11 +364,11 @@ export default function PlaceCommunitySection({
               <Pressable
                 onPress={onWriteReview}
                 accessibilityRole="button"
-                accessibilityLabel="사진 추가"
+                accessibilityLabel={t('community.addPhoto')}
                 className="h-[120px] w-[90px] items-center justify-center gap-1 rounded-[4px] border border-grey-10 bg-grey-02"
               >
                 <PlusIcon size={22} className="text-grey-40" />
-                <Text className="text-grey-60 text-caption02">사진 추가</Text>
+                <Text className="text-grey-60 text-caption02">{t('community.addPhoto')}</Text>
               </Pressable>
               {reviewMediaItems.map((item, index) => (
                 <Pressable
@@ -388,7 +395,7 @@ export default function PlaceCommunitySection({
       >
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center gap-1.5">
-            <Text className="text-black text-title03">리뷰</Text>
+            <Text className="text-black text-title03">{t('community.reviewsTitle')}</Text>
             <Text className="text-grey-40 text-body05">{reviews.length}</Text>
           </View>
           <DropdownMenu>
@@ -396,7 +403,7 @@ export default function PlaceCommunitySection({
               <TouchableOpacity
                 className="flex-row items-center gap-0.5 py-1 pl-2"
                 accessibilityRole="button"
-                accessibilityLabel="리뷰 정렬 선택"
+                accessibilityLabel={t('community.sort.accessibilityLabel')}
               >
                 <Text className="text-grey-40 text-caption02">{selectedSortLabel}</Text>
                 <ArrowDownIcon size={14} className="text-grey-30" />
@@ -418,7 +425,7 @@ export default function PlaceCommunitySection({
                       reviewSort === option.value ? 'text-blue-35' : 'text-grey-60'
                     )}
                   >
-                    {option.label}
+                    {t(option.labelKey)}
                   </Text>
                 </DropdownMenuItem>
               ))}
@@ -453,7 +460,7 @@ export default function PlaceCommunitySection({
                     );
                   } catch (error) {
                     if (isLoginRequiredError(error)) showLoginRequiredModal();
-                    else showAlert('좋아요 처리 실패', '잠시 후 다시 시도해주세요.');
+                    else showAlert(t('alerts.likeFailed'), t('common:errors.tryAgainLater'));
                   }
                 }}
               />
@@ -461,10 +468,8 @@ export default function PlaceCommunitySection({
           </View>
         ) : (
           <View className="mt-3 items-center justify-center gap-0.5 rounded-xl border border-grey-10 bg-white py-6">
-            <Text className="text-grey-60 text-body05">아직 리뷰가 없어요</Text>
-            <Text className="text-grey-40 text-caption02">
-              다녀왔다면 첫 리뷰의 주인공이 되어주세요
-            </Text>
+            <Text className="text-grey-60 text-body05">{t('community.emptyTitle')}</Text>
+            <Text className="text-grey-40 text-caption02">{t('community.emptyDescription')}</Text>
           </View>
         )}
       </View>
@@ -476,10 +481,10 @@ export default function PlaceCommunitySection({
         >
           <DialogHeader className="gap-1">
             <DialogTitle className="text-center text-grey-80 text-body04">
-              리뷰를 삭제하시겠습니까?
+              {t('deleteDialog.title')}
             </DialogTitle>
             <DialogDescription className="text-center text-grey-80 text-caption02">
-              삭제한 리뷰는 복구할 수 없습니다.
+              {t('deleteDialog.description')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-row gap-2">
@@ -488,19 +493,19 @@ export default function PlaceCommunitySection({
               disabled={isDeletingReview}
               className="h-11 flex-1 items-center justify-center rounded-xl border border-grey-10 bg-white"
               accessibilityRole="button"
-              accessibilityLabel="리뷰 삭제 취소"
+              accessibilityLabel={t('deleteDialog.cancelAccessibilityLabel')}
             >
-              <Text className="text-grey-60 text-body04">취소</Text>
+              <Text className="text-grey-60 text-body04">{t('common:actions.cancel')}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={handleConfirmDeleteReview}
               disabled={isDeletingReview}
               className="h-11 flex-1 items-center justify-center rounded-xl bg-error"
               accessibilityRole="button"
-              accessibilityLabel="리뷰 삭제 확인"
+              accessibilityLabel={t('deleteDialog.confirmAccessibilityLabel')}
             >
               <Text className="text-white text-body04">
-                {isDeletingReview ? '삭제 중' : '삭제하기'}
+                {isDeletingReview ? t('deleteDialog.deleting') : t('common:actions.deleteAction')}
               </Text>
             </TouchableOpacity>
           </DialogFooter>
@@ -515,15 +520,15 @@ export default function PlaceCommunitySection({
           <View className="gap-4">
             <View>
               <DialogTitle className="text-center leading-normal text-grey-80 text-body04">
-                {`'${resolveReviewNickname(blockTargetReview?.nickname, undefined)}' 차단하시겠어요?`}
+                {t('blockDialog.title', {
+                  nickname: resolveReviewNickname(blockTargetReview?.nickname, undefined),
+                })}
               </DialogTitle>
               <Text className="text-center text-grey-80 text-caption02">
-                {
-                  '차단하면 이 사용자가 작성한 모든 게시판 글과\n댓글, 명지도 리뷰가 즉시 숨겨집니다.'
-                }
+                {t('blockDialog.description')}
               </Text>
               <Text className="text-center text-grey-40 text-caption04">
-                (상대방에게는 차단 사실을 알리지 않아요.)
+                {t('blockDialog.notice')}
               </Text>
             </View>
             <View className="flex-row gap-2">
@@ -533,14 +538,16 @@ export default function PlaceCommunitySection({
                 onPress={() => setBlockTargetReview(null)}
                 disabled={isBlockingReviewAuthor}
               >
-                <Text>취소</Text>
+                <Text>{t('common:actions.cancel')}</Text>
               </Button>
               <Button
                 className="h-11 flex-1 rounded-xl py-0"
                 onPress={handleConfirmBlockReviewAuthor}
                 disabled={isBlockingReviewAuthor}
               >
-                <Text>{isBlockingReviewAuthor ? '차단 중...' : '차단'}</Text>
+                <Text>
+                  {isBlockingReviewAuthor ? t('blockDialog.blocking') : t('blockDialog.block')}
+                </Text>
               </Button>
             </View>
           </View>
@@ -562,7 +569,7 @@ export default function PlaceCommunitySection({
             </TouchableOpacity>
           </View>
           <View className="mt-[18px] flex-row items-center gap-1 px-4">
-            <Text className="text-grey-80 text-body02">신고 사유를 알려주세요.</Text>
+            <Text className="text-grey-80 text-body02">{t('report.title')}</Text>
             <Text className="text-error text-body02">*</Text>
           </View>
 
@@ -574,9 +581,9 @@ export default function PlaceCommunitySection({
             >
               <RadioIcon size={20} checked={selectedReportReasonId === reason.id} />
               <View className="flex-1 gap-1">
-                <Text className="text-grey-60 text-body05">{reason.title}</Text>
-                {reason.description ? (
-                  <Text className="text-grey-40 text-caption02">{reason.description}</Text>
+                <Text className="text-grey-60 text-body05">{t(reason.titleKey)}</Text>
+                {'descriptionKey' in reason ? (
+                  <Text className="text-grey-40 text-caption02">{t(reason.descriptionKey)}</Text>
                 ) : null}
               </View>
             </TouchableOpacity>
@@ -590,7 +597,7 @@ export default function PlaceCommunitySection({
                 className="h-[96px] py-0 font-pretendard text-black text-body05"
                 value={reportEtcText}
                 onChangeText={setReportEtcText}
-                placeholder="신고 사유를 입력해주세요."
+                placeholder={t('report.etcPlaceholder')}
                 placeholderTextColor="#909499"
                 maxLength={REPORT_ETC_MAX_LENGTH}
               />
@@ -611,7 +618,9 @@ export default function PlaceCommunitySection({
                 : selectedReportReasonId === null)
             }
           >
-            <Text className="text-white">{isReportSubmitting ? '신고 중...' : '신고하기'}</Text>
+            <Text className="text-white">
+              {isReportSubmitting ? t('report.submitting') : t('report.submit')}
+            </Text>
           </Button>
         </View>
       </BottomSheetModal>
@@ -650,6 +659,7 @@ function ReviewPromptCard({
   placeName: string;
   onWriteReview: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   return (
     <View className="mx-4 mt-5 rounded-[12px] bg-grey-02 px-4 py-3">
       <View className="relative min-h-[44px]">
@@ -658,10 +668,10 @@ function ReviewPromptCard({
             {placeName}
           </Text>
           <Text className="mt-0.5 leading-[21px] text-grey-60 text-body05" numberOfLines={1}>
-            어떠셨나요?
+            {t('prompt.question')}
           </Text>
           <Text className="leading-[21px] text-grey-60 text-body05" numberOfLines={1}>
-            명지대생의 솔직한 후기를 남겨주세요!
+            {t('prompt.description')}
           </Text>
         </View>
         <View className="absolute right-[-2px] top-[24px] h-[49px] w-[112px]">
@@ -673,7 +683,7 @@ function ReviewPromptCard({
         className="mt-2 h-[36px] flex-row items-center justify-center gap-[10px] rounded-[8px] border border-blue-20 bg-grey-02"
       >
         <ReviewWriteEditIcon width={20} height={20} />
-        <Text className="leading-[21px] text-blue-35 text-body05">리뷰 쓰기</Text>
+        <Text className="leading-[21px] text-blue-35 text-body05">{t('writeReview')}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -702,6 +712,7 @@ function ReviewCard({
   onOpenMedia: (mediaIndex: number) => void;
   onToggleLike: () => void;
 }) {
+  const { t } = useTranslation(['reviews', 'common']);
   const nickname = resolveReviewNickname(review.nickname, fallbackNickname);
   const profileImageUrl = resolveReviewProfileImageUrl(
     review.profileImageUrl,
@@ -745,7 +756,7 @@ function ReviewCard({
           <Text className="text-grey-80 text-body05">{nickname}</Text>
           {isOwnReview && (
             <View className="rounded-full bg-blue-05 px-1.5 py-0.5">
-              <Text className="text-mju-primary text-caption02">내 리뷰</Text>
+              <Text className="text-mju-primary text-caption02">{t('review.mine')}</Text>
             </View>
           )}
         </View>
@@ -755,7 +766,7 @@ function ReviewCard({
             hitSlop={8}
             className="h-9 w-9 items-center justify-center rounded-full active:bg-grey-02"
             accessibilityRole="button"
-            accessibilityLabel="리뷰 옵션"
+            accessibilityLabel={t('review.options')}
           >
             <MoreVerticalIcon size={20} className="text-grey-40" />
           </TouchableOpacity>
@@ -777,12 +788,12 @@ function ReviewCard({
           {isOwnReview ? (
             <>
               <ReviewDropdownMenuItem
-                label="수정하기"
+                label={t('common:actions.editAction')}
                 icon={PencilLine}
                 onPress={() => handleReviewMenuAction(onEditReview)}
               />
               <ReviewDropdownMenuItem
-                label="삭제하기"
+                label={t('common:actions.deleteAction')}
                 icon={Trash2}
                 destructive
                 onPress={() => handleReviewMenuAction(onDeleteReview)}
@@ -791,12 +802,12 @@ function ReviewCard({
           ) : (
             <>
               <ReviewDropdownMenuItem
-                label="신고하기"
+                label={t('review.report')}
                 icon={Flag}
                 onPress={() => handleReviewMenuAction(onReportReview)}
               />
               <ReviewDropdownMenuItem
-                label="이 사람 차단"
+                label={t('review.blockAuthor')}
                 icon={Ban}
                 destructive
                 onPress={() => handleReviewMenuAction(onBlockReviewAuthor)}
@@ -817,7 +828,9 @@ function ReviewCard({
                 className="flex-row items-center gap-0.5 rounded-full bg-grey-02 px-1.5 py-0.5"
               >
                 {keyword.emoji ? <Text className="text-[10px]">{keyword.emoji}</Text> : null}
-                <Text className="text-grey-40 text-caption04">{keyword.label}</Text>
+                <Text className="text-grey-40 text-caption04">
+                  {getPlaceReviewKeywordLabel(keyword.id)}
+                </Text>
               </View>
             );
           })}
@@ -837,9 +850,11 @@ function ReviewCard({
             onPress={() => setIsExpanded(true)}
             className="absolute bottom-0 right-0 bg-white pl-1"
             accessibilityRole="button"
-            accessibilityLabel="리뷰 더보기"
+            accessibilityLabel={t('review.expandAccessibilityLabel')}
           >
-            <Text className="leading-[20px] text-grey-30 text-body05">... 더보기</Text>
+            <Text className="leading-[20px] text-grey-30 text-body05">
+              {t('review.moreEllipsis')}
+            </Text>
           </Pressable>
         ) : null}
       </View>
@@ -849,9 +864,9 @@ function ReviewCard({
           onPress={() => setIsExpanded(false)}
           className="mt-1 self-start"
           accessibilityRole="button"
-          accessibilityLabel="리뷰 접기"
+          accessibilityLabel={t('review.collapseAccessibilityLabel')}
         >
-          <Text className="text-grey-40 text-caption02">접기</Text>
+          <Text className="text-grey-40 text-caption02">{t('review.collapse')}</Text>
         </TouchableOpacity>
       ) : null}
 
@@ -887,7 +902,9 @@ function ReviewCard({
         </TouchableOpacity>
         <View className="flex-row items-center gap-1.5">
           {review.viewCount > 0 && (
-            <Text className="text-grey-30 text-caption02">조회 {review.viewCount}</Text>
+            <Text className="text-grey-30 text-caption02">
+              {t('review.viewCount', { count: review.viewCount })}
+            </Text>
           )}
           <Text className="text-grey-30 text-caption02">{formatReviewDate(review.createdAt)}</Text>
         </View>
@@ -956,8 +973,8 @@ function ReviewAvatar({ profileImageUrl }: { profileImageUrl: string | null }) {
 
 function resolveReviewNickname(nickname: string | null | undefined, fallbackNickname?: string) {
   const trimmedNickname = nickname?.trim();
-  if (trimmedNickname && trimmedNickname !== '닉네임') return trimmedNickname;
-  return fallbackNickname?.trim() || '닉네임';
+  if (trimmedNickname && trimmedNickname !== '닉네임') return trimmedNickname; // i18n-ignore: 서버가 닉네임 대신 주는 기본값
+  return fallbackNickname?.trim() || i18n.t('reviews:review.nicknameFallback');
 }
 
 function resolveReviewProfileImageUrl(

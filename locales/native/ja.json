@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "レビューを書くときにその場所で撮った写真を探して表示し、プロフィール・投稿・レビューに写真をアップロードするため、写真ライブラリへのアクセスが必要です。",
+    "NSLocationWhenInUseUsageDescription": "近くの学内施設を案内するため、位置情報が必要です。",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "近くの学内施設を案内するため、位置情報が必要です。",
+    "NSLocationAlwaysUsageDescription": "近くの学内施設を案内するため、位置情報が必要です。"
+  }
+}

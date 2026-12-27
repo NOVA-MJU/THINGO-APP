@@ -1,0 +1,52 @@
+{
+  "placeholder": "검색어를 입력해 주세요",
+  "recent": {
+    "title": "최근 검색어",
+    "clearAll": "전체 삭제",
+    "empty": "최근 검색어 내역이 없습니다"
+  },
+  "suggested": {
+    "title": "추천 검색어"
+  },
+  "popular": {
+    "title": "인기 검색어"
+  },
+  "tabs": {
+    "all": "ALL",
+    "communities": "게시판",
+    "notices": "공지사항",
+    "calendars": "학사일정",
+    "newspapers": "명대신문",
+    "broadcasts": "명대뉴스"
+  },
+  "sections": {
+    "community": "커뮤니티"
+  },
+  "noticeCategories": {
+    "all": "전체",
+    "general": "일반",
+    "academic": "학사",
+    "scholarship": "장학",
+    "career": "진로",
+    "activity": "학생활동",
+    "rule": "학칙개정"
+  },
+  "loadError": "검색 결과를 불러오지 못했습니다.",
+  "noResults": "검색 결과가 없습니다.",
+  "aiSummary": {
+    "title": "<highlight>AI</highlight> 요약 검색 결과",
+    "loading": "관련 글을 읽고 요약하고 있어요",
+    "loadError": "AI 요약을 불러오지 못했어요.",
+    "empty": "요약할 만한 글을 찾지 못했어요.",
+    "collapse": "접기"
+  },
+  "autocomplete": {
+    "loadError": "검색어 제안을 불러올 수 없습니다.",
+    "empty": "{{query}}에 대한 제안이 없습니다."
+  },
+  "places": {
+    "title": "명지도 장소",
+    "floorPlan": "층별 안내도",
+    "viewOnMap": "지도에서 보기"
+  }
+}

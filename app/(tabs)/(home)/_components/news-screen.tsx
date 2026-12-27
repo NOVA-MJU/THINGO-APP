@@ -8,19 +8,37 @@ import { openLink } from '@/lib/open-link';
 import { formatTimeAgo } from '@/lib/utils';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTabBarScroll } from '@/hooks/useTabBarScroll';
 
-const BROADCAST_SOURCE_MAP: Record<string, BroadcastSource> = {
+const SOURCE_OPTIONS = [
+  { value: 'ALL', labelKey: 'news.sources.all' },
+  { value: 'OFFICIAL', labelKey: 'news.sources.official' },
+  { value: 'BROADCAST', labelKey: 'news.sources.broadcast' },
+] as const satisfies readonly { value: BroadcastSource; labelKey: string }[];
+
+type SourceOptionValue = (typeof SOURCE_OPTIONS)[number]['value'];
+
+// 예전 주소는 source에 한글 이름을 넣었다. 이미 공유된 링크도 같은 출처로 열리게 한다
+// i18n-ignore-start
+const LEGACY_SOURCE_PARAMS: Record<string, SourceOptionValue> = {
   전체: 'ALL',
   명지대학교: 'OFFICIAL',
   명대방송국: 'BROADCAST',
 };
+// i18n-ignore-end
+
+function toSourceOptionValue(param: string | undefined): SourceOptionValue {
+  const matched = SOURCE_OPTIONS.find((option) => option.value === param)?.value;
+  return matched ?? LEGACY_SOURCE_PARAMS[param ?? ''] ?? 'ALL';
+}
 
 export default function NewsScreen() {
+  const { t } = useTranslation('home');
   const router = useRouter();
   const { source, page } = useLocalSearchParams<{ source?: string; page?: string }>();
-  const selectedSource = source && source in BROADCAST_SOURCE_MAP ? source : '전체';
+  const selectedSource = toSourceOptionValue(source);
   const currentPage = Number(page ?? '1');
 
   const scrollRef = React.useRef<ScrollView>(null);
@@ -32,7 +50,7 @@ export default function NewsScreen() {
   React.useEffect(() => {
     setLoading(true);
     getBroadcasts({
-      source: BROADCAST_SOURCE_MAP[selectedSource],
+      source: selectedSource,
       page: currentPage - 1,
       size: 5,
     })
@@ -47,7 +65,9 @@ export default function NewsScreen() {
       .finally(() => setLoading(false));
   }, [selectedSource, currentPage]);
 
-  function handleSourceSelect(nextSource: string) {
+  function handleSourceSelect(label: string) {
+    const nextSource =
+      SOURCE_OPTIONS.find((option) => t(option.labelKey) === label)?.value ?? 'ALL';
     router.setParams({ source: nextSource, page: '1' });
     scrollRef.current?.scrollTo({ y: 0, animated: true });
   }
@@ -67,8 +87,11 @@ export default function NewsScreen() {
     >
       <View className="pt-4">
         <CategoryFilter
-          categories={Object.keys(BROADCAST_SOURCE_MAP)}
-          selected={selectedSource}
+          categories={SOURCE_OPTIONS.map((option) => t(option.labelKey))}
+          selected={t(
+            SOURCE_OPTIONS.find((option) => option.value === selectedSource)?.labelKey ??
+              'news.sources.all'
+          )}
           onSelect={handleSourceSelect}
         />
       </View>

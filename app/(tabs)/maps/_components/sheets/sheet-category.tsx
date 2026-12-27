@@ -1,5 +1,6 @@
 import { XIcon } from '@/components/icons';
 import { Text } from '@/components/ui/text';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import CATEGORIES from '../../_constants/category-data';
 
@@ -10,6 +11,7 @@ interface CategoryListSheetProps {
 
 // 카테고리 칩 목록 표시 시트 (base 위에 스택 레이어로 뜨므로 다른 스택 시트들과 동일하게 닫기 버튼을 둔다)
 export default function CategoryListSheet({ onChipPress, onClose }: CategoryListSheetProps) {
+  const { t } = useTranslation('maps');
   return (
     <ScrollView>
       <View className="flex-row justify-end px-4">
@@ -25,7 +27,7 @@ export default function CategoryListSheet({ onChipPress, onClose }: CategoryList
         {CATEGORIES.map((category) => (
           <View key={category.id} className="px-4 pb-2">
             {/* 카테고리 이름 */}
-            <Text className="text-black text-body02">{category.label}</Text>
+            <Text className="text-black text-body02">{t(category.labelKey)}</Text>
             <View className="mt-2 flex-row flex-wrap gap-2">
               {category.chips.map((chip) => {
                 return (
@@ -42,7 +44,7 @@ export default function CategoryListSheet({ onChipPress, onClose }: CategoryList
                     }}
                   >
                     <chip.Icon size={20} className={category.iconClassName} />
-                    <Text className="text-grey-80 text-caption02">{chip.label}</Text>
+                    <Text className="text-grey-80 text-caption02">{t(chip.labelKey)}</Text>
                   </TouchableOpacity>
                 );
               })}

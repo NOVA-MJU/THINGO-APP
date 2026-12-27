@@ -528,7 +528,7 @@ function renderImageBlock(block: RichBlock) {
   const caption = block.props?.caption?.trim();
   const captionHtml = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '';
 
-  return `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(caption ?? '게시글 이미지')}" />${captionHtml}</figure>`;
+  return `<figure><img src="${escapeHtml(url)}" alt="${escapeHtml(caption ?? '게시글 이미지')}" />${captionHtml}</figure>`; // i18n-ignore: 서버에 저장되는 본문 HTML의 대체 텍스트
 }
 
 function renderListItem(block: RichBlock) {

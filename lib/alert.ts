@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { Alert, Platform } from 'react-native';
 
 // 시스템 기본 알림 출력(콜백 지원)
@@ -6,7 +7,7 @@ export function showAlert(title: string, message?: string, onConfirm?: () => voi
     window.alert(message ? `${title}\n${message}` : title);
     onConfirm?.();
   } else {
-    Alert.alert(title, message, [{ text: '확인', onPress: onConfirm }]);
+    Alert.alert(title, message, [{ text: i18n.t('actions.confirm'), onPress: onConfirm }]);
   }
 }
 
@@ -18,8 +19,8 @@ export function showConfirm(
   onCancel?: () => void,
   options?: { confirmText?: string; cancelText?: string }
 ) {
-  const confirmText = options?.confirmText ?? '확인';
-  const cancelText = options?.cancelText ?? '취소';
+  const confirmText = options?.confirmText ?? i18n.t('actions.confirm');
+  const cancelText = options?.cancelText ?? i18n.t('actions.cancel');
 
   if (Platform.OS === 'web') {
     if (window.confirm(message ? `${title}\n${message}` : title)) {

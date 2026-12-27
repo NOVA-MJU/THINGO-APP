@@ -1,0 +1,182 @@
+{
+  "myPage": {
+    "title": "Trang của tôi",
+    "profileSection": "Hồ sơ",
+    "noImage": "Chưa có ảnh",
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "activitySection": "Hoạt động của tôi",
+    "mapFavorites": "Yêu thích trên Bản đồ Myongji",
+    "myPosts": "Bài viết của tôi",
+    "myComments": "Bình luận của tôi",
+    "likedPosts": "Bài viết đã lưu",
+    "keywordAlarms": "Cài đặt thông báo từ khóa",
+    "blockedUsers": "Người dùng đã chặn",
+    "infoSection": "Thông tin",
+    "termsOfService": "Điều khoản dịch vụ Thingo",
+    "locationTerms": "Điều khoản dịch vụ dựa trên vị trí",
+    "privacyPolicy": "Chính sách quyền riêng tư",
+    "contact": "Liên hệ",
+    "logoutConfirm": "Bạn có muốn đăng xuất không?",
+    "deleteAccount": "Xóa tài khoản"
+  },
+  "guest": {
+    "loginRequired": "Bạn cần đăng nhập",
+    "subtitle": "Hoạt động và thông báo của bạn ở cùng một nơi",
+    "checkingGoogleAccount": "Đang kiểm tra tài khoản Google...",
+    "mjuGoogleOnly": "Chỉ dùng được tài khoản Google của Đại học Myongji (@mju.ac.kr)",
+    "emailLogin": "Đăng nhập bằng email"
+  },
+  "list": {
+    "totalCount_one": "Tổng {{count}}",
+    "totalCount_other": "Tổng {{count}}"
+  },
+  "myPosts": {
+    "title": "Bài viết của tôi",
+    "empty": "Bạn chưa viết bài nào."
+  },
+  "myComments": {
+    "title": "Bình luận của tôi",
+    "empty": "Bạn chưa viết bình luận nào."
+  },
+  "likedPosts": {
+    "title": "Bài viết đã lưu",
+    "empty": "Bạn chưa lưu bài viết nào."
+  },
+  "blockedUsers": {
+    "title": "Người dùng đã chặn",
+    "empty": "Bạn chưa chặn ai.",
+    "blockedAt": "Đã chặn lúc {{date}}",
+    "unblock": "Bỏ chặn",
+    "unblocking": "Đang bỏ chặn...",
+    "unblockFailed": "Không thể bỏ chặn",
+    "unblockConfirmTitle": "Bỏ chặn '{{nickname}}'?",
+    "unblockConfirmDescription": "Khi bỏ chặn, bài viết trên diễn đàn,\nbình luận và đánh giá trên Bản đồ Myongji của người này sẽ hiển thị lại."
+  },
+  "deleteAccount": {
+    "title": "Xóa tài khoản",
+    "passwordCheck": "Xác nhận mật khẩu",
+    "confirmTitle": "Xác nhận xóa tài khoản",
+    "warning": "Khi xóa tài khoản, toàn bộ thông tin thành viên sẽ bị xóa và không thể khôi phục. Bạn có chắc chắn muốn xóa tài khoản không?",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "processing": "Đang xử lý...",
+    "submit": "Xóa tài khoản",
+    "failedTitle": "Không thể xóa tài khoản",
+    "failedMessage": "Vui lòng kiểm tra lại mật khẩu."
+  },
+  "edit": {
+    "title": "Chỉnh sửa hồ sơ",
+    "accountInfo": "Thông tin tài khoản",
+    "email": "Email",
+    "emailReadonly": "※ Không thể thay đổi email.",
+    "googleAccountNotice": "※ Bạn đã đăng ký bằng tài khoản Google của trường. Nếu muốn đăng nhập bằng email, bạn có thể tạo mật khẩu ở mục Quên mật khẩu trên màn hình đăng nhập.",
+    "currentPassword": "Mật khẩu hiện tại",
+    "currentPasswordPlaceholder": "Nhập mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "passwordRule": "Ít nhất 8 ký tự, gồm chữ cái, số và ký tự đặc biệt",
+    "confirmPassword": "Xác nhận mật khẩu mới",
+    "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+    "changePassword": "Đổi mật khẩu",
+    "basicInfo": "Thông tin cơ bản",
+    "profileImage": "Ảnh hồ sơ",
+    "uploading": "Đang tải lên...",
+    "uploadImage": "Tải ảnh lên",
+    "deleteProfileImage": "Xóa ảnh hồ sơ",
+    "nickname": "Biệt danh",
+    "nicknamePlaceholder": "Nhập biệt danh",
+    "nicknameChecked": "Đã kiểm tra",
+    "checkNickname": "Kiểm tra trùng",
+    "college": "Trường thành viên",
+    "collegePlaceholder": "Chọn trường thành viên",
+    "department": "Khoa",
+    "departmentPlaceholder": "Chọn khoa",
+    "studentNumber": "Mã số sinh viên",
+    "studentNumberReadonly": "※ Không thể thay đổi mã số sinh viên.",
+    "studentType": "Đối tượng",
+    "studentTypes": {
+      "STUDENT": "Sinh viên đại học",
+      "GRADUATE_STUDENT": "Học viên sau đại học"
+    },
+    "studentTypeNotice": "※ Lịch học vụ ở màn hình chính chỉ hiển thị lịch của đối tượng đã chọn.",
+    "save": "Lưu",
+    "nicknameCheckTitle": "Kiểm tra biệt danh",
+    "passwordMismatch": "Mật khẩu mới không khớp.",
+    "passwordChanged": "Đã đổi mật khẩu.",
+    "passwordChangeFailed": "Không thể đổi mật khẩu.",
+    "nicknameAvailable": "Biệt danh này có thể sử dụng.",
+    "nicknameTaken": "Biệt danh này đã được sử dụng.",
+    "nicknameCheckRequired": "Vui lòng kiểm tra trùng biệt danh.",
+    "departmentRequired": "Vui lòng chọn khoa.",
+    "updateFailed": "Không thể cập nhật thông tin."
+  },
+  "keywordAlarms": {
+    "title": "Cài đặt thông báo từ khóa",
+    "inputPlaceholder": "Nhập từ khóa muốn nhận thông báo",
+    "register": "Thêm",
+    "registering": "Đang thêm",
+    "registerAccessibility": "Thêm từ khóa",
+    "invalidFormat": "Vui lòng nhập từ khóa đúng định dạng.",
+    "minLengthGuide": "Nhập ít nhất 2 ký tự, không tính khoảng trắng.",
+    "categoryRequired": "Vui lòng chọn ít nhất 1 danh mục để nhận thông báo.",
+    "maxKeywords": "Bạn có thể thêm tối đa {{max}} từ khóa.",
+    "recommended": "Từ khóa gợi ý",
+    "selectRecommendedAccessibility": "Chọn từ khóa {{keyword}}",
+    "loadFailed": "Không thể tải danh sách từ khóa.",
+    "emptyTitle": "Thêm từ khóa",
+    "emptyDescription": "để xem tin bạn quan tâm sớm nhất",
+    "total_one": "Tổng {{count}}",
+    "total_other": "Tổng {{count}}",
+    "broadKeywordTitle": "Từ khóa này có thể tạo ra rất nhiều thông báo.",
+    "broadKeywordDescription": "Hãy nhập từ khóa cụ thể hơn để tìm chính xác hơn.",
+    "reenter": "Nhập lại",
+    "deleteConfirm": "Xóa từ khóa ‘{{keyword}}’?",
+    "deleting": "Đang xóa",
+    "createFailed": "Không thể thêm từ khóa",
+    "updateFailed": "Không thể sửa từ khóa",
+    "deleteFailed": "Không thể xóa từ khóa",
+    "toggleFailed": "Không thể thay đổi cài đặt thông báo",
+    "category": {
+      "label": "Danh mục",
+      "selectAtLeastOne": "Chọn ít nhất 1",
+      "selectAtLeastOneParenthesized": "(Chọn ít nhất 1)",
+      "resetAccessibility": "Đặt lại lựa chọn danh mục",
+      "options": {
+        "NOTICE": "Thông báo",
+        "MJU_CALENDAR": "Lịch học vụ",
+        "COMMUNITY": "Diễn đàn",
+        "CAFETERIA": "Thực đơn căng tin"
+      }
+    },
+    "editModal": {
+      "title": "Sửa từ khóa",
+      "closeAccessibility": "Đóng sửa từ khóa",
+      "dragToCloseAccessibility": "Kéo xuống để đóng sửa từ khóa",
+      "deleteAccessibility": "Xóa từ khóa {{keyword}}",
+      "keywordLabel": "Từ khóa",
+      "keywordPlaceholder": "Từ khóa hiện tại",
+      "saving": "Đang lưu"
+    },
+    "item": {
+      "turnOnAccessibility": "Bật thông báo cho {{keyword}}",
+      "turnOffAccessibility": "Tắt thông báo cho {{keyword}}",
+      "editAccessibility": "Sửa từ khóa {{keyword}}"
+    }
+  },
+  "upload": {
+    "imageFailed": "Không thể tải ảnh lên.",
+    "mediaFailed": "Không thể tải ảnh/video lên.",
+    "videoTooLarge": "Video chỉ được tải lên tối đa {{maxSize}}. Vui lòng thử lại với video ngắn hơn hoặc dung lượng nhỏ hơn.",
+    "fileLoadFailed": "Không thể mở tệp. Hãy chọn tệp khác hoặc khởi động lại ứng dụng rồi thử lại.",
+    "requestFailed": "Yêu cầu tải lên thất bại. Hãy giảm dung lượng tệp hoặc kiểm tra kết nối mạng.",
+    "genericFailed": "Tải lên thất bại. Vui lòng thử lại sau giây lát.",
+    "timeout": "Quá thời gian tải lên. Vui lòng thử lại với tệp ngắn hơn hoặc dung lượng nhỏ hơn.",
+    "invalidResponse": "Không thể xác nhận kết quả tải lên.",
+    "fileTooLarge": "Tệp quá lớn. Vui lòng thử lại với video ngắn hơn hoặc dung lượng nhỏ hơn.",
+    "compressFailed": "Không thể giảm kích thước ảnh xuống 1MB trở xuống. Vui lòng chọn ảnh khác."
+  },
+  "contact": {
+    "mailSubject": "Vui lòng viết nội dung liên hệ",
+    "mailBody": "Xin chào,\n\nVui lòng viết nội dung liên hệ bên dưới.\n\n- Họ tên:\n- Thông tin liên lạc:\n- Nội dung:",
+    "mailAppMissing": "Chưa cài đặt ứng dụng mail."
+  }
+}

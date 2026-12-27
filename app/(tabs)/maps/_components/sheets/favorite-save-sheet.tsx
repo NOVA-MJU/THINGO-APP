@@ -22,6 +22,7 @@ import {
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -41,6 +42,7 @@ export type FavoriteSaveSheetHandle = {
 // 이미 스택 레이어(BottomSheet) 안에 있어도 화면 전체를 덮는 모달로 뜬다 (group-edit-sheet.tsx와 동일한 패턴).
 const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
   function FavoriteSaveSheet(_props, ref) {
+    const { t } = useTranslation(['favorites', 'common']);
     const insets = useSafeAreaInsets();
     const queryClient = useQueryClient();
     const sheetRef = React.useRef<BottomSheetModal>(null);
@@ -137,8 +139,8 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
       },
       onError: (error) => {
         showAlert(
-          '즐겨찾기 저장 실패',
-          getFavoriteGroupErrorMessage(error, '잠시 후 다시 시도해주세요.')
+          t('saveSheet.saveFailed'),
+          getFavoriteGroupErrorMessage(error, t('common:errors.tryAgainLater'))
         );
       },
     });
@@ -166,7 +168,7 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
               <TouchableOpacity
                 className="absolute right-4"
                 accessibilityRole="button"
-                accessibilityLabel="닫기"
+                accessibilityLabel={t('common:actions.close')}
                 hitSlop={8}
                 onPress={() => sheetRef.current?.dismiss()}
               >
@@ -177,7 +179,7 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
             {/* 장소 메모 입력 박스 — 서버 초기값으로 시작하고, 저장 버튼을 누르면 서버에 실제로 반영  */}
             <View className="mt-4 px-4">
               <Input
-                placeholder="장소에 대한 메모를 추가해보세요"
+                placeholder={t('saveSheet.memoPlaceholder')}
                 className="text-black text-caption02 placeholder:text-grey-30"
                 value={memo}
                 onChangeText={setMemo}
@@ -194,7 +196,7 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
                 onPress={() => groupEditSheetRef.current?.open()}
               >
                 <PlusIcon size={12} className="text-blue-15" />
-                <Text className="text-blue-15 text-caption02">새 그룹 추가</Text>
+                <Text className="text-blue-15 text-caption02">{t('addGroup')}</Text>
               </TouchableOpacity>
             </View>
 
@@ -209,7 +211,7 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
                   <Text className="text-grey-30 text-body05">
                     {getFavoriteGroupErrorMessage(
                       pinGroupsQuery.error,
-                      '그룹 목록을 불러오지 못했습니다'
+                      t('saveSheet.groupsLoadError')
                     )}
                   </Text>
                 </View>
@@ -235,7 +237,7 @@ const FavoriteSaveSheet = React.forwardRef<FavoriteSaveSheetHandle>(
             {/* 저장 버튼 */}
             <View className="p-4">
               <Button onPress={onSavePress} disabled={isSaving || pinGroupsQuery.isLoading}>
-                <Text>{isSaving ? '저장 중...' : '저장'}</Text>
+                <Text>{isSaving ? t('saving') : t('common:actions.save')}</Text>
               </Button>
             </View>
           </BottomSheetView>

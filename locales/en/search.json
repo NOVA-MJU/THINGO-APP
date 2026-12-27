@@ -1,0 +1,52 @@
+{
+  "placeholder": "Enter a search term",
+  "recent": {
+    "title": "Recent searches",
+    "clearAll": "Clear all",
+    "empty": "No recent searches"
+  },
+  "suggested": {
+    "title": "Suggested searches"
+  },
+  "popular": {
+    "title": "Popular searches"
+  },
+  "tabs": {
+    "all": "ALL",
+    "communities": "Board",
+    "notices": "Notices",
+    "calendars": "Academic calendar",
+    "newspapers": "MJU Newspaper",
+    "broadcasts": "MJU News"
+  },
+  "sections": {
+    "community": "Community"
+  },
+  "noticeCategories": {
+    "all": "All",
+    "general": "General",
+    "academic": "Academic",
+    "scholarship": "Scholarship",
+    "career": "Career",
+    "activity": "Student activities",
+    "rule": "Rule changes"
+  },
+  "loadError": "Couldn't load search results.",
+  "noResults": "No results found.",
+  "aiSummary": {
+    "title": "<highlight>AI</highlight> summary",
+    "loading": "Reading related posts and summarizing them",
+    "loadError": "Couldn't load the AI summary.",
+    "empty": "Couldn't find anything to summarize.",
+    "collapse": "Show less"
+  },
+  "autocomplete": {
+    "loadError": "Couldn't load search suggestions.",
+    "empty": "No suggestions for {{query}}."
+  },
+  "places": {
+    "title": "Myongji Map places",
+    "floorPlan": "Floor plan",
+    "viewOnMap": "View on map"
+  }
+}

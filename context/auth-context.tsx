@@ -3,6 +3,7 @@ import { getMemberInfo, type MemberInfo } from '@/api/members';
 import { mergeDeviceAlarms } from '@/api/notifications';
 import { clearTokens, hasSessionFlag } from '@/api/token';
 import { showAlert } from '@/lib/alert';
+import i18n from '@/lib/i18n';
 import {
   registerCurrentDeviceForPush,
   subscribeToPushTokenRefresh,
@@ -62,11 +63,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const movedCount = (result?.mergedCount ?? 0) + (result?.duplicateCount ?? 0);
         if (movedCount > 0) {
           const skippedNotice = result?.skippedCount
-            ? `\n키워드는 최대 10개까지라 ${result.skippedCount}개는 옮기지 못했어요.`
+            ? `\n${i18n.t('auth:alarmMerge.skipped', { count: result.skippedCount })}`
             : '';
           showAlert(
-            '알림',
-            `이 기기에서 설정한 키워드 알림 ${movedCount}개를 계정으로 옮겼어요.${skippedNotice}`
+            i18n.t('common:labels.notification'),
+            `${i18n.t('auth:alarmMerge.moved', { count: movedCount })}${skippedNotice}`
           );
         }
       }

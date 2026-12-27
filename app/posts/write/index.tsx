@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils';
 import { useKeyboard } from '@10play/tentap-editor';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   BackHandler,
@@ -80,8 +81,16 @@ type InitialFormState = {
   categoryValue: string;
 };
 
-const DEFAULT_BOARD_OPTION: BoardOption = { value: 'info', label: '정보게시판' };
-const BOARD_OPTIONS: BoardOption[] = [DEFAULT_BOARD_OPTION, { value: 'free', label: '자유게시판' }];
+// label은 서버로 보내지 않는다. 화면에는 BOARD_OPTION_LABEL_KEYS로 지금 언어의 이름을 보여준다
+const DEFAULT_BOARD_OPTION: BoardOption = { value: 'info', label: 'info' };
+const BOARD_OPTIONS: BoardOption[] = [DEFAULT_BOARD_OPTION, { value: 'free', label: 'free' }];
+const BOARD_OPTION_LABEL_KEYS = {
+  info: 'write.boardOptions.info',
+  free: 'write.boardOptions.free',
+} as const satisfies Record<BoardOptionValue, string>;
+
+// 수정 권한이 없거나 불러오기에 실패했을 때 보여줄 오류. 그릴 때 번역한다
+type PrefillErrorKey = 'write.noEditPermission' | 'detail.loadError';
 
 const DEFAULT_FORM_STATE: InitialFormState = {
   title: '',
@@ -94,6 +103,7 @@ const IOS_WEB_FORM_TOP_PADDING = 24;
 const IOS_WEB_BOTTOM_COMFORT_SPACE = 18;
 
 export default function BoardWriteScreen() {
+  const { t } = useTranslation(['posts', 'common']);
   const insets = useSafeAreaInsets();
   const { height: iosWebViewportHeight, isIOSWeb } = useIOSWebViewport();
   const { postId } = useLocalSearchParams<{ postId?: string | string[] }>();
@@ -109,7 +119,7 @@ export default function BoardWriteScreen() {
   const [exitDialogOpen, setExitDialogOpen] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isPrefillLoading, setIsPrefillLoading] = React.useState(false);
-  const [prefillErrorMessage, setPrefillErrorMessage] = React.useState<string | null>(null);
+  const [prefillErrorKey, setPrefillErrorKey] = React.useState<PrefillErrorKey | null>(null);
   const [initialFormState, setInitialFormState] =
     React.useState<InitialFormState>(DEFAULT_FORM_STATE);
 
@@ -125,13 +135,13 @@ export default function BoardWriteScreen() {
     if (!editingBoardUUID || !user) return;
 
     setIsPrefillLoading(true);
-    setPrefillErrorMessage(null);
+    setPrefillErrorKey(null);
 
     try {
       const board = await getBoardDetail(editingBoardUUID);
 
       if (!board.canEdit) {
-        setPrefillErrorMessage('게시글 수정 권한이 없습니다.');
+        setPrefillErrorKey('write.noEditPermission');
         return;
       }
 
@@ -153,7 +163,7 @@ export default function BoardWriteScreen() {
         categoryValue: nextCategory.value,
       });
     } catch {
-      setPrefillErrorMessage('게시글을 불러오지 못했습니다.');
+      setPrefillErrorKey('detail.loadError');
     } finally {
       setIsPrefillLoading(false);
     }
@@ -216,12 +226,12 @@ export default function BoardWriteScreen() {
     });
 
     if (!nextTitle) {
-      showAlert('제목을 입력해주세요.');
+      showAlert(t('write.titleRequired'));
       return;
     }
 
     if (!submitContent.text || !submitContent.source) {
-      showAlert('본문을 입력해주세요.');
+      showAlert(t('write.contentRequired'));
       return;
     }
 
@@ -251,11 +261,14 @@ export default function BoardWriteScreen() {
       setExitDialogOpen(false);
       router.replace(`/posts/${nextBoard.uuid}?boardCategory=${nextBoardCategory}`);
     } catch {
-      showAlert(isEditMode ? '게시글 수정 실패' : '게시글 작성 실패', '잠시 후 다시 시도해주세요.');
+      showAlert(
+        isEditMode ? t('write.updateFailed') : t('write.createFailed'),
+        t('common:errors.tryAgainLater')
+      );
     } finally {
       setIsSubmitting(false);
     }
-  }, [category, contentHtml, contentText, editingBoardUUID, imageUrl, isEditMode, title, user]);
+  }, [category, contentHtml, contentText, editingBoardUUID, imageUrl, isEditMode, t, title, user]);
 
   const handleLoginPress = React.useCallback(() => {
     router.push('/login');
@@ -266,17 +279,17 @@ export default function BoardWriteScreen() {
       <LoadingView
         topInset={insets.top}
         bottomInset={insets.bottom}
-        message={isEditMode ? '게시글을 불러오고 있습니다.' : '사용자 정보를 확인하고 있습니다.'}
+        message={isEditMode ? t('write.loadingPost') : t('write.checkingUser')}
       />
     );
   }
 
-  if (prefillErrorMessage) {
+  if (prefillErrorKey) {
     return (
       <ErrorView
         topInset={insets.top}
         bottomInset={insets.bottom}
-        message={prefillErrorMessage}
+        message={t(prefillErrorKey)}
         onConfirm={() => {
           if (router.canGoBack()) {
             router.back();
@@ -308,10 +321,10 @@ export default function BoardWriteScreen() {
           onPress={handleBackPress}
           className="flex-row items-center gap-1 self-start"
           accessibilityRole="button"
-          accessibilityLabel="이전"
+          accessibilityLabel={t('detail.back')}
         >
           <ArrowLeftIcon className="text-black" />
-          <Text className="text-black text-body03">이전</Text>
+          <Text className="text-black text-body03">{t('detail.back')}</Text>
         </Pressable>
       </View>
 
@@ -344,10 +357,12 @@ export default function BoardWriteScreen() {
         <DialogContent className="mx-6 w-[320px] max-w-[320px] gap-4 rounded-xl border-none py-[24px]">
           <DialogHeader className="gap-1">
             <DialogTitle className="text-center text-black text-body03">
-              {isEditMode ? '게시물 수정을 중단하시겠습니까?' : '게시물 작성을 중단하시겠습니까?'}
+              {isEditMode ? t('write.exitDialog.editTitle') : t('write.exitDialog.createTitle')}
             </DialogTitle>
             <DialogDescription className="text-center text-grey-80 text-body06">
-              {isEditMode ? '변경된 내용이 저장되지 않습니다.' : '기록된 모든 내용이 삭제됩니다.'}
+              {isEditMode
+                ? t('write.exitDialog.editDescription')
+                : t('write.exitDialog.createDescription')}
             </DialogDescription>
           </DialogHeader>
 
@@ -356,14 +371,14 @@ export default function BoardWriteScreen() {
               onPress={() => setExitDialogOpen(false)}
               className="h-[36px] flex-1 items-center justify-center rounded-xl bg-grey-10"
             >
-              <Text className="text-black text-body06">취소</Text>
+              <Text className="text-black text-body06">{t('common:actions.cancel')}</Text>
             </Pressable>
 
             <Pressable
               onPress={handleDiscard}
               className="h-[36px] flex-1 items-center justify-center rounded-xl bg-error"
             >
-              <Text className="text-white text-body06">그만하기</Text>
+              <Text className="text-white text-body06">{t('write.exitDialog.discard')}</Text>
             </Pressable>
           </View>
         </DialogContent>
@@ -405,12 +420,13 @@ function ErrorView({
   message: string;
   onConfirm: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <View className="flex-1 bg-white" style={{ paddingTop: topInset }}>
       <View className="flex-1 items-center justify-center gap-4 px-4">
         <Text className="text-center text-black text-body04">{message}</Text>
         <Button onPress={onConfirm} className="rounded-xl px-5">
-          <Text>확인</Text>
+          <Text>{t('actions.confirm')}</Text>
         </Button>
       </View>
       <View style={{ paddingBottom: bottomInset }}>
@@ -437,7 +453,9 @@ function WriteForm({
   bottomInset,
   isIOSWeb,
 }: WriteFormProps) {
+  const { t } = useTranslation(['posts', 'common']);
   const { isKeyboardUp } = useKeyboard();
+  const submittingLabel = isEditMode ? t('write.updating') : t('write.creating');
   const previousKeyboardStateRef = React.useRef(false);
   const iosWebBottomInset = isIOSWeb
     ? Math.max(bottomInset, IOS_WEB_BOTTOM_COMFORT_SPACE)
@@ -458,7 +476,7 @@ function WriteForm({
         <Input
           value={title}
           onChangeText={onTitleChange}
-          placeholder="제목"
+          placeholder={t('write.titlePlaceholder')}
           className="h-[40px] rounded-xl border-grey-10 bg-white px-3 text-black text-body03"
           maxLength={100}
         />
@@ -471,7 +489,7 @@ function WriteForm({
           ref={editorRef}
           initialHtml={contentHtml}
           onChange={onContentChange}
-          placeholder="내용을 입력해주세요."
+          placeholder={t('write.contentPlaceholder')}
         />
       </View>
 
@@ -491,7 +509,7 @@ function WriteForm({
         className={cn('h-[40px] rounded-xl', canSubmit ? 'bg-blue-35' : 'bg-grey-02')}
       >
         <Text className={cn('text-body05', canSubmit ? 'text-white' : 'text-grey-40')}>
-          {isSubmitting ? (isEditMode ? '수정 중...' : '작성 중...') : '완료'}
+          {isSubmitting ? submittingLabel : t('common:actions.done')}
         </Text>
       </Button>
     </View>
@@ -578,6 +596,7 @@ function PostImageUploadPreviewV3({
   imageUrl: string | null;
   onImageUrlChange: (value: string | null) => void;
 }) {
+  const { t } = useTranslation('posts');
   const { isLoading, error, pickAndUpload } = useImageUpload('COMMUNITY_POST');
 
   const handleUploadPress = React.useCallback(async () => {
@@ -595,7 +614,7 @@ function PostImageUploadPreviewV3({
           className="h-[92px] w-[112px] rounded-xl border border-grey-10 bg-grey-02 px-2 py-0"
         >
           <Text className="text-center text-grey-40 text-caption02" numberOfLines={2}>
-            {isLoading ? '업로드 중...' : '이미지 업로드'}
+            {isLoading ? t('write.image.uploading') : t('write.image.upload')}
           </Text>
         </Button>
 
@@ -607,13 +626,13 @@ function PostImageUploadPreviewV3({
                 onPress={() => onImageUrlChange(null)}
                 className="absolute right-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-black/70"
                 accessibilityRole="button"
-                accessibilityLabel="업로드 이미지 삭제"
+                accessibilityLabel={t('write.image.remove')}
               >
                 <Text className="text-[14px] font-bold leading-[16px] text-white">X</Text>
               </Pressable>
             </>
           ) : (
-            <Text className="text-grey-30 text-caption02">미리보기</Text>
+            <Text className="text-grey-30 text-caption02">{t('write.image.preview')}</Text>
           )}
         </View>
       </View>
@@ -630,6 +649,7 @@ export function PostImageUploadPreviewV2({
   imageUrl: string | null;
   onImageUrlChange: (value: string | null) => void;
 }) {
+  const { t } = useTranslation('posts');
   const { isLoading, error, pickAndUpload } = useImageUpload('COMMUNITY_POST');
 
   const handleUploadPress = React.useCallback(async () => {
@@ -647,7 +667,7 @@ export function PostImageUploadPreviewV2({
           className="h-[92px] w-[112px] rounded-xl border border-grey-10 bg-grey-02 px-2 py-0"
         >
           <Text className="text-center text-grey-40 text-caption02" numberOfLines={2}>
-            {isLoading ? '업로드 중...' : '이미지 업로드'}
+            {isLoading ? t('write.image.uploading') : t('write.image.upload')}
           </Text>
         </Button>
 
@@ -659,13 +679,13 @@ export function PostImageUploadPreviewV2({
                 onPress={() => onImageUrlChange(null)}
                 className="absolute right-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-black/70"
                 accessibilityRole="button"
-                accessibilityLabel="업로드 이미지 삭제"
+                accessibilityLabel={t('write.image.remove')}
               >
                 <Text className="text-[16px] font-bold leading-[18px] text-white">×</Text>
               </Pressable>
             </>
           ) : (
-            <Text className="text-grey-30 text-caption02">미리보기</Text>
+            <Text className="text-grey-30 text-caption02">{t('write.image.preview')}</Text>
           )}
         </View>
       </View>
@@ -681,10 +701,15 @@ type BoardDropdownProps = {
 };
 
 function BoardDropdown({ value, onChange }: BoardDropdownProps) {
+  const { t } = useTranslation('posts');
   const [isWebMenuOpen, setIsWebMenuOpen] = React.useState(false);
-  const selectedLabel =
-    BOARD_OPTIONS.find((option) => option.value === value?.value)?.label ??
-    DEFAULT_BOARD_OPTION.label;
+  const selectedOption =
+    BOARD_OPTIONS.find((option) => option.value === value?.value) ?? DEFAULT_BOARD_OPTION;
+  const selectedLabel = getBoardOptionLabel(selectedOption);
+
+  function getBoardOptionLabel(option: BoardOption) {
+    return t(BOARD_OPTION_LABEL_KEYS[option.value as BoardOptionValue]);
+  }
 
   if (Platform.OS === 'web') {
     return (
@@ -692,7 +717,7 @@ function BoardDropdown({ value, onChange }: BoardDropdownProps) {
         <Pressable
           onPress={() => setIsWebMenuOpen((previous) => !previous)}
           accessibilityRole="button"
-          accessibilityLabel="게시판 선택"
+          accessibilityLabel={t('write.selectBoard')}
           className="h-[40px] flex-row items-center rounded-xl border border-grey-10 bg-white px-3"
         >
           <Text className="flex-1 text-blue-20 text-body03" numberOfLines={1}>
@@ -712,7 +737,7 @@ function BoardDropdown({ value, onChange }: BoardDropdownProps) {
                 }}
                 style={webBoardDropdownItemStyle}
               >
-                <Text className="text-black text-body03">{option.label}</Text>
+                <Text className="text-black text-body03">{getBoardOptionLabel(option)}</Text>
               </Pressable>
             ))}
           </View>
@@ -735,7 +760,7 @@ function BoardDropdown({ value, onChange }: BoardDropdownProps) {
       <DropdownMenu.Content>
         {BOARD_OPTIONS.map((option) => (
           <DropdownMenu.Item key={option.value} onSelect={() => onChange(option)}>
-            <DropdownMenu.ItemTitle>{option.label}</DropdownMenu.ItemTitle>
+            <DropdownMenu.ItemTitle>{getBoardOptionLabel(option)}</DropdownMenu.ItemTitle>
           </DropdownMenu.Item>
         ))}
       </DropdownMenu.Content>
@@ -779,14 +804,15 @@ const webBoardDropdownItemStyle: ViewStyle = {
 };
 
 function LoggedOutView({ bottomInset, onLoginPress }: LoggedOutViewProps) {
+  const { t } = useTranslation('posts');
   return (
     <View className="flex-1 justify-between bg-white">
       <View className="flex-1 items-center justify-center px-4 pb-16">
         <InfoOutlineIcon size={24} className="text-grey-20" />
-        <Text className="mt-3 text-grey-30 text-body03">로그인 후 이용 가능합니다.</Text>
+        <Text className="mt-3 text-grey-30 text-body03">{t('loginRequired.message')}</Text>
 
         <Button onPress={onLoginPress} className="mt-10 h-[40px] w-full rounded-xl bg-blue-35">
-          <Text className="text-white text-body05">Thingo 로그인하기</Text>
+          <Text className="text-white text-body05">{t('loginRequired.button')}</Text>
         </Button>
       </View>
 
@@ -811,7 +837,9 @@ function appendUploadedImageToContent(contentHtml: string, imageUrl: string | nu
   if (htmlIncludesImageUrl(contentHtml, imageUrl)) return contentHtml;
 
   const escapedUrl = escapeHtml(imageUrl);
+  // i18n-ignore-start: 서버에 저장되는 본문 HTML의 대체 텍스트라 언어와 상관없이 한국어로 둔다
   return `${contentHtml}<figure><img src="${escapedUrl}" alt="게시글 이미지" /></figure>`;
+  // i18n-ignore-end
 }
 
 function buildSubmitContent({

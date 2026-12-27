@@ -1,0 +1,48 @@
+{
+  "menu": {
+    "myongjiMap": "Bản đồ Myongji",
+    "notices": "Thông báo",
+    "academicCalendar": "Lịch học vụ",
+    "meal": "Thực đơn căng tin",
+    "newspaper": "Báo MJU",
+    "news": "Tin tức MJU",
+    "infoBoard": "Diễn đàn thông tin",
+    "freeBoard": "Diễn đàn tự do",
+    "myPage": "Trang của tôi",
+    "sso": "SSO"
+  },
+  "bottomTabs": {
+    "home": "Trang chủ",
+    "map": "Bản đồ",
+    "category": "Danh mục",
+    "my": "Của tôi"
+  },
+  "categoriesScreen": {
+    "title": "Danh mục"
+  },
+  "notFound": {
+    "message": "Xin lỗi, không tìm thấy trang bạn yêu cầu.",
+    "goHome": "Về trang chủ"
+  },
+  "footer": {
+    "terms": "Điều khoản dịch vụ Thingo",
+    "locationTerms": "Điều khoản dịch vụ dựa trên vị trí",
+    "privacyPolicy": "Chính sách quyền riêng tư",
+    "contact": "Liên hệ"
+  },
+  "loginSheet": {
+    "close": "Đóng bảng đăng nhập",
+    "title": "Đăng nhập bằng tài khoản trường",
+    "description": "Nếu là lần đầu, bạn sẽ đăng ký; nếu đã có tài khoản, bạn sẽ đăng nhập",
+    "checkingGoogleAccount": "Đang kiểm tra tài khoản Google...",
+    "mjuGoogleAccountOnly": "Chỉ dùng được tài khoản Google của Đại học Myongji (@mju.ac.kr)",
+    "emailLogin": "Đăng nhập bằng email"
+  },
+  "sidebar": {
+    "loginOrSignup": "Đăng nhập / Đăng ký"
+  },
+  "pagination": {
+    "previous": "Trước",
+    "next": "Sau"
+  }
+}

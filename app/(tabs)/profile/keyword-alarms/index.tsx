@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Info, Plus } from 'lucide-react-native';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -40,6 +41,8 @@ const KEYWORD_ALARMS_QUERY_KEY = ['keyword-alarms'] as const;
 const RECOMMENDED_KEYWORDS_QUERY_KEY = ['keyword-alarms', 'recommended'] as const;
 const KEYWORD_PATTERN = /^\S{2,5}$/;
 const MAX_KEYWORD_ALARMS = 10;
+// 키워드는 한국어 공지 제목과 맞춰 보는 서버 값이라 언어와 상관없이 한국어로 둔다
+// i18n-ignore-start
 const DEFAULT_RECOMMENDED_KEYWORDS = [
   '중간고사',
   '기말고사',
@@ -49,6 +52,7 @@ const DEFAULT_RECOMMENDED_KEYWORDS = [
   '졸업유예',
 ];
 const BROAD_KEYWORDS = new Set(['안내', '운영', '신청', '공고', '채용', '모집', '명지대학교']);
+// i18n-ignore-end
 
 type ConfirmKeyword = {
   keyword: string;
@@ -57,6 +61,7 @@ type ConfirmKeyword = {
 
 export default function KeywordAlarmsScreen() {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation(['profile', 'common']);
   const queryClient = useQueryClient();
   const { canUseAlarms, isGuest } = useAlarmAccess();
   const { showLoginRequiredModal } = useLoginRequiredModal();
@@ -103,7 +108,10 @@ export default function KeywordAlarmsScreen() {
       await queryClient.invalidateQueries({ queryKey: KEYWORD_ALARMS_QUERY_KEY });
     },
     onError: (error) => {
-      showAlert('키워드 등록 실패', getApiErrorMessage(error, '잠시 후 다시 시도해 주세요.'));
+      showAlert(
+        t('keywordAlarms.createFailed'),
+        getApiErrorMessage(error, t('common:errors.tryAgainLater'))
+      );
     },
   });
 
@@ -122,7 +130,10 @@ export default function KeywordAlarmsScreen() {
       await queryClient.invalidateQueries({ queryKey: KEYWORD_ALARMS_QUERY_KEY });
     },
     onError: (error) => {
-      showAlert('키워드 수정 실패', getApiErrorMessage(error, '잠시 후 다시 시도해 주세요.'));
+      showAlert(
+        t('keywordAlarms.updateFailed'),
+        getApiErrorMessage(error, t('common:errors.tryAgainLater'))
+      );
     },
   });
 
@@ -133,7 +144,10 @@ export default function KeywordAlarmsScreen() {
       await queryClient.invalidateQueries({ queryKey: KEYWORD_ALARMS_QUERY_KEY });
     },
     onError: (error) => {
-      showAlert('키워드 삭제 실패', getApiErrorMessage(error, '잠시 후 다시 시도해 주세요.'));
+      showAlert(
+        t('keywordAlarms.deleteFailed'),
+        getApiErrorMessage(error, t('common:errors.tryAgainLater'))
+      );
     },
   });
 
@@ -153,7 +167,10 @@ export default function KeywordAlarmsScreen() {
     },
     onError: (error, _variables, context) => {
       queryClient.setQueryData(KEYWORD_ALARMS_QUERY_KEY, context?.previousAlarms);
-      showAlert('알림 설정 실패', getApiErrorMessage(error, '잠시 후 다시 시도해 주세요.'));
+      showAlert(
+        t('keywordAlarms.toggleFailed'),
+        getApiErrorMessage(error, t('common:errors.tryAgainLater'))
+      );
     },
     onSuccess: (updatedAlarm) => {
       queryClient.setQueryData<KeywordAlarm[]>(KEYWORD_ALARMS_QUERY_KEY, (current) =>
@@ -171,15 +188,18 @@ export default function KeywordAlarmsScreen() {
       return false;
     }
     if (alarms.length >= MAX_KEYWORD_ALARMS) {
-      showAlert('알림', `키워드는 최대 ${MAX_KEYWORD_ALARMS}개까지 등록할 수 있어요.`);
+      showAlert(
+        t('common:labels.notification'),
+        t('keywordAlarms.maxKeywords', { max: MAX_KEYWORD_ALARMS })
+      );
       return false;
     }
     if (!KEYWORD_PATTERN.test(nextKeyword)) {
-      showAlert('알림', '공백 제외 2글자 이상 입력해주세요.');
+      showAlert(t('common:labels.notification'), t('keywordAlarms.minLengthGuide'));
       return false;
     }
     if (nextCategories.length === 0) {
-      showAlert('알림', '알림을 받을 카테고리를 1개 이상 선택해 주세요.');
+      showAlert(t('common:labels.notification'), t('keywordAlarms.categoryRequired'));
       return false;
     }
 
@@ -227,7 +247,7 @@ export default function KeywordAlarmsScreen() {
   return (
     <View className="flex-1 bg-white">
       <View style={{ paddingTop: insets.top }}>
-        <AppHeader title="키워드 알림 설정" />
+        <AppHeader title={t('keywordAlarms.title')} />
       </View>
       <ScrollView
         className="flex-1"
@@ -237,7 +257,7 @@ export default function KeywordAlarmsScreen() {
         <View className="flex-row gap-2">
           <Input
             className="h-[34px] flex-1"
-            placeholder="알림 받을 키워드를 입력하세요."
+            placeholder={t('keywordAlarms.inputPlaceholder')}
             value={keyword}
             onChangeText={setKeyword}
             maxLength={10}
@@ -249,7 +269,7 @@ export default function KeywordAlarmsScreen() {
           />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="키워드 등록"
+            accessibilityLabel={t('keywordAlarms.registerAccessibility')}
             onPress={requestKeywordRegistration}
             disabled={!isValidKeyword || createMutation.isPending}
             className={cn(
@@ -258,7 +278,9 @@ export default function KeywordAlarmsScreen() {
             )}
           >
             <Text className="text-white text-body05" style={androidTextAdjust}>
-              {createMutation.isPending ? '등록 중' : '등록'}
+              {createMutation.isPending
+                ? t('keywordAlarms.registering')
+                : t('keywordAlarms.register')}
             </Text>
           </Pressable>
         </View>
@@ -278,8 +300,8 @@ export default function KeywordAlarmsScreen() {
             }
           >
             {isKeywordInvalid
-              ? '올바른 형식의 키워드를 입력해주세요.'
-              : '공백 제외 2글자 이상 입력해주세요.'}
+              ? t('keywordAlarms.invalidFormat')
+              : t('keywordAlarms.minLengthGuide')}
           </Text>
         </View>
 
@@ -294,7 +316,7 @@ export default function KeywordAlarmsScreen() {
         )}
 
         <View className="mt-5">
-          <Text className="text-black text-body04">추천 키워드</Text>
+          <Text className="text-black text-body04">{t('keywordAlarms.recommended')}</Text>
           {recommendedQuery.isLoading && recommendedKeywords.length === 0 ? (
             <ActivityIndicator className="mt-4 self-start" />
           ) : (
@@ -306,7 +328,9 @@ export default function KeywordAlarmsScreen() {
                   <Pressable
                     key={item}
                     accessibilityRole="button"
-                    accessibilityLabel={`${item} 키워드 선택`}
+                    accessibilityLabel={t('keywordAlarms.selectRecommendedAccessibility', {
+                      keyword: item,
+                    })}
                     onPress={() => handleRecommendedKeywordPress(item)}
                     className={cn(
                       'h-[30px] flex-row items-center gap-1 rounded-full border px-3 active:opacity-70',
@@ -334,22 +358,24 @@ export default function KeywordAlarmsScreen() {
           </View>
         ) : alarmsQuery.isError ? (
           <View className="items-center py-16">
-            <Text className="text-grey-60 text-body05">키워드 목록을 불러오지 못했어요.</Text>
+            <Text className="text-grey-60 text-body05">{t('keywordAlarms.loadFailed')}</Text>
             <Button variant="outline" className="mt-4" onPress={() => alarmsQuery.refetch()}>
-              <Text>다시 시도</Text>
+              <Text>{t('common:actions.retry')}</Text>
             </Button>
           </View>
         ) : alarms.length === 0 ? (
           <View className="flex-1 items-center justify-center pb-16 pt-36">
-            <Text className="text-center text-grey-30 text-body05">키워드를 등록하고</Text>
+            <Text className="text-center text-grey-30 text-body05">
+              {t('keywordAlarms.emptyTitle')}
+            </Text>
             <Text className="mt-1 text-center text-grey-30 text-body05">
-              원하는 소식 가장 먼저 확인하세요
+              {t('keywordAlarms.emptyDescription')}
             </Text>
           </View>
         ) : (
           <View className="mt-5">
             <Text className="text-black text-title03">
-              총 {alarms.length}
+              {t('keywordAlarms.total', { count: alarms.length })}
               <Text className="text-grey-40 text-title03">/{MAX_KEYWORD_ALARMS}</Text>
             </Text>
             <View className="mt-2">
@@ -390,10 +416,10 @@ export default function KeywordAlarmsScreen() {
         <DialogContent className="max-w-[320px] gap-4 rounded-[12px] p-5" showCloseButton={false}>
           <DialogHeader className="gap-1">
             <DialogTitle className="text-center text-grey-80 text-body04">
-              현재 키워드는 많은 알림이 발생할 수 있습니다.
+              {t('keywordAlarms.broadKeywordTitle')}
             </DialogTitle>
             <DialogDescription className="text-center text-grey-80 text-caption02">
-              더 정확한 검색을 위해 키워드를 구체적으로 입력해주세요.
+              {t('keywordAlarms.broadKeywordDescription')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="h-9 flex-row gap-2">
@@ -406,14 +432,14 @@ export default function KeywordAlarmsScreen() {
               }}
               disabled={createMutation.isPending}
             >
-              <Text>등록</Text>
+              <Text>{t('keywordAlarms.register')}</Text>
             </Button>
             <Button
               className="h-9 flex-1 py-0"
               onPress={() => setConfirmKeyword(null)}
               disabled={createMutation.isPending}
             >
-              <Text>재입력</Text>
+              <Text>{t('keywordAlarms.reenter')}</Text>
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -426,7 +452,7 @@ export default function KeywordAlarmsScreen() {
         >
           <DialogHeader>
             <DialogTitle className="text-center text-black text-body04">
-              ‘{deleteTarget?.keyword}’ 키워드를 삭제하시겠습니까?
+              {t('keywordAlarms.deleteConfirm', { keyword: deleteTarget?.keyword })}
             </DialogTitle>
           </DialogHeader>
           <DialogFooter className="h-[36px] flex-row gap-4">
@@ -436,14 +462,18 @@ export default function KeywordAlarmsScreen() {
               onPress={() => setDeleteTarget(null)}
               disabled={deleteMutation.isPending}
             >
-              <Text>취소</Text>
+              <Text>{t('common:actions.cancel')}</Text>
             </Button>
             <Button
               className="h-[36px] flex-1 rounded-[8px]"
               onPress={() => deleteTarget && deleteMutation.mutate(deleteTarget.id)}
               disabled={deleteMutation.isPending}
             >
-              <Text>{deleteMutation.isPending ? '삭제 중' : '삭제'}</Text>
+              <Text>
+                {deleteMutation.isPending
+                  ? t('keywordAlarms.deleting')
+                  : t('common:actions.delete')}
+              </Text>
             </Button>
           </DialogFooter>
         </DialogContent>

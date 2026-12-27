@@ -7,6 +7,7 @@ import { showAlert } from '@/lib/alert';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import Animated, {
   FadeIn,
@@ -47,6 +48,7 @@ function RatingStar({
   disabled: boolean;
   onPress: () => void;
 }) {
+  const { t } = useTranslation('home');
   const reduceMotion = useReducedMotion();
   const scale = useSharedValue(1);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
@@ -69,7 +71,7 @@ function RatingStar({
       activeOpacity={0.7}
       hitSlop={4}
       accessibilityRole="button"
-      accessibilityLabel={`${score}점`}
+      accessibilityLabel={t('mealRating.score', { count: score })}
       accessibilityState={{ selected: filled }}
     >
       <Animated.View style={style}>
@@ -80,6 +82,7 @@ function RatingStar({
 }
 
 export default function MealRating({ date, category, canRate }: Props) {
+  const { t } = useTranslation('home');
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const { showLoginRequiredModal } = useLoginRequiredModal();
@@ -103,7 +106,10 @@ export default function MealRating({ date, category, canRate }: Props) {
     },
     onError: (error) => {
       setPendingScore(null);
-      showAlert('평점 등록 실패', getApiErrorMessage(error, '평점을 남기지 못했어요'));
+      showAlert(
+        t('mealRating.rateFailedTitle'),
+        getApiErrorMessage(error, t('mealRating.rateFailedMessage'))
+      );
     },
   });
 
@@ -130,7 +136,7 @@ export default function MealRating({ date, category, canRate }: Props) {
         </View>
       ) : (
         <Text className={canRate ? 'text-grey-80 text-body06' : 'text-grey-40 text-caption02'}>
-          {canRate ? '첫 별점의 주인공이 되어보세요' : '평점이 없어요'}
+          {canRate ? t('mealRating.beFirst') : t('mealRating.noRatings')}
         </Text>
       )}
 
@@ -139,7 +145,7 @@ export default function MealRating({ date, category, canRate }: Props) {
           {(count > 0 || myScore > 0) && (
             <Animated.View key={myScore > 0 ? 'mine' : 'ask'} entering={FadeIn.duration(200)}>
               <Text className="text-grey-60 text-caption02">
-                {myScore > 0 ? '내 평점' : '오늘 메뉴 어땠나요?'}
+                {myScore > 0 ? t('mealRating.myRating') : t('mealRating.howWasMenu')}
               </Text>
             </Animated.View>
           )}
@@ -157,7 +163,9 @@ export default function MealRating({ date, category, canRate }: Props) {
           </View>
           {myScore > 0 && (
             <Animated.View key={myScore} entering={FadeIn.duration(200)}>
-              <Text className="text-black text-body04">{myScore}점</Text>
+              <Text className="text-black text-body04">
+                {t('mealRating.score', { count: myScore })}
+              </Text>
             </Animated.View>
           )}
         </View>

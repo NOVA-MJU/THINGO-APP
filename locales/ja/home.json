@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "all": "ALL",
+    "meal": "学食",
+    "board": "掲示板",
+    "notices": "お知らせ",
+    "academicCalendar": "学事日程"
+  },
+  "header": {
+    "goToAllTab": "ALLタブへ移動",
+    "searchPlaceholder": "検索キーワードを入力してください",
+    "notifications": "通知"
+  },
+  "loginRequiredDialog": {
+    "message": "ログインが必要なサービスです。"
+  },
+  "noticeCategories": {
+    "all": "すべて",
+    "general": "一般",
+    "academic": "学事",
+    "scholarship": "奨学金",
+    "career": "進路",
+    "activity": "学生活動",
+    "rule": "学則改正"
+  },
+  "boardCategories": {
+    "free": "自由掲示板",
+    "notice": "お知らせ掲示板"
+  },
+  "meal": {
+    "breakfast": "朝食",
+    "lunch": "昼食",
+    "dinner": "夕食",
+    "noMenu": "メニュー情報がありません。",
+    "today": "今日",
+    "location": "ソウルキャンパス 学生会館3階 食堂",
+    "prices": "朝食 ₩1,000 | 昼食・夕食 ₩6,500",
+    "weekdaysOnly": "*平日のみ営業しています。"
+  },
+  "mealRating": {
+    "score_one": "{{count}}点",
+    "score_other": "{{count}}点",
+    "rateFailedTitle": "評価を登録できませんでした",
+    "rateFailedMessage": "評価を送信できませんでした。",
+    "beFirst": "最初の評価をしてみましょう",
+    "noRatings": "まだ評価がありません",
+    "myRating": "自分の評価",
+    "howWasMenu": "今日のメニューはいかがでしたか？"
+  },
+  "allScreen": {
+    "mondayBreakfast": "月曜日の朝食",
+    "viewMealMenu": "{{meal}}のメニューを見る",
+    "viewAcademicCalendar": "学事日程を見る",
+    "noUpcomingEvents": "予定されている学事日程はありません。",
+    "hotNotices": "HOTなお知らせ",
+    "hotNoticesDescription": "直近1週間で最も閲覧数が多いお知らせ",
+    "moreNotices": "お知らせをもっと見る",
+    "moreAcademicCalendar": "学事日程をもっと見る",
+    "noEventsToday": "今日の予定はありません。",
+    "hotBoard": "HOT掲示板",
+    "hotBoardDescription": "みんなが一番見たい投稿",
+    "moreBoard": "掲示板をもっと見る"
+  },
+  "academicCalendar": {
+    "tabs": {
+      "calendar": "カレンダー",
+      "notice": "学事のお知らせ"
+    },
+    "filters": {
+      "all": "すべて",
+      "undergrad": "学部",
+      "graduate": "大学院",
+      "holiday": "休日"
+    },
+    "legend": {
+      "all": "全体（学部・大学院）"
+    },
+    "monthTitleFormat": "yyyy年M月",
+    "selectDate": "日付を選択してください",
+    "noEvents": "予定はありません。"
+  },
+  "news": {
+    "sources": {
+      "all": "すべて",
+      "official": "明知大学",
+      "broadcast": "明大放送局"
+    }
+  },
+  "newspaper": {
+    "categories": {
+      "all": "すべて",
+      "report": "報道",
+      "society": "社会"
+    },
+    "empty": "記事がありません。"
+  },
+  "board": {
+    "tabs": {
+      "info": "情報掲示板",
+      "free": "自由掲示板"
+    },
+    "noPreview": "本文のプレビューはありません。",
+    "write": "投稿する",
+    "empty": "投稿はまだありません。",
+    "writeFirstPost": "最初の投稿をしてみましょう。",
+    "loadFailed": "投稿一覧を読み込めませんでした。",
+    "totalCount_one": "全{{count}}件",
+    "totalCount_other": "全{{count}}件"
+  }
+}

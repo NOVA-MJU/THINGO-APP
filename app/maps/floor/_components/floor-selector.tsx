@@ -2,6 +2,7 @@ import { Text } from '@/components/ui/text';
 import { formatFloorPlanLabel, formatMapFloorLabel } from '@/lib/maps/format';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -43,6 +44,7 @@ export default function FloorSelector({
   selectedFloorLabel,
   onSelectFloor,
 }: FloorSelectorProps) {
+  const { t } = useTranslation('maps');
   const sortedLabels = React.useMemo(
     () => [...floorLabels].sort((a, b) => floorSortValue(b) - floorSortValue(a)),
     [floorLabels]
@@ -135,7 +137,9 @@ export default function FloorSelector({
               <TouchableOpacity
                 key={floorLabel}
                 accessibilityRole="button"
-                accessibilityLabel={`${formatMapFloorLabel(floorLabel)}층 안내도 보기`}
+                accessibilityLabel={t('floorPlan.viewFloor', {
+                  floor: formatMapFloorLabel(floorLabel),
+                })}
                 accessibilityState={{ selected: floorLabel === selectedFloorLabel }}
                 onPress={() => onSelectFloor(floorLabel)}
                 className="h-10 items-center justify-center"
